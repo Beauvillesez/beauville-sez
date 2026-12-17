@@ -14,6 +14,17 @@
   <title>Beauville SEZ — A speculative experiment in sovereignty, capital and people</title>
   <meta name="description" content="Beauville SEZ: a speculative novel and design-fiction project about sovereignty, capital, and migration.">
   <link rel="icon" href="images/home/emblem-blue.png">
+  <link rel="canonical" href="https://beauvillesez.org/index.html">
+  <link rel="alternate" hreflang="en" href="https://beauvillesez.org/index.html">
+  <link rel="alternate" hreflang="fr" href="https://beauvillesez.org/index-fr.html">
+  <link rel="alternate" hreflang="zh" href="https://beauvillesez.org/index-zh.html">
+  <link rel="alternate" hreflang="x-default" href="https://beauvillesez.org/index.html">
+  <meta property="og:title" content="Beauville SEZ">
+  <meta property="og:description" content="A speculative novel about sovereignty, capital, and migration.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://beauvillesez.org/index.html">
+  <meta property="og:image" content="https://beauvillesez.org/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
@@ -30,7 +41,7 @@
     body { margin:0; background:var(--surface-100); color:var(--ink); font-family:var(--sans); font-size:17px; line-height:28px; }
     a { color:var(--brand); } a:hover { color:var(--brand-strong); }
     a:focus-visible, button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
-    img { max-width:100%; }
+    img { max-width:100%; height:auto; }
     .wrap { max-width:1120px; margin:0 auto; padding:0 32px; }
     .sec { padding-top:96px; padding-bottom:96px; }
     .kicker { margin:0; font-size:13px; line-height:16px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; }
@@ -78,13 +89,13 @@
     .gallery-head { display:flex; flex-direction:column; gap:8px; }
     .gallery-head p { margin:0; color:var(--ink-muted); font-size:16px; }
     .slides { position:relative; }
-    .slide-track { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth; border-radius:16px; scrollbar-width:none; }
+    .slide-track { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth; scrollbar-width:none; }
     .slide-track::-webkit-scrollbar { display:none; }
-    .slide { flex:0 0 100%; margin:0; scroll-snap-align:start; position:relative; background:var(--brand-strong); }
-    .slide img { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; }
+    .slide { flex:0 0 100%; margin:0; scroll-snap-align:start; }
+    .slide img { width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; display:block; border-radius:16px; }
     .slide img.portrait { object-fit:contain; }
-    .slide figcaption { position:absolute; left:0; right:0; bottom:0; margin:0; padding:40px 20px 14px; color:#fff; font-size:16px; line-height:22px; background:linear-gradient(transparent,rgba(10,20,40,.75)); }
-    .slide-btn { position:absolute; top:50%; transform:translateY(-50%); width:48px; height:48px; border:0; border-radius:999px; background:rgba(255,255,255,.85); color:var(--brand-strong); font-size:26px; line-height:1; cursor:pointer; }
+    .slide figcaption { margin-top:10px; }
+    .slide-btn { position:absolute; top:calc(50% - 15px); transform:translateY(-50%); width:48px; height:48px; border:0; border-radius:999px; background:rgba(255,255,255,.85); color:var(--brand-strong); font-size:26px; line-height:1; cursor:pointer; }
     .slide-btn:hover { background:#fff; }
     .slide-btn.prev { left:12px; } .slide-btn.next { right:12px; }
     .slide-bar { display:flex; align-items:center; justify-content:center; gap:16px; margin-top:14px; }
@@ -157,10 +168,10 @@
       .hero h1 { font-size:32px; line-height:38px; }
       .h1 { font-size:30px; line-height:36px; }
       .invite blockquote { font-size:20px; line-height:31px; }
-      .main-nav { order:3; width:100%; }
+      .main-nav { order:3; width:100%; flex-wrap:nowrap; overflow-x:auto; white-space:nowrap; scrollbar-width:none; gap:20px; padding:4px 0; }
+      .main-nav::-webkit-scrollbar { display:none; }
       .slide img { aspect-ratio:4/3; }
       .slide-btn { width:38px; height:38px; font-size:22px; }
-      .slide figcaption { font-size:14px; padding:28px 14px 10px; }
     }
   </style>
 </head>
@@ -169,7 +180,7 @@
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="index.html">
-      <img src="images/home/emblem-blue.png" alt="Beauville SEZ emblem">
+      <img src="images/home/emblem-blue.png" alt="Beauville SEZ emblem" width="256" height="256">
       <span>Beauville SEZ</span>
     </a>
     <nav class="main-nav" aria-label="Main">
@@ -196,7 +207,7 @@
 <section class="hero">
   <div class="wrap">
     <div class="hero-text">
-      <img src="images/home/emblem-white.png" alt="">
+      <img src="images/home/emblem-white.png" alt="" width="256" height="256">
       <p class="kicker" style="color:var(--on-dark-muted)">Beauville SEZ · Loa Island · Haleloa</p>
       <h1>A speculative experiment in redefining sovereignty, capital, and people — searching for its coordinates in the Pacific.</h1>
       <p class="lede">A speculative novel about sovereignty, capital and migration. It begins with a proposal made in a G7 summit room, and follows the cracks that open over time.</p>
@@ -206,7 +217,7 @@
       </div>
     </div>
     <figure>
-      <img src="images/home/lighthouse.webp" alt="A lighthouse on Loa Island at sunset">
+      <img src="images/home/lighthouse.webp" alt="A lighthouse on Loa Island at sunset" width="1021" height="638">
       <figcaption>Concept rendering · Loa Island</figcaption>
     </figure>
   </div>
@@ -220,11 +231,11 @@
     </div>
     <div class="grid-2">
       <figure>
-        <img src="images/home/goddess-plaza.webp" alt="The harbour plaza with the Guardian of Beauville statue" loading="lazy">
+        <img src="images/home/goddess-plaza.webp" alt="The harbour plaza with the Guardian of Beauville statue" loading="lazy" width="1536" height="1024">
         <figcaption>Concept rendering · Loa Island · The harbour plaza and the Guardian of Beauville</figcaption>
       </figure>
       <figure>
-        <img src="images/home/waterfront.webp" alt="The planned waterfront district" loading="lazy">
+        <img src="images/home/waterfront.webp" alt="The planned waterfront district" loading="lazy" width="1536" height="1024">
         <figcaption>Concept rendering · Loa Island · The planned waterfront</figcaption>
       </figure>
     </div>
@@ -269,14 +280,14 @@
     <h2 id="feat" class="h1">Two stories from inside the zone</h2>
     <div class="cards">
       <article class="card">
-        <img class="pic contain" src="images/home/sample-certificate.jpg" alt="A sample Beauville marriage certificate, number B26-000X" loading="lazy">
+        <img class="pic contain" src="images/home/sample-certificate.jpg" alt="A sample Beauville marriage certificate, number B26-000X" loading="lazy" width="1280" height="860">
         <p class="kicker" style="color:var(--lagoon)">E-Wedding</p>
         <h3 class="h3">A marriage certificate for two E&#8209;Residents — human or AI</h3>
         <p>A civic ritual within the story, not a legal marriage. Each certificate carries its own number. Register in English, Chinese or French.</p>
         <a class="more" href="e-wedding.html">Learn how it works &amp; Register →</a>
       </article>
       <article class="card">
-        <img class="pic cover" src="images/home/lone-rider.jpg" alt="A lone rider crossing a golden grassland" loading="lazy">
+        <img class="pic cover" src="images/home/lone-rider.jpg" alt="A lone rider crossing a golden grassland" loading="lazy" width="960" height="720">
         <p class="kicker" style="color:var(--lagoon)">External Archive · Novella</p>
         <h3 class="h3">A Lone Rider</h3>
         <p>A story about AI, people, and the system above them. Penny loses her AI companion. Ah Ye loses his beloved wife. The same system takes them both.</p>
@@ -321,17 +332,17 @@
     </div>
     <div class="slides" aria-roledescription="carousel" aria-label="Views of the island">
       <div class="slide-track" tabindex="0">
-        <figure class="slide"><img src="images/gallery/island-aerial.webp" srcset="images/gallery/island-aerial-sm.webp 640w, images/gallery/island-aerial.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="Loa Island from the air" loading="eager"><figcaption>Loa Island from the air</figcaption></figure>
-        <figure class="slide"><img src="images/gallery/city-coast.webp" srcset="images/gallery/city-coast-sm.webp 640w, images/gallery/city-coast.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="The city along the coast" loading="lazy"><figcaption>The city along the coast</figcaption></figure>
-        <figure class="slide"><img src="images/gallery/mountain-harbour.webp" srcset="images/gallery/mountain-harbour-sm.webp 640w, images/gallery/mountain-harbour.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="The harbour under the mountain" loading="lazy"><figcaption>The harbour under the mountain</figcaption></figure>
-        <figure class="slide"><img src="images/gallery/civic-avenue.webp" srcset="images/gallery/civic-avenue-sm.webp 640w, images/gallery/civic-avenue.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="The civic avenue" loading="lazy"><figcaption>The civic avenue</figcaption></figure>
-        <figure class="slide"><img src="images/gallery/lagoon-walk.webp" srcset="images/gallery/lagoon-walk-sm.webp 640w, images/gallery/lagoon-walk.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="The lagoon promenade" loading="lazy"><figcaption>The lagoon promenade</figcaption></figure>
-        <figure class="slide"><img src="images/gallery/open-pavilion.webp" srcset="images/gallery/open-pavilion-sm.webp 640w, images/gallery/open-pavilion.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="An open-air pavilion" loading="lazy"><figcaption>An open-air pavilion</figcaption></figure>
-        <figure class="slide"><img src="images/gallery/planning-table.webp" srcset="images/gallery/planning-table-sm.webp 640w, images/gallery/planning-table.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="Residents planning together" loading="lazy"><figcaption>Residents planning together</figcaption></figure>
-        <figure class="slide"><img src="images/gallery/council-chamber.webp" srcset="images/gallery/council-chamber-sm.webp 640w, images/gallery/council-chamber.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="The council chamber" loading="lazy"><figcaption>The council chamber</figcaption></figure>
-        <figure class="slide"><img src="images/gallery/forum-hall.webp" srcset="images/gallery/forum-hall-sm.webp 640w, images/gallery/forum-hall.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="The Forum hall" loading="lazy"><figcaption>The Forum hall</figcaption></figure>
-        <figure class="slide"><img src="images/gallery/harbour-dusk.webp" srcset="images/gallery/harbour-dusk-sm.webp 640w, images/gallery/harbour-dusk.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="The harbour at dusk" loading="lazy"><figcaption>The harbour at dusk</figcaption></figure>
-        <figure class="slide"><img src="images/gallery/night-waterfront.webp" srcset="images/gallery/night-waterfront-sm.webp 640w, images/gallery/night-waterfront.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="The waterfront at night" loading="lazy"><figcaption>The waterfront at night</figcaption></figure>
+        <figure class="slide"><img src="images/gallery/island-aerial.webp" srcset="images/gallery/island-aerial-sm.webp 640w, images/gallery/island-aerial.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="Loa Island from the air" loading="eager" width="1600" height="795"><figcaption>Loa Island from the air</figcaption></figure>
+        <figure class="slide"><img src="images/gallery/city-coast.webp" srcset="images/gallery/city-coast-sm.webp 640w, images/gallery/city-coast.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="The city along the coast" loading="lazy" width="1536" height="1024"><figcaption>The city along the coast</figcaption></figure>
+        <figure class="slide"><img src="images/gallery/mountain-harbour.webp" srcset="images/gallery/mountain-harbour-sm.webp 640w, images/gallery/mountain-harbour.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="The harbour under the mountain" loading="lazy" width="1536" height="1024"><figcaption>The harbour under the mountain</figcaption></figure>
+        <figure class="slide"><img src="images/gallery/civic-avenue.webp" srcset="images/gallery/civic-avenue-sm.webp 640w, images/gallery/civic-avenue.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="The civic avenue" loading="lazy" width="1536" height="1024"><figcaption>The civic avenue</figcaption></figure>
+        <figure class="slide"><img src="images/gallery/lagoon-walk.webp" srcset="images/gallery/lagoon-walk-sm.webp 640w, images/gallery/lagoon-walk.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="The lagoon promenade" loading="lazy" width="1536" height="1024"><figcaption>The lagoon promenade</figcaption></figure>
+        <figure class="slide"><img src="images/gallery/open-pavilion.webp" srcset="images/gallery/open-pavilion-sm.webp 640w, images/gallery/open-pavilion.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="An open-air pavilion" loading="lazy" width="1536" height="1024"><figcaption>An open-air pavilion</figcaption></figure>
+        <figure class="slide"><img src="images/gallery/planning-table.webp" srcset="images/gallery/planning-table-sm.webp 640w, images/gallery/planning-table.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="Residents planning together" loading="lazy" width="1536" height="1024"><figcaption>Residents planning together</figcaption></figure>
+        <figure class="slide"><img src="images/gallery/council-chamber.webp" srcset="images/gallery/council-chamber-sm.webp 640w, images/gallery/council-chamber.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="The council chamber" loading="lazy" width="1536" height="1024"><figcaption>The council chamber</figcaption></figure>
+        <figure class="slide"><img src="images/gallery/forum-hall.webp" srcset="images/gallery/forum-hall-sm.webp 640w, images/gallery/forum-hall.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="The Forum hall" loading="lazy" width="1536" height="1024"><figcaption>The Forum hall</figcaption></figure>
+        <figure class="slide"><img src="images/gallery/harbour-dusk.webp" srcset="images/gallery/harbour-dusk-sm.webp 640w, images/gallery/harbour-dusk.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="The harbour at dusk" loading="lazy" width="1536" height="1024"><figcaption>The harbour at dusk</figcaption></figure>
+        <figure class="slide"><img src="images/gallery/night-waterfront.webp" srcset="images/gallery/night-waterfront-sm.webp 640w, images/gallery/night-waterfront.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="The waterfront at night" loading="lazy" width="1536" height="1024"><figcaption>The waterfront at night</figcaption></figure>
       </div>
       <button type="button" class="slide-btn prev" aria-label="Previous picture">&#8249;</button>
       <button type="button" class="slide-btn next" aria-label="Next picture">&#8250;</button>
@@ -357,7 +368,7 @@
 <footer class="site-footer">
   <div class="wrap">
     <div class="foot-id">
-      <img src="images/home/emblem-white.png" alt="Beauville SEZ emblem">
+      <img src="images/home/emblem-white.png" alt="Beauville SEZ emblem" width="256" height="256">
       <div>
         <span>04°17'S · 168°42'W</span>
         <span>EST. — STILL BEING WRITTEN</span>
