@@ -75,16 +75,21 @@
 
     .gallery-head { display:flex; flex-direction:column; gap:6px; margin-top:8px; }
     .gallery-head p { margin:0; color:var(--ink-muted); font-size:16px; }
-    .gallery { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px; }
-    .gallery a { display:block; border-radius:12px; overflow:hidden; }
-    .gallery img { width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; display:block; transition:transform .3s; }
-    .gallery a:hover img { transform:scale(1.04); }
-    .lightbox { border:0; padding:0; background:transparent; max-width:min(1200px,94vw); }
-    .lightbox::backdrop { background:rgba(10,20,40,.88); }
-    .lightbox figure { margin:0; }
-    .lightbox img { max-width:100%; max-height:82vh; display:block; border-radius:8px; margin:0 auto; }
-    .lightbox figcaption { color:#fff; text-align:center; }
-    .lb-close { position:fixed; top:12px; right:16px; width:44px; height:44px; border:0; border-radius:999px; background:rgba(255,255,255,.15); color:#fff; font-size:28px; cursor:pointer; }
+    .slides { position:relative; }
+    .slide-track { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth; border-radius:16px; scrollbar-width:none; }
+    .slide-track::-webkit-scrollbar { display:none; }
+    .slide { flex:0 0 100%; margin:0; scroll-snap-align:start; position:relative; background:var(--brand-strong); }
+    .slide img { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; }
+    .slide img.portrait { object-fit:contain; }
+    .slide figcaption { position:absolute; left:0; right:0; bottom:0; margin:0; padding:40px 20px 14px; color:#fff; font-size:16px; line-height:22px; background:linear-gradient(transparent,rgba(10,20,40,.75)); }
+    .slide-btn { position:absolute; top:50%; transform:translateY(-50%); width:48px; height:48px; border:0; border-radius:999px; background:rgba(255,255,255,.85); color:var(--brand-strong); font-size:26px; line-height:1; cursor:pointer; }
+    .slide-btn:hover { background:#fff; }
+    .slide-btn.prev { left:12px; } .slide-btn.next { right:12px; }
+    .slide-bar { display:flex; align-items:center; justify-content:center; gap:16px; margin-top:14px; }
+    .slide-dots { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
+    .slide-dots button { width:10px; height:10px; padding:0; border:0; border-radius:999px; background:var(--hairline); cursor:pointer; }
+    .slide-dots button[aria-current="true"] { background:var(--brand); width:24px; }
+    .slide-play { border:1px solid var(--hairline); background:transparent; border-radius:999px; padding:4px 12px; font-size:14px; color:var(--ink-muted); cursor:pointer; }
 
     /* reflections */
     .refl { background:var(--surface-200); }
@@ -147,7 +152,9 @@
       .h1 { font-size:30px; line-height:36px; }
       .invite blockquote { font-size:20px; line-height:31px; }
       .main-nav { order:3; width:100%; }
-      .gallery { grid-template-columns:repeat(2,1fr); gap:10px; }
+      .slide img { aspect-ratio:4/3; }
+      .slide-btn { width:38px; height:38px; font-size:22px; }
+      .slide figcaption { font-size:14px; padding:28px 14px 10px; }
     }
   </style>
 </head>
@@ -217,26 +224,30 @@
     </div>
     <div class="gallery-head">
       <h3 class="h3">More views of the island</h3>
-      <p>Concept renderings. Tap any picture to see it larger.</p>
+      <p>Concept renderings. Swipe or use the arrows to browse.</p>
     </div>
-    <ul class="gallery">
-      <li><a href="images/gallery/island-aerial.webp" data-cap="Loa Island from the air"><img src="images/gallery/island-aerial-sm.webp" alt="Loa Island from the air" loading="lazy" width="640" height="427"></a></li>
-      <li><a href="images/gallery/guardian-of-beauville.webp" data-cap="The Guardian of Beauville, the landmark statue"><img src="images/gallery/guardian-of-beauville-sm.webp" alt="The Guardian of Beauville, the landmark statue" loading="lazy" width="640" height="427" style="object-position:50% 15%"></a></li>
-      <li><a href="images/gallery/city-coast.webp" data-cap="The city along the coast"><img src="images/gallery/city-coast-sm.webp" alt="The city along the coast" loading="lazy" width="640" height="427"></a></li>
-      <li><a href="images/gallery/mountain-harbour.webp" data-cap="The harbour under the mountain"><img src="images/gallery/mountain-harbour-sm.webp" alt="The harbour under the mountain" loading="lazy" width="640" height="427"></a></li>
-      <li><a href="images/gallery/civic-avenue.webp" data-cap="The civic avenue"><img src="images/gallery/civic-avenue-sm.webp" alt="The civic avenue" loading="lazy" width="640" height="427"></a></li>
-      <li><a href="images/gallery/lagoon-walk.webp" data-cap="The lagoon promenade"><img src="images/gallery/lagoon-walk-sm.webp" alt="The lagoon promenade" loading="lazy" width="640" height="427"></a></li>
-      <li><a href="images/gallery/open-pavilion.webp" data-cap="An open-air pavilion"><img src="images/gallery/open-pavilion-sm.webp" alt="An open-air pavilion" loading="lazy" width="640" height="427"></a></li>
-      <li><a href="images/gallery/planning-table.webp" data-cap="Residents planning together"><img src="images/gallery/planning-table-sm.webp" alt="Residents planning together" loading="lazy" width="640" height="427"></a></li>
-      <li><a href="images/gallery/council-chamber.webp" data-cap="The council chamber"><img src="images/gallery/council-chamber-sm.webp" alt="The council chamber" loading="lazy" width="640" height="427"></a></li>
-      <li><a href="images/gallery/forum-hall.webp" data-cap="The Forum hall"><img src="images/gallery/forum-hall-sm.webp" alt="The Forum hall" loading="lazy" width="640" height="427"></a></li>
-      <li><a href="images/gallery/harbour-dusk.webp" data-cap="The harbour at dusk"><img src="images/gallery/harbour-dusk-sm.webp" alt="The harbour at dusk" loading="lazy" width="640" height="427"></a></li>
-      <li><a href="images/gallery/night-waterfront.webp" data-cap="The waterfront at night"><img src="images/gallery/night-waterfront-sm.webp" alt="The waterfront at night" loading="lazy" width="640" height="427"></a></li>
-    </ul>
-    <dialog class="lightbox" aria-label="Enlarged picture">
-      <figure><img src="" alt=""><figcaption></figcaption></figure>
-      <button type="button" class="lb-close" aria-label="Close">&times;</button>
-    </dialog>
+    <div class="slides" aria-roledescription="carousel" aria-label="Views of the island">
+      <div class="slide-track" tabindex="0">
+        <figure class="slide"><img src="images/gallery/island-aerial.webp" srcset="images/gallery/island-aerial-sm.webp 640w, images/gallery/island-aerial.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="Loa Island from the air" loading="eager"><figcaption>Loa Island from the air</figcaption></figure>
+        <figure class="slide"><img src="images/gallery/guardian-of-beauville.webp" srcset="images/gallery/guardian-of-beauville-sm.webp 640w, images/gallery/guardian-of-beauville.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="The Guardian of Beauville, the landmark statue" loading="lazy" class="portrait"><figcaption>The Guardian of Beauville, the landmark statue</figcaption></figure>
+        <figure class="slide"><img src="images/gallery/city-coast.webp" srcset="images/gallery/city-coast-sm.webp 640w, images/gallery/city-coast.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="The city along the coast" loading="lazy"><figcaption>The city along the coast</figcaption></figure>
+        <figure class="slide"><img src="images/gallery/mountain-harbour.webp" srcset="images/gallery/mountain-harbour-sm.webp 640w, images/gallery/mountain-harbour.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="The harbour under the mountain" loading="lazy"><figcaption>The harbour under the mountain</figcaption></figure>
+        <figure class="slide"><img src="images/gallery/civic-avenue.webp" srcset="images/gallery/civic-avenue-sm.webp 640w, images/gallery/civic-avenue.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="The civic avenue" loading="lazy"><figcaption>The civic avenue</figcaption></figure>
+        <figure class="slide"><img src="images/gallery/lagoon-walk.webp" srcset="images/gallery/lagoon-walk-sm.webp 640w, images/gallery/lagoon-walk.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="The lagoon promenade" loading="lazy"><figcaption>The lagoon promenade</figcaption></figure>
+        <figure class="slide"><img src="images/gallery/open-pavilion.webp" srcset="images/gallery/open-pavilion-sm.webp 640w, images/gallery/open-pavilion.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="An open-air pavilion" loading="lazy"><figcaption>An open-air pavilion</figcaption></figure>
+        <figure class="slide"><img src="images/gallery/planning-table.webp" srcset="images/gallery/planning-table-sm.webp 640w, images/gallery/planning-table.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="Residents planning together" loading="lazy"><figcaption>Residents planning together</figcaption></figure>
+        <figure class="slide"><img src="images/gallery/council-chamber.webp" srcset="images/gallery/council-chamber-sm.webp 640w, images/gallery/council-chamber.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="The council chamber" loading="lazy"><figcaption>The council chamber</figcaption></figure>
+        <figure class="slide"><img src="images/gallery/forum-hall.webp" srcset="images/gallery/forum-hall-sm.webp 640w, images/gallery/forum-hall.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="The Forum hall" loading="lazy"><figcaption>The Forum hall</figcaption></figure>
+        <figure class="slide"><img src="images/gallery/harbour-dusk.webp" srcset="images/gallery/harbour-dusk-sm.webp 640w, images/gallery/harbour-dusk.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="The harbour at dusk" loading="lazy"><figcaption>The harbour at dusk</figcaption></figure>
+        <figure class="slide"><img src="images/gallery/night-waterfront.webp" srcset="images/gallery/night-waterfront-sm.webp 640w, images/gallery/night-waterfront.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="The waterfront at night" loading="lazy"><figcaption>The waterfront at night</figcaption></figure>
+      </div>
+      <button type="button" class="slide-btn prev" aria-label="Previous picture">&#8249;</button>
+      <button type="button" class="slide-btn next" aria-label="Next picture">&#8250;</button>
+    </div>
+    <div class="slide-bar">
+      <div class="slide-dots" role="group" aria-label="Choose a picture"></div>
+      <button type="button" class="slide-play" aria-pressed="false">Pause</button>
+    </div>
   </div>
 </section>
 
@@ -351,15 +362,29 @@
 
 <script>
 (function(){
-  var d=document.querySelector('.lightbox'); if(!d||!d.showModal) return;
-  var img=d.querySelector('img'), cap=d.querySelector('figcaption');
-  document.querySelectorAll('.gallery a').forEach(function(a){
-    a.addEventListener('click',function(e){
-      e.preventDefault(); img.src=a.getAttribute('href'); img.alt=a.dataset.cap; cap.textContent=a.dataset.cap; d.showModal();
-    });
+  var track=document.querySelector('.slide-track'); if(!track) return;
+  var slides=track.querySelectorAll('.slide'), dots=document.querySelector('.slide-dots'), play=document.querySelector('.slide-play');
+  var n=slides.length, cur=0, timer=null, paused=false;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  slides.forEach(function(sl,i){
+    var b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label','Picture '+(i+1)+' of '+n);
+    b.addEventListener('click',function(){go(i);stop();}); dots.appendChild(b);
   });
-  d.querySelector('.lb-close').addEventListener('click',function(){d.close();});
-  d.addEventListener('click',function(e){ if(e.target===d) d.close(); });
+  function mark(){ dots.querySelectorAll('button').forEach(function(b,i){ b.setAttribute('aria-current',i===cur?'true':'false'); }); }
+  function go(i){ cur=(i+n)%n; track.scrollTo({left:cur*track.clientWidth}); mark(); }
+  track.addEventListener('scroll',function(){ var i=Math.round(track.scrollLeft/track.clientWidth); if(i!==cur){cur=i;mark();} },{passive:true});
+  document.querySelector('.slide-btn.prev').addEventListener('click',function(){go(cur-1);stop();});
+  document.querySelector('.slide-btn.next').addEventListener('click',function(){go(cur+1);stop();});
+  function start(){ if(timer||paused) return; timer=setInterval(function(){go(cur+1);},5000); }
+  function halt(){ clearInterval(timer); timer=null; }
+  function stop(){ paused=true; halt(); play.textContent='Play'; play.setAttribute('aria-pressed','true'); }
+  play.addEventListener('click',function(){ if(paused){paused=false;play.textContent='Pause';play.setAttribute('aria-pressed','false');go(cur+1);start();} else stop(); });
+  track.addEventListener('touchstart',stop,{passive:true});
+  var box=document.querySelector('.slides');
+  box.addEventListener('mouseenter',halt); box.addEventListener('mouseleave',start);
+  if('IntersectionObserver' in window){ new IntersectionObserver(function(e){ e[0].isIntersecting?start():halt(); },{threshold:.4}).observe(box); } else start();
+  if(reduce) stop();
+  mark();
 })();
 </script>
 </body>
