@@ -73,6 +73,19 @@
     .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:32px; }
     .grid-2 img { width:100%; aspect-ratio:3/2; object-fit:cover; border-radius:16px; display:block; }
 
+    .gallery-head { display:flex; flex-direction:column; gap:6px; margin-top:8px; }
+    .gallery-head p { margin:0; color:var(--ink-muted); font-size:16px; }
+    .gallery { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px; }
+    .gallery a { display:block; border-radius:12px; overflow:hidden; }
+    .gallery img { width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; display:block; transition:transform .3s; }
+    .gallery a:hover img { transform:scale(1.04); }
+    .lightbox { border:0; padding:0; background:transparent; max-width:min(1200px,94vw); }
+    .lightbox::backdrop { background:rgba(10,20,40,.88); }
+    .lightbox figure { margin:0; }
+    .lightbox img { max-width:100%; max-height:82vh; display:block; border-radius:8px; margin:0 auto; }
+    .lightbox figcaption { color:#fff; text-align:center; }
+    .lb-close { position:fixed; top:12px; right:16px; width:44px; height:44px; border:0; border-radius:999px; background:rgba(255,255,255,.15); color:#fff; font-size:28px; cursor:pointer; }
+
     /* reflections */
     .refl { background:var(--surface-200); }
     .refl .wrap { display:flex; flex-wrap:wrap; gap:56px; }
@@ -134,6 +147,7 @@
       .h1 { font-size:30px; line-height:36px; }
       .invite blockquote { font-size:20px; line-height:31px; }
       .main-nav { order:3; width:100%; }
+      .gallery { grid-template-columns:repeat(2,1fr); gap:10px; }
     }
   </style>
 </head>
@@ -201,6 +215,28 @@
         <figcaption>Concept rendering · Loa Island · The planned waterfront</figcaption>
       </figure>
     </div>
+    <div class="gallery-head">
+      <h3 class="h3">More views of the island</h3>
+      <p>Concept renderings. Tap any picture to see it larger.</p>
+    </div>
+    <ul class="gallery">
+      <li><a href="images/gallery/island-aerial.webp" data-cap="Loa Island from the air"><img src="images/gallery/island-aerial-sm.webp" alt="Loa Island from the air" loading="lazy" width="640" height="427"></a></li>
+      <li><a href="images/gallery/city-coast.webp" data-cap="The city along the coast"><img src="images/gallery/city-coast-sm.webp" alt="The city along the coast" loading="lazy" width="640" height="427"></a></li>
+      <li><a href="images/gallery/mountain-harbour.webp" data-cap="The harbour under the mountain"><img src="images/gallery/mountain-harbour-sm.webp" alt="The harbour under the mountain" loading="lazy" width="640" height="427"></a></li>
+      <li><a href="images/gallery/civic-avenue.webp" data-cap="The civic avenue"><img src="images/gallery/civic-avenue-sm.webp" alt="The civic avenue" loading="lazy" width="640" height="427"></a></li>
+      <li><a href="images/gallery/lagoon-walk.webp" data-cap="The lagoon promenade"><img src="images/gallery/lagoon-walk-sm.webp" alt="The lagoon promenade" loading="lazy" width="640" height="427"></a></li>
+      <li><a href="images/gallery/quiet-cove.webp" data-cap="A quiet cove"><img src="images/gallery/quiet-cove-sm.webp" alt="A quiet cove" loading="lazy" width="640" height="427"></a></li>
+      <li><a href="images/gallery/open-pavilion.webp" data-cap="An open-air pavilion"><img src="images/gallery/open-pavilion-sm.webp" alt="An open-air pavilion" loading="lazy" width="640" height="427"></a></li>
+      <li><a href="images/gallery/planning-table.webp" data-cap="Residents planning together"><img src="images/gallery/planning-table-sm.webp" alt="Residents planning together" loading="lazy" width="640" height="427"></a></li>
+      <li><a href="images/gallery/council-chamber.webp" data-cap="The council chamber"><img src="images/gallery/council-chamber-sm.webp" alt="The council chamber" loading="lazy" width="640" height="427"></a></li>
+      <li><a href="images/gallery/forum-hall.webp" data-cap="The Forum hall"><img src="images/gallery/forum-hall-sm.webp" alt="The Forum hall" loading="lazy" width="640" height="427"></a></li>
+      <li><a href="images/gallery/harbour-dusk.webp" data-cap="The harbour at dusk"><img src="images/gallery/harbour-dusk-sm.webp" alt="The harbour at dusk" loading="lazy" width="640" height="427"></a></li>
+      <li><a href="images/gallery/night-waterfront.webp" data-cap="The waterfront at night"><img src="images/gallery/night-waterfront-sm.webp" alt="The waterfront at night" loading="lazy" width="640" height="427"></a></li>
+    </ul>
+    <dialog class="lightbox" aria-label="Enlarged picture">
+      <figure><img src="" alt=""><figcaption></figcaption></figure>
+      <button type="button" class="lb-close" aria-label="Close">&times;</button>
+    </dialog>
   </div>
 </section>
 
@@ -313,5 +349,18 @@
   </div>
 </footer>
 
+<script>
+(function(){
+  var d=document.querySelector('.lightbox'); if(!d||!d.showModal) return;
+  var img=d.querySelector('img'), cap=d.querySelector('figcaption');
+  document.querySelectorAll('.gallery a').forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault(); img.src=a.getAttribute('href'); img.alt=a.dataset.cap; cap.textContent=a.dataset.cap; d.showModal();
+    });
+  });
+  d.querySelector('.lb-close').addEventListener('click',function(){d.close();});
+  d.addEventListener('click',function(e){ if(e.target===d) d.close(); });
+})();
+</script>
 </body>
 </html>
