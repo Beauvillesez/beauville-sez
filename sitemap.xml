@@ -111,14 +111,24 @@
   <url>
     <loc>https://beauvillesez.org/novel.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://beauvillesez.org/novel.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beauvillesez.org/novel-fr.html"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://beauvillesez.org/novel-zh.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://beauvillesez.org/novel.html"/>
   </url>
   <url>
     <loc>https://beauvillesez.org/novel-zh.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://beauvillesez.org/novel.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beauvillesez.org/novel-fr.html"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://beauvillesez.org/novel-zh.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://beauvillesez.org/novel.html"/>
+  </url>
+  <url>
+    <loc>https://beauvillesez.org/novel-fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://beauvillesez.org/novel.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beauvillesez.org/novel-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://beauvillesez.org/novel-zh.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beauvillesez.org/novel.html"/>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://beauvillesez.org/novel-1-1.html</loc>

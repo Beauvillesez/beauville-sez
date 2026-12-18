@@ -13,285 +13,25 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Novel — Beauville SEZ</title>
-<meta name="description" content="Beauville: Built by Migrants — a speculative novel about sovereignty, capital, and migration, published serially. Read all chapters here.">
+<title>Beauville: Built by Migrants | Beauville SEZ</title>
+<meta name="description" content="Beauville: Built by Migrants, a speculative novel about sovereignty, capital and migration. Read the chapters, from the G7 summit in Vancouver onward.">
 <link rel="canonical" href="https://beauvillesez.org/novel.html">
 <link rel="alternate" hreflang="en" href="https://beauvillesez.org/novel.html">
+<link rel="alternate" hreflang="fr" href="https://beauvillesez.org/novel-fr.html">
 <link rel="alternate" hreflang="zh" href="https://beauvillesez.org/novel-zh.html">
 <link rel="alternate" hreflang="x-default" href="https://beauvillesez.org/novel.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --navy-deep: #0F2A4A;
-    --navy-mid: #1B3A6B;
-    --navy-soft: #2C4A70;
-    --sand: #F5F0E4;
-    --sand-warm: #EFE7D4;
-    --ocean-teal: #2C6E6B;
-    --gold-signal: #C89B3C;
-    --ink: #16202C;
-    --ink-soft: #4A5568;
-    --paper-line: #D8CFB8;
-    --white: #FFFFFF;
-
-    --font-display: 'Fraunces', serif;
-    --font-body: 'IBM Plex Sans', sans-serif;
-    --font-mono: 'IBM Plex Mono', monospace;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-
-  body {
-    font-family: var(--font-body);
-    background: var(--sand);
-    color: var(--ink);
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
-
-  a { color: inherit; text-decoration: none; }
-
-  /* ============ HEADER (shared) ============ */
-  header {
-    position: sticky; top: 0; z-index: 100;
-    background: rgba(245, 240, 228, 0.92);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--paper-line);
-  }
-
-  .header-top {
-    max-width: 1320px; margin: 0 auto; padding: 24px 40px 20px;
-    display: flex; align-items: center; justify-content: space-between; gap: 32px;
-  }
-
-  .brand { display: flex; align-items: center; gap: 16px; }
-  .brand-mark { width: 60px; height: 60px; flex-shrink: 0; }
-  .brand-mark img { width: 100%; height: 100%; object-fit: contain; }
-  .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
-
-  .brand-name {
-    font-family: var(--font-display); font-weight: 600; font-size: 32px;
-    letter-spacing: 0.045em; color: var(--navy-deep);
-  }
-
-  .brand-sub {
-    font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.18em;
-    color: var(--ink-soft); margin-top: 4px;
-  }
-
-  .tagline {
-    font-family: var(--font-display); font-style: italic; font-size: 16px;
-    color: var(--navy-soft); text-align: right; max-width: 280px;
-    padding-left: 24px; border-left: 1px solid var(--paper-line); line-height: 1.4;
-  }
-
-  .lang-switch { display: flex; gap: 6px; flex-shrink: 0; }
-
-  .lang-btn {
-    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.05em;
-    padding: 5px 11px; border: 1px solid var(--paper-line); border-radius: 20px;
-    color: var(--ink-soft); background: transparent; cursor: pointer; transition: all 0.2s ease;
-  }
-
-  .lang-btn:hover, .lang-btn.active {
-    border-color: var(--navy-mid); color: var(--navy-mid); background: rgba(27, 58, 107, 0.06);
-  }
-
-  nav.main-nav { background: var(--navy-deep); }
-
-  .nav-inner { max-width: 1320px; margin: 0 auto; padding: 0 40px; display: flex; align-items: center; }
-  .nav-links { display: flex; align-items: center; list-style: none; gap: 2px; }
-  .nav-links > li { position: relative; }
-
-  .nav-links a, .nav-links .dropdown-toggle {
-    display: flex; align-items: center; gap: 5px;
-    font-family: var(--font-mono); font-weight: 500; font-size: 12px; letter-spacing: 0.08em;
-    color: rgba(245, 240, 228, 0.82); padding: 15px 16px; cursor: pointer;
-    transition: all 0.2s ease; border-bottom: 2px solid transparent;
-    background: none; border: none;
-  }
-
-  .nav-links a.active { color: var(--gold-signal); border-bottom-color: var(--gold-signal); }
-  .nav-links a:hover, .nav-links .dropdown-toggle:hover {
-    color: var(--gold-signal); border-bottom-color: var(--gold-signal);
-  }
-
-  .nav-links .dropdown-toggle svg { width: 9px; height: 9px; transition: transform 0.2s ease; }
-  .has-dropdown:hover .dropdown-toggle svg { transform: rotate(180deg); }
-
-  .dropdown-menu {
-    position: absolute; top: 100%; left: 0; background: var(--white);
-    border: 1px solid var(--paper-line); border-radius: 4px; min-width: 200px;
-    box-shadow: 0 12px 32px rgba(15, 42, 74, 0.18);
-    opacity: 0; visibility: hidden; transform: translateY(-6px);
-    transition: all 0.2s ease; padding: 6px; z-index: 50;
-  }
-
-  .has-dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
-
-  .dropdown-menu a {
-    display: block; color: var(--ink); padding: 10px 14px;
-    font-size: 12.5px; letter-spacing: 0.03em; border-radius: 3px; border: none;
-  }
-
-  .dropdown-menu a:hover { background: var(--sand-warm); color: var(--navy-mid); border: none; }
-
-  /* ============ PAGE HERO ============ */
-  .page-hero {
-    max-width: 860px; margin: 0 auto; padding: 64px 40px 8px;
-  }
-
-  .external-archive-btn {
-    display: inline-block;
-    font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0.05em;
-    background: var(--navy-deep); color: var(--sand);
-    padding: 11px 22px; border-radius: 20px; transition: background 0.2s ease;
-  }
-
-  .external-archive-btn:hover { background: var(--navy-mid); }
-  .novella-card {
-    display: flex; flex-direction: column; gap: 6px; max-width: 440px;
-    font-family: var(--font-mono); background: var(--navy-deep); color: var(--sand);
-    padding: 16px 22px 18px; border-radius: 14px; text-decoration: none; transition: background 0.2s ease;
-  }
-  .novella-card:hover { background: var(--navy-mid); }
-  .novella-card .nc-kicker { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.75; }
-  .novella-card .nc-title { font-size: 15.5px; letter-spacing: 0.03em; line-height: 1.4; color: #FFFFFF; }
-  .novella-card .nc-desc { font-size: 12px; letter-spacing: 0.03em; line-height: 1.55; opacity: 0.85; }
-
-  .hero-top-row {
-    display: flex; justify-content: flex-end; margin-bottom: 20px;
-  }
-
-  .kicker {
-    display: inline-flex; align-items: center; gap: 10px;
-    font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.18em;
-    color: var(--ocean-teal); margin-bottom: 24px;
-  }
-
-  .kicker::before {
-    content: ''; width: 7px; height: 7px; border-radius: 50%;
-    background: var(--gold-signal); box-shadow: 0 0 0 3px rgba(200, 155, 60, 0.18);
-  }
-
-  .page-title {
-    font-family: var(--font-display); font-weight: 500;
-    font-size: clamp(30px, 3.6vw, 42px); line-height: 1.16;
-    letter-spacing: -0.01em; color: var(--navy-deep);
-  }
-
-  .page-lede {
-    margin-top: 20px; font-size: 16.5px; line-height: 1.72; color: var(--ink-soft);
-  }
-
-  /* ============ CHAPTER LIST ============ */
-  .chapters-section {
-    max-width: 860px; margin: 0 auto; padding: 40px 40px 100px;
-  }
-
-  .chapters-list {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .chapter-item {
-    background: var(--white);
-    border: 1px solid var(--paper-line);
-    border-radius: 4px;
-    padding: 26px 28px;
-    display: flex;
-    align-items: center;
-    gap: 24px;
-    transition: border-color 0.2s ease;
-    position: relative;
-  }
-
-  .chapter-item::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0;
-    width: 3px; height: 100%;
-    background: var(--ocean-teal);
-    border-radius: 4px 0 0 4px;
-    opacity: 0;
-    transition: opacity 0.2s ease;
-  }
-
-  .chapter-item:hover { border-color: var(--ocean-teal); }
-  .chapter-item:hover::before { opacity: 1; }
-
-  .chapter-num {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 26px;
-    color: var(--gold-signal);
-    flex-shrink: 0;
-    width: 56px;
-  }
-
-  .chapter-body { flex-grow: 1; }
-
-  .chapter-subtitle {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 16.5px;
-    color: var(--navy-deep);
-    margin-bottom: 6px;
-  }
-
-  .chapter-body p {
-    font-size: 14.5px;
-    line-height: 1.62;
-    color: var(--ink-soft);
-  }
-
-  .chapter-arrow {
-    flex-shrink: 0;
-    width: 15px; height: 15px;
-    color: var(--ink-soft);
-    transition: transform 0.2s ease;
-  }
-
-  .chapter-item:hover .chapter-arrow {
-    transform: translateX(4px);
-    color: var(--ocean-teal);
-  }
-
-  .more-note {
-    margin-top: 28px;
-    text-align: center;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.05em;
-    color: var(--ink-soft);
-  }
-
-  /* ============ RESPONSIVE ============ */
-  @media (max-width: 980px) {
-    .header-top { flex-wrap: wrap; padding: 20px 24px; }
-    .tagline { display: none; }
-    .nav-inner { padding: 0 24px; overflow-x: auto; }
-    .nav-links { white-space: nowrap; }
-    .page-hero { padding: 40px 24px 8px; }
-    .chapters-section { padding: 32px 24px 64px; }
-    .chapter-item { flex-direction: column; align-items: flex-start; gap: 10px; padding: 22px 20px; }
-    .chapter-arrow { align-self: flex-end; margin-top: -8px; }
-  }
-</style>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site-chrome.css">
+<link rel="stylesheet" href="css/novel.css">
+<script defer src="js/novel.js"></script>
 </head>
 <body>
-
-<header class="bz-header">
+<header class="bz-header bz-light">
   <div class="bz-wrap">
     <a class="bz-brand" href="index.html">
-      <img src="images/home/emblem-header.png" alt="Beauville SEZ emblem" width="48" height="48">
+      <img src="images/home/emblem-blue.png" alt="Beauville SEZ emblem" width="48" height="48">
       <span>Beauville SEZ</span>
     </a>
     <nav class="bz-nav" aria-label="Main">
@@ -305,90 +45,47 @@
     </nav>
     <div class="bz-tools">
       <div class="bz-lang" role="group" aria-label="Language">
-        <a href="novel.html" aria-current="true">EN</a>
-        <a href="novel-zh.html">中文</a>
-        <a href="index-fr.html">FR</a>
+        <a lang="en" href="novel.html" aria-current="true">EN</a>
+        <a lang="zh" href="novel-zh.html">中文</a>
+        <a lang="fr" href="novel-fr.html">FR</a>
       </div>
       <a class="bz-login" href="login.html">Log in</a>
     </div>
   </div>
 </header>
-
-<main>
-
-  <section class="page-hero">
-    <div class="hero-top-row">
-      <a href="ai-odyssey.html" class="novella-card"><span class="nc-kicker">External Archive · Complete novella, read on its own</span><span class="nc-title">A Lone Rider: Across the <span style="white-space: nowrap">Grassland &rarr;</span></span><span class="nc-desc">A story about the relationships between humans and AI, and between people and the systems around them.</span></a>
-    </div>
-    <span class="kicker">THE NOVEL</span>
-    <h1 class="page-title">Beauville: Built by Migrants</h1>
-    <p class="page-lede">A speculative novel about sovereignty, capital, and migration. Follow a proposal born in a G7 summit room as an idealistic blueprint gets negotiated into reality, one deal at a time — and slowly reveals the cracks running through it. Chapters are published serially on Medium.</p>
-  </section>
-
-  <section class="chapters-section">
-    <div class="chapters-list">
-
-      <a class="chapter-item" href="novel-1-1.html">
-        <span class="chapter-num">1.1</span>
-        <div class="chapter-body">
-          <p class="chapter-subtitle">The Third Option</p>
-          <p>The premise: what if the world's migration crisis could be solved not by walls or welfare, but by building something entirely new in the South Pacific?</p>
-        </div>
-        <svg class="chapter-arrow" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L8 3M13 8L8 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-
-      <a class="chapter-item" href="novel-1-2.html">
-        <span class="chapter-num">1.2</span>
-        <div class="chapter-body">
-          <p class="chapter-subtitle">Two Approaches, Both Failing</p>
-          <p>Marcus just told a room full of world leaders that "illegal migrants" is the wrong word entirely. Now he has to prove it.</p>
-        </div>
-        <svg class="chapter-arrow" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L8 3M13 8L8 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-
-      <a class="chapter-item" href="novel-1-3.html">
-        <span class="chapter-num">1.3</span>
-        <div class="chapter-body">
-          <p class="chapter-subtitle">The Stages, and the Man Who Stopped Listening</p>
-          <p>Marcus lays out exactly how the money works — until one man at the table makes it clear he was never really listening to any of it.</p>
-        </div>
-        <svg class="chapter-arrow" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L8 3M13 8L8 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-
-      <a class="chapter-item" href="novel-1-4.html">
-        <span class="chapter-num">1.4</span>
-        <div class="chapter-body">
-          <p class="chapter-subtitle">History Has Already Rendered Its Verdict</p>
-          <p>The French President asks who's left holding the bag if this doesn't work. Marcus answers with hard collateral, sovereign guarantees, and a historical comparison that turns the whole room quiet.</p>
-        </div>
-        <svg class="chapter-arrow" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L8 3M13 8L8 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-
-      <a class="chapter-item" href="novel-1-5.html">
-        <span class="chapter-num">1.5</span>
-        <div class="chapter-body">
-          <p class="chapter-subtitle">Religion and Public Order</p>
-          <p>Marcus draws a hard line on religion in the public square, and two European leaders push back immediately. Then he makes a prediction about what this zone becomes in twenty years that leaves the room in dead silence.</p>
-        </div>
-        <svg class="chapter-arrow" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L8 3M13 8L8 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-
-      <a class="chapter-item" href="novel-1-6.html">
-        <span class="chapter-num">1.6</span>
-        <div class="chapter-body">
-          <p class="chapter-subtitle">Finding the Right Island</p>
-          <p>Marcus narrows four Pacific island nations down to one — Haleloa. Then France turns to Australia and asks the question everyone's been avoiding: are you in?</p>
-        </div>
-        <svg class="chapter-arrow" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L8 3M13 8L8 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-
-    </div>
-
-    <p class="more-note">New chapters are added as they're published.</p>
-  </section>
-
-</main>
-
+<main id="top" class="novel-page"><section class="hero" aria-labelledby="title">
+ <img class="scene" src="images/novel/vancouver.webp" fetchpriority="high" width="2022" height="778" alt="">
+ <div class="wrap"><div class="lead"><div class="eyebrow">Vancouver  ·  April 2026</div>
+ <h1 id="title">Beauville:<br>Built by Migrants</h1><p>Some of the most powerful people in the world are choosing a name for a city that doesn’t exist yet.</p>
+ <div class="actions"><a class="primary" id="read" href="novel-1-1.html" data-part="1" data-resume="Continue" data-start="Start reading"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></svg><span>Start reading</span></a>
+ <a class="secondary" href="#chapters"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M8 5h13M8 12h13M8 19h13M3 5h1M3 12h1M3 19h1"/></svg>Chapters</a></div></div></div>
+ </section>
+ <section class="wrap directory" id="chapters" aria-labelledby="ctitle">
+ <div class="toolbar"><h2 id="ctitle">Chapters</h2><span>Published through 1.6</span>
+ <div class="views"><button aria-label="Grid view" title="Grid view" aria-pressed="true" data-layout="grid"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
+ <button aria-label="List view" title="List view" aria-pressed="false" data-layout="list"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M8 5h13M8 12h13M8 19h13M3 5h1M3 12h1M3 19h1"/></svg></button></div></div>
+ <ol id="entries"><li><a href="novel-1-1.html" data-part="1">
+  <div class="still"><img width="679" height="372" src="images/novel/1.webp" alt="" ></div>
+  <div class="caption"><h3><span>1.1</span>The Third Option</h3><p>Migration comes last on the summit agenda. When Marcus Lim takes the floor, he puts a map of the South Pacific on the screen.</p>
+  <div class="reward">Reading reward <strong>B$120</strong></div></div></a></li><li><a href="novel-1-2.html" data-part="2">
+  <div class="still"><img width="679" height="372" src="images/novel/2.webp" alt="" ></div>
+  <div class="caption"><h3><span>1.2</span>Two Approaches, Both Failing</h3><p>Marcus says the leaders at the table have got even the term “illegal migrant” wrong. Now he has to make his case.</p>
+  <div class="reward">Reading reward <strong>B$82</strong></div></div></a></li><li><a href="novel-1-3.html" data-part="3">
+  <div class="still"><img width="679" height="372" src="images/novel/3.webp" alt="" ></div>
+  <div class="caption"><h3><span>1.3</span>The Stages, and the Man Who Stopped Listening</h3><p>First a port, then shops, then exports. Marcus walks the room through the numbers. One man has already tuned out.</p>
+  <div class="reward">Reading reward <strong>B$67</strong></div></div></a></li><li><a href="novel-1-4.html" data-part="4">
+  <div class="still"><img width="679" height="372" src="images/novel/4.webp" alt="" loading="lazy"></div>
+  <div class="caption"><h3><span>1.4</span>History Has Already Rendered Its Verdict</h3><p>What if the island still can’t pay its way in eight years? The French president wants to know who will cover the shortfall.</p>
+  <div class="reward">Reading reward <strong>B$125</strong></div></div></a></li><li><a href="novel-1-5.html" data-part="5">
+  <div class="still"><img width="679" height="372" src="images/novel/5.webp" alt="" loading="lazy"></div>
+  <div class="caption"><h3><span>1.5</span>Religion and Public Order</h3><p>How many seats should a place of worship have? Marcus gives a number. Two European leaders object.</p>
+  <div class="reward">Reading reward <strong>B$76</strong></div></div></a></li><li><a href="novel-1-6.html" data-part="6">
+  <div class="still"><img width="679" height="372" src="images/novel/6.webp" alt="" loading="lazy"></div>
+  <div class="caption"><h3><span>1.6</span>Finding the Right Island</h3><p>Four Pacific nations have come down to one. With Haleloa on the map, France turns to Australia with a question no one has asked.</p>
+  <div class="reward">Reading reward <strong>B$102</strong></div></div></a></li></ol>
+ </section>
+ <aside><div class="wrap extra"><img src="images/novel/rider.webp" width="679" height="372" alt="" loading="lazy">
+ <div><div class="eyebrow">Other works · A standalone novella</div><h2>A Lone Rider: Across the Grassland</h2><p>He taught Penny to say no and reminded her to charge her e-bike every day. When he learned he would be shut down, he couldn’t tell her.</p><a class="more" href="ai-odyssey.html"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></svg>Read the novella</a></div></div></aside></main>
 <footer class="bz-footer">
   <div class="bz-wrap">
     <div class="bz-foot-id">
@@ -404,11 +101,11 @@
       <a href="qa.html">Q&amp;A</a>
       <a href="design-commons.html">Design Commons</a>
       <a href="forum.html">The Forum</a>
-      <a href="novel.html">EN</a>
-      <a href="novel-zh.html">中文</a>
-      <a href="index-fr.html">FR</a>
+      <a lang="en" href="novel.html">EN</a>
+      <a lang="zh" href="novel-zh.html">中文</a>
+      <a lang="fr" href="novel-fr.html">FR</a>
     </nav>
-    <p class="bz-foot-note">Beauville SEZ is a speculative novel and design-fiction project.</p>
+    <p class="bz-foot-note">Beauville SEZ is a speculative novel and design-fiction project. All views are concept renderings.</p>
   </div>
 </footer>
 </body>
