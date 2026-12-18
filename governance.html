@@ -22,255 +22,12 @@
 <link rel="alternate" hreflang="x-default" href="https://beauvillesez.org/governance.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --navy-deep: #0F2A4A;
-    --navy-mid: #1B3A6B;
-    --navy-soft: #2C4A70;
-    --sand: #F5F0E4;
-    --sand-warm: #EFE7D4;
-    --ocean-teal: #2C6E6B;
-    --gold-signal: #C89B3C;
-    --ink: #16202C;
-    --ink-soft: #4A5568;
-    --paper-line: #D8CFB8;
-    --white: #FFFFFF;
-
-    --font-display: 'Fraunces', serif;
-    --font-body: 'IBM Plex Sans', sans-serif;
-    --font-mono: 'IBM Plex Mono', monospace;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-
-  body {
-    font-family: var(--font-body);
-    background: var(--sand);
-    color: var(--ink);
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
-
-  a { color: inherit; text-decoration: none; }
-
-  /* ============ HEADER (shared) ============ */
-  header {
-    position: sticky; top: 0; z-index: 100;
-    background: rgba(245, 240, 228, 0.92);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--paper-line);
-  }
-
-  .header-top {
-    max-width: 1320px; margin: 0 auto; padding: 24px 40px 20px;
-    display: flex; align-items: center; justify-content: space-between; gap: 32px;
-  }
-
-  .brand { display: flex; align-items: center; gap: 16px; }
-  .brand-mark { width: 60px; height: 60px; flex-shrink: 0; }
-  .brand-mark img { width: 100%; height: 100%; object-fit: contain; }
-  .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
-
-  .brand-name {
-    font-family: var(--font-display); font-weight: 600; font-size: 32px;
-    letter-spacing: 0.045em; color: var(--navy-deep);
-  }
-
-  .brand-sub {
-    font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.18em;
-    color: var(--ink-soft); margin-top: 4px;
-  }
-
-  .tagline {
-    font-family: var(--font-display); font-style: italic; font-size: 16px;
-    color: var(--navy-soft); text-align: right; max-width: 280px;
-    padding-left: 24px; border-left: 1px solid var(--paper-line); line-height: 1.4;
-  }
-
-  .lang-switch { display: flex; gap: 6px; flex-shrink: 0; }
-
-  .lang-btn {
-    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.05em;
-    padding: 5px 11px; border: 1px solid var(--paper-line); border-radius: 20px;
-    color: var(--ink-soft); background: transparent; cursor: pointer; transition: all 0.2s ease;
-  }
-
-  .lang-btn:hover, .lang-btn.active {
-    border-color: var(--navy-mid); color: var(--navy-mid); background: rgba(27, 58, 107, 0.06);
-  }
-
-  nav.main-nav { background: var(--navy-deep); }
-
-  .nav-inner { max-width: 1320px; margin: 0 auto; padding: 0 40px; display: flex; align-items: center; }
-  .nav-links { display: flex; align-items: center; list-style: none; gap: 2px; }
-  .nav-links > li { position: relative; }
-
-  .nav-links a, .nav-links .dropdown-toggle {
-    display: flex; align-items: center; gap: 5px;
-    font-family: var(--font-mono); font-weight: 500; font-size: 12px; letter-spacing: 0.08em;
-    color: rgba(245, 240, 228, 0.82); padding: 15px 16px; cursor: pointer;
-    transition: all 0.2s ease; border-bottom: 2px solid transparent;
-    background: none; border: none;
-  }
-
-  .nav-links a.active { color: var(--gold-signal); border-bottom-color: var(--gold-signal); }
-  .nav-links a:hover, .nav-links .dropdown-toggle:hover {
-    color: var(--gold-signal); border-bottom-color: var(--gold-signal);
-  }
-
-  .nav-links .dropdown-toggle svg { width: 9px; height: 9px; transition: transform 0.2s ease; }
-  .has-dropdown:hover .dropdown-toggle svg { transform: rotate(180deg); }
-
-  .dropdown-menu {
-    position: absolute; top: 100%; left: 0; background: var(--white);
-    border: 1px solid var(--paper-line); border-radius: 4px; min-width: 200px;
-    box-shadow: 0 12px 32px rgba(15, 42, 74, 0.18);
-    opacity: 0; visibility: hidden; transform: translateY(-6px);
-    transition: all 0.2s ease; padding: 6px; z-index: 50;
-  }
-
-  .has-dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
-
-  .dropdown-menu a {
-    display: block; color: var(--ink); padding: 10px 14px;
-    font-size: 12.5px; letter-spacing: 0.03em; border-radius: 3px; border: none;
-  }
-
-  .dropdown-menu a:hover { background: var(--sand-warm); color: var(--navy-mid); border: none; }
-
-  /* ============ PAGE HERO ============ */
-  .page-hero {
-    max-width: 1320px; margin: 0 auto; padding: 64px 40px 8px;
-  }
-
-  .kicker {
-    display: inline-flex; align-items: center; gap: 10px;
-    font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.18em;
-    color: var(--ocean-teal); margin-bottom: 24px;
-  }
-
-  .kicker::before {
-    content: ''; width: 7px; height: 7px; border-radius: 50%;
-    background: var(--gold-signal); box-shadow: 0 0 0 3px rgba(200, 155, 60, 0.18);
-  }
-
-  .gov-hero-grid {
-    display: grid;
-    grid-template-columns: 1fr 1.05fr;
-    gap: 56px;
-    align-items: center;
-  }
-
-  .page-title {
-    font-family: var(--font-display); font-weight: 500;
-    font-size: clamp(30px, 3.6vw, 44px); line-height: 1.14;
-    letter-spacing: -0.01em; color: var(--navy-deep);
-  }
-
-  .page-lede {
-    margin-top: 22px; font-size: 16.5px; line-height: 1.72; color: var(--ink-soft); max-width: 560px;
-  }
-
-  /* ============ DIAGRAM ============ */
-  .diagram-panel {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .diagram-panel svg { width: 100%; height: auto; max-width: 500px; }
-
-  /* ============ MANDATE CARD ============ */
-  .mandate-card {
-    background: var(--navy-deep);
-    border-radius: 4px;
-    padding: 32px 30px;
-    margin-top: 28px;
-    position: relative;
-    overflow: hidden;
-    max-width: 560px;
-  }
-
-  .mandate-card::before {
-    content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%;
-    background: var(--gold-signal);
-  }
-
-  .mandate-eyebrow {
-    font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.16em;
-    color: var(--gold-signal); display: block; margin-bottom: 16px;
-  }
-
-  .mandate-card h3 {
-    font-family: var(--font-display); font-weight: 600; font-size: 22px;
-    color: var(--sand); margin-bottom: 16px; line-height: 1.3;
-  }
-
-  .mandate-card p {
-    font-size: 15px; line-height: 1.72; color: rgba(245, 240, 228, 0.78);
-  }
-
-  /* ============ CARD GRID (3 cards) ============ */
-  .cards-section {
-    max-width: 1320px; margin: 0 auto; padding: 56px 40px 80px;
-  }
-
-  .cards-grid-3 {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
-  }
-
-  .info-card {
-    background: var(--white); border: 1px solid var(--paper-line); border-radius: 4px;
-    padding: 30px 28px; position: relative;
-  }
-
-  .info-card::before {
-    content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px;
-    background: var(--ocean-teal); border-radius: 4px 4px 0 0;
-  }
-
-  .info-card .num {
-    font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.14em;
-    color: var(--ocean-teal); display: block; margin-bottom: 14px;
-  }
-
-  .info-card h3 {
-    font-family: var(--font-display); font-weight: 600; font-size: 18px;
-    color: var(--navy-deep); margin-bottom: 14px; line-height: 1.32;
-  }
-
-  .info-card p {
-    font-size: 14.5px; line-height: 1.68; color: var(--ink-soft);
-  }
-
-  .currency-symbol {
-    font-family: var(--font-display); font-weight: 600; font-size: 20px;
-    color: var(--gold-signal); margin-right: 2px;
-  }
-
-  /* ============ RESPONSIVE ============ */
-  @media (max-width: 980px) {
-    .header-top { flex-wrap: wrap; padding: 20px 24px; }
-    .tagline { display: none; }
-    .nav-inner { padding: 0 24px; overflow-x: auto; }
-    .nav-links { white-space: nowrap; }
-    .page-hero { padding: 40px 24px 8px; }
-    .gov-hero-grid { grid-template-columns: 1fr; gap: 32px; }
-    .mandate-card { max-width: 100%; }
-    .cards-section { padding: 8px 24px 60px; }
-    .cards-grid-3 { grid-template-columns: 1fr; }
-  }
-</style>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site-chrome.css">
+<link rel="stylesheet" href="css/governance.css">
+<script defer src="js/governance.js"></script>
 </head>
 <body>
-
 <header class="bz-header">
   <div class="bz-wrap">
     <a class="bz-brand" href="index.html">
@@ -288,103 +45,48 @@
     </nav>
     <div class="bz-tools">
       <div class="bz-lang" role="group" aria-label="Language">
-        <a href="governance.html" aria-current="true">EN</a>
-        <a href="governance-zh.html">中文</a>
-        <a href="governance-fr.html">FR</a>
+        <a lang="en" href="governance.html" aria-current="true">EN</a>
+        <a lang="zh" href="governance-zh.html">中文</a>
+        <a lang="fr" href="governance-fr.html">FR</a>
       </div>
       <a class="bz-login" href="login.html">Log in</a>
     </div>
   </div>
 </header>
-
-<main>
-
-  <section class="page-hero">
-    <div class="gov-hero-grid">
-      <div>
-        <span class="kicker">GOVERNANCE</span>
-        <h1 class="page-title">An international civic architecture designed to be trusted, not merely admired.</h1>
-        <p class="page-lede">Beauville SEZ operates under the Managed Autonomy Model: sovereignty remains with the host nation, governance responsibilities are distributed among sponsor nations, and daily life is bound by a strict, Singapore-inspired rule of law. The details are in the fiction — and still being written.</p>
-
-        <div class="mandate-card">
-          <span class="mandate-eyebrow">INTERNATIONAL GOVERNANCE</span>
-          <h3>How authority is divided</h3>
-          <p>Sponsor nations coordinate under the Managed Autonomy Model, each holding a defined mandate — security, education, public health, capital. The host nation retains full sovereignty and final veto over every core decision.</p>
-        </div>
-      </div>
-
-      <div class="diagram-panel">
-        <svg viewBox="0 0 440 440" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="220" cy="220" r="200" fill="none" stroke="#D8CFB8" stroke-width="1" stroke-dasharray="3 5"/>
-          <line x1="220" y1="20" x2="220" y2="420" stroke="#D8CFB8" stroke-width="1"/>
-          <line x1="20" y1="220" x2="420" y2="220" stroke="#D8CFB8" stroke-width="1"/>
-
-          <!-- spokes -->
-          <line x1="220" y1="220" x2="220" y2="80" stroke="#2C6E6B" stroke-width="1.4"/>
-          <line x1="220" y1="220" x2="360" y2="220" stroke="#2C6E6B" stroke-width="1.4"/>
-          <line x1="220" y1="220" x2="220" y2="360" stroke="#2C6E6B" stroke-width="1.4"/>
-          <line x1="220" y1="220" x2="80" y2="220" stroke="#2C6E6B" stroke-width="1.4"/>
-
-          <!-- host nation center -->
-          <circle cx="220" cy="220" r="56" fill="#0F2A4A"/>
-          <text x="220" y="213" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" letter-spacing="1.5" fill="#C89B3C">HOST NATION</text>
-          <text x="220" y="230" text-anchor="middle" font-family="Fraunces" font-weight="600" font-size="13" fill="#F5F0E4">Sovereignty</text>
-          <text x="220" y="244" text-anchor="middle" font-family="Fraunces" font-weight="600" font-size="13" fill="#F5F0E4">&amp; Veto</text>
-
-          <!-- mandate nodes -->
-          <circle cx="220" cy="80" r="42" fill="#FFFFFF" stroke="#2C6E6B" stroke-width="1.6"/>
-          <text x="220" y="76" text-anchor="middle" font-family="IBM Plex Mono" font-size="8" letter-spacing="1" fill="#4A5568">MANDATE</text>
-          <text x="220" y="90" text-anchor="middle" font-family="Fraunces" font-weight="600" font-size="12.5" fill="#0F2A4A">Security</text>
-
-          <circle cx="360" cy="220" r="42" fill="#FFFFFF" stroke="#2C6E6B" stroke-width="1.6"/>
-          <text x="360" y="216" text-anchor="middle" font-family="IBM Plex Mono" font-size="8" letter-spacing="1" fill="#4A5568">MANDATE</text>
-          <text x="360" y="230" text-anchor="middle" font-family="Fraunces" font-weight="600" font-size="12.5" fill="#0F2A4A">Education</text>
-
-          <circle cx="220" cy="360" r="42" fill="#FFFFFF" stroke="#2C6E6B" stroke-width="1.6"/>
-          <text x="220" y="356" text-anchor="middle" font-family="IBM Plex Mono" font-size="8" letter-spacing="1" fill="#4A5568">MANDATE</text>
-          <text x="220" y="370" text-anchor="middle" font-family="Fraunces" font-weight="600" font-size="12.5" fill="#0F2A4A">Public Health</text>
-
-          <circle cx="80" cy="220" r="42" fill="#FFFFFF" stroke="#2C6E6B" stroke-width="1.6"/>
-          <text x="80" y="216" text-anchor="middle" font-family="IBM Plex Mono" font-size="8" letter-spacing="1" fill="#4A5568">MANDATE</text>
-          <text x="80" y="230" text-anchor="middle" font-family="Fraunces" font-weight="600" font-size="12.5" fill="#0F2A4A">Capital</text>
-        </svg>
-      </div>
-    </div>
-  </section>
-
-  <section class="cards-section">
-    <div class="info-card" style="margin-bottom:22px">
-        <span class="num">DESIGN PRINCIPLE</span>
-        <h3>A managed, not an autonomous, zone</h3>
-        <p style="max-width:78ch;margin-bottom:12px">Every society carries its contradictions — invisible hierarchies, unspoken exclusions, conflicts no policy fully resolves. Beauville does not escape this by giving people a blank slate to govern themselves. It escapes it, if at all, through an unusual division of power: security, education, public health, and capital each answer to a different sponsor nation; the host nation holds final sovereignty and veto.</p>
-        <p style="max-width:78ch;margin-bottom:12px">What happens when people from entirely different backgrounds start over inside a system they didn't design — that is the question this project asks, not "what would people build if left alone."</p>
-      </div>
-
-    <div class="cards-grid-3">
-
-      <div class="info-card">
-        <span class="num">RULE OF LAW</span>
-        <h3>A code with no exceptions</h3>
-        <p>A Singapore-modeled legal code applies the moment residents arrive — clearly stated, strictly enforced, no exceptions. Commercial and civil disputes are handled through international arbitration, agreed to by the host nation itself.</p>
-      </div>
-
-      <div class="info-card">
-        <span class="num">CURRENCY</span>
-        <h3><span class="currency-symbol">฿</span>Beau Dollar</h3>
-        <p>Beau Dollar (฿ BD) is Beauville's official currency, introduced to anchor a functioning internal economy from the SEZ's founding. There is no physical cash — every Beau Dollar exists as a digital bank balance (aside from limited-edition commemorative coins).</p>
-      </div>
-
-      <div class="info-card">
-        <span class="num">TALENT PIPELINE</span>
-        <h3>Seven years, one path</h3>
-        <p>Any resident with seven years of good standing and consistent contribution earns a globally recognized work permit — a route out, not a life sentence. It's the mechanism the SEZ's designers call its "self-financing" promise to sponsor nations.</p>
-      </div>
-
-    </div>
-  </section>
-
+<main id="top" class="gov-page">
+<section class="hero"><div class="inner"><div class="lead">
+<small>Governance</small>
+<h1>Who governs Beauville?</h1>
+<p class="deck">Haleloa holds sovereignty. Sponsor nations share responsibility. Where does that leave the people who live here?</p>
+<p>In the novel, a deal struck at the G7 shapes everything from a child’s schooling to a worker’s right to leave the island for a job abroad.</p>
+<div class="actions"><a class="button" href="#authority">Explore the model</a><a class="" href="official-documents.html">Official documents</a></div></div>
+<img class="arrival" src="images/governance/chamber.webp" fetchpriority="high" width="1450" height="967" alt="Delegates seated around the council table in Beauville"></div></section>
+<div class="chapters"><div class="inner"><a href="#authority">Authority</a><a href="#law">Rule of law</a><a href="#path">Seven years</a><a href="#money">Currency</a><a href="#debate">Public debate</a></div></div>
+<section class="inner block" id="authority"><small>Managed Autonomy Model</small>
+<h2>How authority is divided</h2>
+<div class="roles"><div><h3>Haleloa</h3><p>The host nation retains full sovereignty over Loa Island. It can veto any core decision, even when the sponsor nations agree.</p></div>
+<div><h3>Sponsor nations</h3><p>Four fields of responsibility pass to different sponsor nations. A decision that touches more than one field calls for coordination.</p></div></div>
+<div class="principle"><small>DESIGN PRINCIPLE</small><h3>A managed, not an autonomous, zone</h3><p>Every society carries its contradictions — invisible hierarchies, unspoken exclusions, conflicts no policy fully resolves. Beauville does not escape this by giving people a blank slate to govern themselves. It escapes it, if at all, through an unusual division of power: security, education, public health, and capital each answer to a different sponsor nation; the host nation holds final sovereignty and veto.</p><p>What happens when people from entirely different backgrounds start over inside a system they didn't design — that is the question this project asks, not "what would people build if left alone."</p></div>
+<div class="case"><small>A hypothetical case</small><h3>A school by the harbour</h3>
+<p>A growing neighbourhood needs a school. The proposed site sits beside a busy freight terminal. Choose a mandate to see what each sponsor would need to consider.</p>
+<div class="options">
+<button type="button" aria-pressed="true" aria-controls="answer0"><svg width="25" height="25" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2 3 6v6c0 5 6 9 9 10 3-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>Security</button><button type="button" aria-pressed="false" aria-controls="answer1"><svg width="25" height="25" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>Education</button><button type="button" aria-pressed="false" aria-controls="answer2"><svg width="25" height="25" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z"/></svg>Public health</button><button type="button" aria-pressed="false" aria-controls="answer3"><svg width="25" height="25" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M2 8l10-6 10 6H2ZM5 11v7m5-7v7m4-7v7m5-7v7M2 21h20"/></svg>Capital</button></div><p class="answer" id="answer0">Can children reach the school without crossing a truck route? A safer entrance might force the port to move its loading gate.</p><p class="answer" id="answer1" hidden>How many classrooms will families need next year? A cheaper site inland might put the school out of walking distance.</p><p class="answer" id="answer2" hidden>How much noise and exhaust would reach the playground? Would moving it away from the docks make the site suitable?</p><p class="answer" id="answer3" hidden>Who pays to reroute the trucks? Once that cost is included, which site is more affordable over the school’s lifetime?</p></div></section>
+<section class="sand" id="law"><div class="inner split"><img loading="lazy" src="images/governance/forum.webp" width="1200" height="800" alt="A public hall in Beauville">
+<div><small>Rule of law</small><h2>Which rules apply?</h2>
+<p>Beauville’s legal code takes effect for residents as soon as they arrive. The authors of the plan draw on Singapore’s approach to clear rules and strict enforcement.</p>
+<p>For civil and commercial disputes, Haleloa has agreed to international arbitration. Imagine a builder and the port disagreeing over payment for a completed pier. That is the kind of dispute an arbitrator would hear.</p>
+<a class="" href="official-documents.html">Read the official documents</a></div></div></section>
+<section class="inner block" id="path"><small>Work and mobility</small><h2>The seven-year path</h2>
+<div class="timeline"><div><h3>Arrival</h3><p>A resident starts a new life under rules negotiated before they arrived.</p></div><div><h3>Seven years on Loa</h3><p>The proposal requires both good standing and consistent contribution throughout those years.</p></div><div><h3>A permit to work abroad</h3><p>In the novel, residents who meet both conditions earn a globally recognised work permit, opening a way to employment elsewhere.</p></div></div><aside>The permit belongs to the fictional world of Beauville. This website cannot issue real work or immigration documents.</aside></section>
+<section class="money" id="money"><div class="inner split"><div><small>Currency</small><h2>The Beau Dollar</h2>
+<p>Suppose a harbour café charges 12 Beau Dollars for lunch. The customer pays from a digital balance. The café receives a credit in its account.</p>
+<p>Beauville uses no cash for everyday trade. The only coins in the story are limited commemorative editions.</p><a class="" href="qa.html">Beau Dollar Q&A</a></div>
+<div class="receipt"><div class="pair"><b>Beauville SEZ</b><span>Example</span></div><div class="amount"><img src="images/governance/beau_symbol_64.png" width="64" height="64" alt="Beau Dollar">12.00</div>
+<div class="pair"><span>Lunch at the harbour</span><b>12.00 BD</b></div>
+<p>Plain text notation · 12.00 BD</p></div></div></section>
+<section id="debate" class="inner block"><small>Public debate</small><h2>Who can challenge a decision?</h2>
+<p>These questions are open for discussion. How would you write the rules?</p><details><summary>Who reviews a veto?</summary><p>If Haleloa blocks a school site, should it publish its reasons? Should residents be able to request a second hearing?</p></details><details><summary>What counts as a contribution?</summary><p>A resident leaves paid work to care for a sick parent in year six. Should that time count towards the seven years? Who should decide?</p></details><details><summary>What if an account is frozen?</summary><p>In a cashless city, how could a family buy food while it appeals an account freeze? How quickly should someone have to respond?</p></details><div class="actions"><a class="button" href="forum.html">Visit the Forum</a><a class="" href="novel.html">Read the novel</a></div></section>
 </main>
-
 <footer class="bz-footer">
   <div class="bz-wrap">
     <div class="bz-foot-id">
@@ -400,11 +102,11 @@
       <a href="qa.html">Q&amp;A</a>
       <a href="design-commons.html">Design Commons</a>
       <a href="forum.html">The Forum</a>
-      <a href="governance.html">EN</a>
-      <a href="governance-zh.html">中文</a>
-      <a href="governance-fr.html">FR</a>
+      <a lang="en" href="governance.html">EN</a>
+      <a lang="zh" href="governance-zh.html">中文</a>
+      <a lang="fr" href="governance-fr.html">FR</a>
     </nav>
-    <p class="bz-foot-note">Beauville SEZ is a speculative novel and design-fiction project.</p>
+    <p class="bz-foot-note">Beauville SEZ is a speculative novel and design-fiction project. All views are concept renderings.</p>
   </div>
 </footer>
 </body>
