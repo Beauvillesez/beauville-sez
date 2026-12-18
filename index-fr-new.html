@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y5KJ0RNDEX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Y5KJ0RNDEX');
+  </script>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beauville SEZ — Une expérience spéculative sur la souveraineté, le capital et les peuples</title>
+  <meta name="description" content="Beauville SEZ : un roman spéculatif et un projet de design fiction sur la souveraineté, le capital et la migration.">
+  <link rel="icon" href="images/home/emblem-blue.png">
+  <link rel="canonical" href="https://beauvillesez.org/index-fr.html">
+  <link rel="alternate" hreflang="en" href="https://beauvillesez.org/index.html">
+  <link rel="alternate" hreflang="fr" href="https://beauvillesez.org/index-fr.html">
+  <link rel="alternate" hreflang="zh" href="https://beauvillesez.org/index-zh.html">
+  <link rel="alternate" hreflang="x-default" href="https://beauvillesez.org/index.html">
+  <meta property="og:title" content="Beauville SEZ">
+  <meta property="og:description" content="Un roman spéculatif sur la souveraineté, le capital et la migration.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://beauvillesez.org/index-fr.html">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image" content="https://beauvillesez.org/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --surface-100:#fbf8f3; --surface-200:#f3ece0; --surface-300:#e7eef8;
+      --ink:#12203a; --ink-muted:#4a5670; --hairline:#d6cdbd;
+      --brand:#044396; --brand-strong:#0a2a5e; --accent:#e48f2e; --accent-text:#9a4f0c;
+      --dusk:#fbe3cc; --lagoon:#14707e; --on-dark-muted:#c9d6ec;
+      --serif:'Source Serif 4','Noto Serif SC',Georgia,serif;
+      --sans:'Source Sans 3','Noto Sans SC',system-ui,sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--surface-100); color:var(--ink); font-family:var(--sans); font-size:17px; line-height:28px; }
+    a { color:var(--brand); } a:hover { color:var(--brand-strong); }
+    a:focus-visible, button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+    img { max-width:100%; height:auto; }
+    .wrap { max-width:1120px; margin:0 auto; padding:0 32px; }
+    .sec { padding-top:96px; padding-bottom:96px; }
+    .kicker { margin:0; font-size:13px; line-height:16px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; }
+    .h1 { margin:0; font-family:var(--serif); font-size:40px; line-height:46px; font-weight:600; }
+    .h3 { margin:0; font-family:var(--serif); font-size:28px; line-height:34px; font-weight:600; }
+    .btn { display:inline-flex; align-items:center; min-height:48px; padding:0 24px; border-radius:8px; font-weight:600; text-decoration:none; }
+    figure { margin:0; }
+    figcaption { margin-top:10px; font-size:14px; line-height:20px; color:var(--ink-muted); }
+
+    /* header */
+    .site-header { background:var(--surface-100); border-bottom:1px solid var(--hairline); }
+    .site-header .wrap { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; padding-top:12px; padding-bottom:12px; }
+    .brand { display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--ink); }
+    .brand img { width:48px; height:48px; object-fit:contain; }
+    .brand span { font-family:var(--serif); font-size:22px; font-weight:600; }
+    .main-nav { display:flex; flex-wrap:wrap; gap:4px 16px; font-size:14px; font-weight:600; letter-spacing:.04em; }
+    .main-nav a { text-decoration:none; }
+    .header-tools { display:flex; align-items:center; gap:12px; }
+    .lang { display:flex; border:1px solid var(--hairline); border-radius:999px; padding:3px; font-size:14px; font-weight:600; }
+    .lang a { color:var(--ink); padding:6px 12px; text-decoration:none; border-radius:999px; }
+    .lang a[aria-current] { background:var(--brand); color:#fff; }
+    .login { font-size:15px; font-weight:600; padding:10px 4px; }
+
+    /* hero */
+    .hero { background:var(--brand-strong); color:#fff; }
+    .hero .wrap { display:flex; flex-wrap:wrap; gap:56px; align-items:center; padding-top:88px; padding-bottom:88px; }
+    .hero-text { flex:1 1 460px; min-width:0; display:flex; flex-direction:column; gap:24px; }
+    .hero-text img { width:88px; height:88px; object-fit:contain; }
+    .hero h1 { margin:0; font-family:var(--serif); font-size:46px; line-height:52px; font-weight:600; letter-spacing:-.01em; }
+    .hero p.lede { margin:0; font-size:19px; line-height:30px; color:#e2e9f5; max-width:60ch; }
+    .hero .ctas { display:flex; flex-wrap:wrap; gap:16px; }
+    .btn-light { background:#fff; color:var(--brand-strong); } .btn-light:hover { background:var(--surface-300); color:var(--brand-strong); }
+    .btn-ghost { border:1px solid var(--on-dark-muted); color:#fff; } .btn-ghost:hover { background:rgba(255,255,255,.08); color:#fff; }
+    .hero figure { flex:1 1 420px; min-width:0; }
+    .hero figure img { width:100%; aspect-ratio:4/5; object-fit:cover; object-position:20% 50%; border-radius:16px; display:block; }
+    .hero figcaption { color:var(--on-dark-muted); }
+
+    /* island */
+    .island .wrap { display:flex; flex-direction:column; gap:40px; }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:32px; }
+    .grid-2 img { width:100%; aspect-ratio:3/2; object-fit:cover; border-radius:16px; display:block; }
+
+    .views { border-top:1px solid var(--hairline); }
+    .views .wrap { display:flex; flex-direction:column; gap:32px; }
+    .gallery-head { display:flex; flex-direction:column; gap:8px; }
+    .gallery-head p { margin:0; color:var(--ink-muted); font-size:16px; }
+    .slides { position:relative; }
+    .slide-track { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth; scrollbar-width:none; }
+    .slide-track::-webkit-scrollbar { display:none; }
+    .slide { flex:0 0 100%; margin:0; scroll-snap-align:start; }
+    .slide img { width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; display:block; border-radius:16px; }
+    .slide img.portrait { object-fit:contain; }
+    .slide figcaption { margin-top:10px; }
+    .slide-btn { position:absolute; top:calc(50% - 15px); transform:translateY(-50%); width:48px; height:48px; border:0; border-radius:999px; background:rgba(255,255,255,.85); color:var(--brand-strong); font-size:26px; line-height:1; cursor:pointer; }
+    .slide-btn:hover { background:#fff; }
+    .slide-btn.prev { left:12px; } .slide-btn.next { right:12px; }
+    .slide-bar { display:flex; align-items:center; justify-content:center; gap:16px; margin-top:14px; }
+    .slide-dots { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
+    .slide-dots button { width:10px; height:10px; padding:0; border:0; border-radius:999px; background:var(--hairline); cursor:pointer; }
+    .slide-dots button[aria-current="true"] { background:var(--brand); width:24px; }
+    .slide-play { border:1px solid var(--hairline); background:transparent; border-radius:999px; padding:4px 12px; font-size:14px; color:var(--ink-muted); cursor:pointer; }
+
+    /* reflections */
+    .refl { background:var(--surface-200); }
+    .refl .wrap { display:flex; flex-wrap:wrap; gap:56px; }
+    .refl-intro { flex:1 1 320px; min-width:0; display:flex; flex-direction:column; gap:12px; }
+    .refl ol { flex:2 1 520px; min-width:0; margin:0; padding:0; list-style:none; }
+    .refl li { display:flex; gap:20px; padding:20px 0; border-top:1px solid var(--hairline); }
+    .refl li:last-child { border-bottom:1px solid var(--hairline); }
+    .refl li .n { font-family:var(--serif); font-size:28px; line-height:34px; color:var(--brand); width:32px; flex:none; }
+
+    /* invitation */
+    .invite .wrap { display:flex; flex-wrap:wrap; align-items:center; gap:56px; }
+    .invite-text { flex:1 1 420px; min-width:0; display:flex; flex-direction:column; gap:24px; }
+    .invite-text .kicker { margin:0; }
+    .invite blockquote { margin:0; font-family:var(--serif); font-size:28px; line-height:40px; }
+    .invite figure { flex:0 1 440px; min-width:0; margin:0 auto; }
+    .invite figure img { width:100%; height:auto; border-radius:16px; display:block; }
+    .invite blockquote p { margin:0 0 16px; } .invite blockquote p:last-child { margin:0; }
+
+    /* stories */
+    .stories { border-top:1px solid var(--hairline); }
+    .stories .wrap { display:flex; flex-direction:column; gap:40px; }
+    .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:32px; }
+    .card { display:flex; flex-direction:column; gap:16px; border:1px solid var(--hairline); border-radius:8px; padding:24px; background:#fff; }
+    .card .pic { width:100%; aspect-ratio:4/3; border-radius:4px; display:block; }
+    .card .pic.contain { object-fit:contain; background:var(--surface-200); padding:12px; }
+    .card .pic.cover { object-fit:cover; }
+    .card p { margin:0; }
+    .card a.more { font-weight:600; margin-top:auto; }
+
+    /* pathways */
+    .paths { background:var(--surface-300); }
+    .paths .wrap { display:flex; flex-direction:column; gap:40px; }
+    .path-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+    .path { display:flex; flex-direction:column; gap:10px; background:var(--surface-100); border:1px solid var(--hairline); border-radius:8px; padding:24px; }
+    .path-top { display:flex; align-items:center; gap:10px; }
+    .path-num { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:999px; background:var(--accent); color:var(--ink); font-size:14px; font-weight:600; }
+    .path h3 { margin:0; font-size:21px; line-height:28px; font-weight:600; }
+    .path p { margin:0; font-size:16px; line-height:26px; color:var(--ink-muted); }
+    .path .cta { margin-top:auto; font-weight:600; }
+    .path .soon { margin-top:auto; font-weight:600; color:var(--ink-muted); }
+
+    /* closing */
+    .closing { background:var(--dusk); }
+    .closing .wrap { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:24px; padding-top:80px; padding-bottom:80px; }
+    .closing p { margin:0; font-size:19px; line-height:30px; }
+    .btn-brand { background:var(--brand); color:#fff; } .btn-brand:hover { background:var(--brand-strong); color:#fff; }
+
+    /* footer */
+    .site-footer { background:var(--brand-strong); color:#fff; }
+    .site-footer .wrap { padding-top:56px; padding-bottom:56px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:32px; }
+    .foot-id { display:flex; align-items:center; gap:20px; }
+    .foot-id img { width:72px; height:72px; object-fit:contain; }
+    .foot-id div { display:flex; flex-direction:column; gap:4px; font-size:14px; line-height:20px; letter-spacing:.06em; color:var(--on-dark-muted); }
+    .foot-nav { display:flex; flex-wrap:wrap; gap:8px 24px; font-size:15px; font-weight:600; }
+    .foot-nav a { color:#fff; }
+    .foot-note { flex:1 1 100%; margin:0; font-size:14px; line-height:20px; color:var(--on-dark-muted); }
+
+    @media (max-width:640px) {
+      .wrap { padding:0 16px; }
+      .sec { padding-top:56px; padding-bottom:56px; }
+      .hero .wrap { padding-top:56px; padding-bottom:56px; gap:40px; }
+      .hero h1 { font-size:32px; line-height:38px; }
+      .h1 { font-size:30px; line-height:36px; }
+      .invite blockquote { font-size:20px; line-height:31px; }
+      .main-nav { order:3; width:100%; gap:6px 18px; letter-spacing:0; font-size:15px; padding:2px 0; }
+      .main-nav .wide { display:none; }
+      .slide img { aspect-ratio:4/3; }
+      .slide-btn { width:38px; height:38px; font-size:22px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index-fr.html">
+      <img src="images/home/emblem-blue.png" alt="Emblème de Beauville SEZ" width="256" height="256">
+      <span>Beauville SEZ</span>
+    </a>
+    <nav class="main-nav" aria-label="Menu principal">
+      <a href="about-fr.html">À propos</a>
+      <a href="governance-fr.html">Gouvernance</a>
+      <a href="novel.html">Le roman</a>
+      <a href="official-documents-fr.html">Documents<span class="wide"> officiels</span></a>
+      <a href="e-residency-fr.html">E-résidence</a>
+      <a href="qa-fr.html">Q&amp;R</a>
+      <a href="#ways-in">Participer</a>
+    </nav>
+    <div class="header-tools">
+      <div class="lang" role="group" aria-label="Langue">
+        <a lang="en" href="index.html">EN</a>
+        <a lang="zh" href="index-zh.html">中文</a>
+        <a lang="fr" href="index-fr.html" aria-current="true">FR</a>
+      </div>
+      <a class="login" href="login-fr.html">Connexion</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <img src="images/home/emblem-white.png" alt="" width="256" height="256">
+      <p class="kicker" style="color:var(--on-dark-muted)">Beauville SEZ · Île de Loa · Haleloa</p>
+      <h1>Une expérience spéculative pour redéfinir la souveraineté, le capital et les peuples — à la recherche de ses coordonnées dans le Pacifique.</h1>
+      <p class="lede">Un roman spéculatif sur la souveraineté, le capital et la migration. Tout commence par une proposition faite dans une salle du sommet du G7, puis suit les failles qui s’ouvrent avec le temps.</p>
+      <div class="ctas">
+        <a class="btn btn-light" href="novel.html">Découvrir Beauville →</a>
+        <a class="btn btn-ghost" href="#ways-in">Rejoindre la communauté</a>
+      </div>
+    </div>
+    <figure>
+      <img src="images/home/lighthouse.webp" alt="Un phare sur l’île de Loa au coucher du soleil" width="1021" height="638">
+      <figcaption>Vue d’artiste · Île de Loa</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="island" aria-labelledby="see">
+  <div class="wrap sec">
+    <div style="display:flex;flex-direction:column;gap:12px;max-width:68ch">
+      <p class="kicker" style="color:var(--lagoon)">L’île</p>
+      <h2 id="see" class="h1">Découvrez le lieu de l’histoire</h2>
+    </div>
+    <div class="grid-2">
+      <figure>
+        <img src="images/home/goddess-plaza.webp" alt="La place du port et la statue de la Gardienne de Beauville" loading="lazy" width="1536" height="1024">
+        <figcaption>Vue d’artiste · Île de Loa · La place du port et la Gardienne de Beauville</figcaption>
+      </figure>
+      <figure>
+        <img src="images/home/waterfront.webp" alt="Le front de mer en projet" loading="lazy" width="1536" height="1024">
+        <figcaption>Vue d’artiste · Île de Loa · Le front de mer en projet</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="refl" aria-labelledby="refl">
+  <div class="wrap sec">
+    <div class="refl-intro">
+      <p class="kicker" style="color:var(--accent-text)">Réflexions civiques</p>
+      <h2 id="refl" class="h1">Les questions que pose Beauville. Quelle est votre réponse ?</h2>
+      <p style="margin:8px 0 0">Les six premières sections du roman les explorent. <a href="novel.html">Découvrir Beauville</a></p>
+    </div>
+    <ol>
+      <li><span class="n">1</span><span>Existe-t-il une troisième voie entre soutenir les migrants et les expulser ?</span></li>
+      <li><span class="n">2</span><span>Si chaque enfant est un immigré, l’opposition « nous contre eux » tient-elle encore ?</span></li>
+      <li><span class="n">3</span><span>Limiter la taille des lieux de culte, est-ce protéger la foi ou l’apprivoiser ?</span></li>
+      <li><span class="n">4</span><span>Une zone bâtie pour des migrants sans papiers pourrait-elle dépasser les villes occidentales qui l’ont créée ?</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="invite" aria-label="Une invitation">
+  <div class="wrap sec">
+    <div class="invite-text">
+      <p class="kicker" style="color:var(--ink-muted)">Une invitation</p>
+      <blockquote>
+        <p>« Nous ne savons pas encore ce que deviendra une grande partie de ce monde. Mais Beauville a été bâtie pour ceux qui cherchent encore leur chemin. Elle est ouverte à quiconque se sent perdu.</p>
+        <p>Si vous avez besoin d’un lieu qui vous accueille au lieu de vous juger, Beauville vous ouvre grand ses bras. »</p>
+      </blockquote>
+      <p class="kicker" style="color:var(--ink-muted);font-size:14px;line-height:20px">— Marcus Lim</p>
+    </div>
+    <figure>
+      <img src="images/home/guardian-of-beauville.webp" alt="La Gardienne de Beauville, statue ailée sur une proue de pierre dominant le port" width="900" height="1178" loading="lazy">
+      <figcaption>Vue d’artiste · Île de Loa · La Gardienne de Beauville</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="stories" aria-labelledby="feat">
+  <div class="wrap sec">
+    <h2 id="feat" class="h1">Deux histoires venues de la zone</h2>
+    <div class="cards">
+      <article class="card">
+        <img class="pic contain" src="images/home/sample-certificate.jpg" alt="Spécimen de certificat de mariage de Beauville, numéro B26-000X" loading="lazy" width="1280" height="860">
+        <p class="kicker" style="color:var(--lagoon)">E-Mariage</p>
+        <h3 class="h3">Un certificat de mariage pour deux E&#8209;résidents, humains ou IA</h3>
+        <p>Un rituel civique au sein de l’histoire, pas un mariage légal. Chaque certificat porte son propre numéro. Inscription en français, en anglais ou en chinois.</p>
+        <a class="more" href="e-wedding-fr.html">Comment ça marche et inscription →</a>
+      </article>
+      <article class="card">
+        <img class="pic cover" src="images/home/lone-rider.jpg" alt="Un cavalier solitaire traversant une prairie dorée" loading="lazy" width="960" height="720">
+        <p class="kicker" style="color:var(--lagoon)">Archive externe · Novella (en anglais)</p>
+        <h3 class="h3">A Lone Rider</h3>
+        <p>Une histoire d’IA, d’êtres humains et du système qui les domine. Penny perd son compagnon IA. Ah Ye perd sa femme bien-aimée. Le même système les leur enlève.</p>
+        <a class="more" href="ai-odyssey.html">Lire A Lone Rider →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="ways-in" class="paths" aria-labelledby="paths">
+  <div class="wrap sec">
+    <div style="display:flex;flex-direction:column;gap:12px;max-width:68ch">
+      <p class="kicker" style="color:var(--ink-muted)">Voies de participation</p>
+      <h2 id="paths" class="h1">Quel que soit le chemin qui vous a mené ici, il existe de nombreuses façons de participer.</h2>
+    </div>
+    <div class="path-grid">
+      <div class="path"><div class="path-top"><span class="path-num">01</span><span class="kicker" style="color:var(--ink-muted)">Lire</span></div>
+        <h3>Lire la fiction Beauville</h3><p>Marcus défend le projet de zone devant le G7.</p><a class="cta" href="novel.html">Commencer la lecture →</a></div>
+      <div class="path"><div class="path-top"><span class="path-num">02</span><span class="kicker" style="color:var(--ink-muted)">Étudier</span></div>
+        <h3>Explorer les documents de gouvernance</h3><p>La charte, les protocoles monétaires et les garanties civiques.</p><a class="cta" href="official-documents-fr.html">Lire les documents →</a></div>
+      <div class="path"><div class="path-top"><span class="path-num">03</span><span class="kicker" style="color:var(--ink-muted)">Créer</span></div>
+        <h3>Participer à la conception</h3><p>Concevez le drapeau, l’emblème, la monnaie, les documents et l’hymne.</p><a class="cta" href="design-commons-fr.html">Ouvrir le Design Commons →</a></div>
+      <div class="path"><div class="path-top"><span class="path-num">04</span><span class="kicker" style="color:var(--ink-muted)">S’inscrire</span></div>
+        <h3>Inscription au E&#8209;Mariage</h3><p>Un rituel civique au sein de l’histoire, pas un mariage légal.</p><a class="cta" href="e-wedding-fr.html">Comment ça marche et inscription →</a></div>
+      <div class="path"><div class="path-top"><span class="path-num">05</span><span class="kicker" style="color:var(--ink-muted)">Postuler</span></div>
+        <h3>Demander l’E&#8209;résidence</h3><p>Parlez-nous de votre parcours et de vos raisons de nous rejoindre.</p><a class="cta" href="e-residency-fr.html">Commencer la candidature →</a></div>
+      <div class="path"><div class="path-top"><span class="path-num">06</span><span class="kicker" style="color:var(--ink-muted)">Partager</span></div>
+        <h3>Racontez votre histoire</h3><p>Ce n’est pas une candidature. Racontez une expérience ou un tournant.</p><a class="cta" href="story-fr.html">Racontez votre histoire →</a></div>
+      <div class="path"><div class="path-top"><span class="path-num">07</span><span class="kicker" style="color:var(--ink-muted)">Gagner</span></div>
+        <h3>Gagner des Beau Dollars</h3><p>En vous inscrivant, en lisant ou en participant aux concours de design.</p><a class="cta" href="qa-fr.html">Comment fonctionnent les Beau Dollars →</a></div>
+      <div class="path"><div class="path-top"><span class="path-num">08</span><span class="kicker" style="color:var(--ink-muted)">Dépenser</span></div>
+        <h3>Dépenser des Beau Dollars</h3><p>Pour des articles dérivés, des locations et des activités de loisir.</p><span class="soon">Marché civique bientôt disponible</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="views" aria-labelledby="views">
+  <div class="wrap sec">
+    <div class="gallery-head">
+      <h2 id="views" class="h1">D’autres vues de l’île</h2>
+      <p>Vues d’artiste. Faites glisser ou utilisez les flèches pour parcourir.</p>
+    </div>
+    <div class="slides" aria-roledescription="carousel" aria-label="Vues de l’île">
+      <div class="slide-track" tabindex="0">
+        <figure class="slide"><img src="images/gallery/city-coast.webp" srcset="images/gallery/city-coast-sm.webp 640w, images/gallery/city-coast.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="La ville le long de la côte" loading="eager" width="1536" height="1024"><figcaption>La ville le long de la côte</figcaption></figure>
+        <figure class="slide"><img src="images/gallery/mountain-harbour.webp" srcset="images/gallery/mountain-harbour-sm.webp 640w, images/gallery/mountain-harbour.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="Le port au pied de la montagne" loading="lazy" width="1536" height="1024"><figcaption>Le port au pied de la montagne</figcaption></figure>
+        <figure class="slide"><img src="images/gallery/civic-avenue.webp" srcset="images/gallery/civic-avenue-sm.webp 640w, images/gallery/civic-avenue.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="L’avenue civique" loading="lazy" width="1536" height="1024"><figcaption>L’avenue civique</figcaption></figure>
+        <figure class="slide"><img src="images/gallery/lagoon-walk.webp" srcset="images/gallery/lagoon-walk-sm.webp 640w, images/gallery/lagoon-walk.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="La promenade du lagon" loading="lazy" width="1536" height="1024"><figcaption>La promenade du lagon</figcaption></figure>
+        <figure class="slide"><img src="images/gallery/open-pavilion.webp" srcset="images/gallery/open-pavilion-sm.webp 640w, images/gallery/open-pavilion.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="Un pavillon en plein air" loading="lazy" width="1536" height="1024"><figcaption>Un pavillon en plein air</figcaption></figure>
+        <figure class="slide"><img src="images/gallery/planning-table.webp" srcset="images/gallery/planning-table-sm.webp 640w, images/gallery/planning-table.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="Des résidents planifient ensemble" loading="lazy" width="1536" height="1024"><figcaption>Des résidents planifient ensemble</figcaption></figure>
+        <figure class="slide"><img src="images/gallery/council-chamber.webp" srcset="images/gallery/council-chamber-sm.webp 640w, images/gallery/council-chamber.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="La salle du conseil" loading="lazy" width="1536" height="1024"><figcaption>La salle du conseil</figcaption></figure>
+        <figure class="slide"><img src="images/gallery/forum-hall.webp" srcset="images/gallery/forum-hall-sm.webp 640w, images/gallery/forum-hall.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="La salle du Forum" loading="lazy" width="1536" height="1024"><figcaption>La salle du Forum</figcaption></figure>
+        <figure class="slide"><img src="images/gallery/harbour-dusk.webp" srcset="images/gallery/harbour-dusk-sm.webp 640w, images/gallery/harbour-dusk.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="Le port au crépuscule" loading="lazy" width="1536" height="1024"><figcaption>Le port au crépuscule</figcaption></figure>
+        <figure class="slide"><img src="images/gallery/night-waterfront.webp" srcset="images/gallery/night-waterfront-sm.webp 640w, images/gallery/night-waterfront.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="Le front de mer la nuit" loading="lazy" width="1536" height="1024"><figcaption>Le front de mer la nuit</figcaption></figure>
+      </div>
+      <button type="button" class="slide-btn prev" aria-label="Image précédente">&#8249;</button>
+      <button type="button" class="slide-btn next" aria-label="Image suivante">&#8250;</button>
+    </div>
+    <div class="slide-bar">
+      <div class="slide-dots" role="group" aria-label="Choisir une image"></div>
+      <button type="button" class="slide-play" aria-pressed="false">Pause</button>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <div style="flex:1 1 480px;min-width:0;display:flex;flex-direction:column;gap:12px">
+      <h2 class="h1">Commencez par le roman.</h2>
+      <p>Marcus porte le projet de zone devant le G7. La suite est encore en train de s’écrire.</p>
+    </div>
+    <a class="btn btn-brand" href="novel.html">Découvrir Beauville →</a>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-id">
+      <img src="images/home/emblem-white.png" alt="Emblème de Beauville SEZ" width="256" height="256">
+      <div>
+        <span>04°17'S · 168°42'W</span>
+        <span>FONDÉE — ENCORE EN ÉCRITURE</span>
+        <span>MODÈLE D'AUTONOMIE ENCADRÉE · CADRE DU G7</span>
+      </div>
+    </div>
+    <nav class="foot-nav" aria-label="Pied de page">
+      <a href="governance-fr.html">Gouvernance</a>
+      <a href="qa-fr.html">Q&amp;R</a>
+      <a href="design-commons-fr.html">Design Commons</a>
+      <a href="forum-fr.html">Le Forum</a>
+      <a href="index.html">EN</a>
+      <a href="index-zh.html">中文</a>
+      <a href="index-fr.html">FR</a>
+    </nav>
+    <p class="foot-note">Beauville SEZ est un roman spéculatif et un projet de design fiction. Les images sont des vues d’artiste.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var track=document.querySelector('.slide-track'); if(!track) return;
+  var slides=track.querySelectorAll('.slide'), dots=document.querySelector('.slide-dots'), play=document.querySelector('.slide-play');
+  var n=slides.length, cur=0, timer=null, paused=false;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  slides.forEach(function(sl,i){
+    var b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label','Image '+(i+1)+' sur '+n);
+    b.addEventListener('click',function(){go(i);stop();}); dots.appendChild(b);
+  });
+  function mark(){ dots.querySelectorAll('button').forEach(function(b,i){ b.setAttribute('aria-current',i===cur?'true':'false'); }); }
+  function go(i){ cur=(i+n)%n; track.scrollTo({left:cur*track.clientWidth}); mark(); }
+  track.addEventListener('scroll',function(){ var i=Math.round(track.scrollLeft/track.clientWidth); if(i!==cur){cur=i;mark();} },{passive:true});
+  document.querySelector('.slide-btn.prev').addEventListener('click',function(){go(cur-1);stop();});
+  document.querySelector('.slide-btn.next').addEventListener('click',function(){go(cur+1);stop();});
+  function start(){ if(timer||paused) return; timer=setInterval(function(){go(cur+1);},5000); }
+  function halt(){ clearInterval(timer); timer=null; }
+  function stop(){ paused=true; halt(); play.textContent='Lecture'; play.setAttribute('aria-pressed','true'); }
+  play.addEventListener('click',function(){ if(paused){paused=false;play.textContent='Pause';play.setAttribute('aria-pressed','false');go(cur+1);start();} else stop(); });
+  track.addEventListener('touchstart',stop,{passive:true});
+  var box=document.querySelector('.slides');
+  box.addEventListener('mouseenter',halt); box.addEventListener('mouseleave',start);
+  if('IntersectionObserver' in window){ new IntersectionObserver(function(e){ e[0].isIntersecting?start():halt(); },{threshold:.4}).observe(box); } else start();
+  if(reduce) stop();
+  mark();
+})();
+</script>
+</body>
+</html>
