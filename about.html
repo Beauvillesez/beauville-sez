@@ -22,428 +22,11 @@
 <link rel="alternate" hreflang="x-default" href="https://beauvillesez.org/about.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --navy-deep: #0F2A4A;
-    --navy-mid: #1B3A6B;
-    --navy-soft: #2C4A70;
-    --sand: #F5F0E4;
-    --sand-warm: #EFE7D4;
-    --ocean-teal: #2C6E6B;
-    --gold-signal: #C89B3C;
-    --ink: #16202C;
-    --ink-soft: #4A5568;
-    --paper-line: #D8CFB8;
-    --white: #FFFFFF;
-
-    --font-display: 'Fraunces', serif;
-    --font-body: 'IBM Plex Sans', sans-serif;
-    --font-mono: 'IBM Plex Mono', monospace;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-
-  body {
-    font-family: var(--font-body);
-    background: var(--sand);
-    color: var(--ink);
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
-
-  a { color: inherit; text-decoration: none; }
-
-  /* ============ HEADER (shared) ============ */
-  header {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: rgba(245, 240, 228, 0.92);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--paper-line);
-  }
-
-  .header-top {
-    max-width: 1320px;
-    margin: 0 auto;
-    padding: 24px 40px 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 32px;
-  }
-
-  .brand { display: flex; align-items: center; gap: 16px; }
-  .brand-mark { width: 60px; height: 60px; flex-shrink: 0; }
-  .brand-mark img { width: 100%; height: 100%; object-fit: contain; }
-  .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
-
-  .brand-name {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 32px;
-    letter-spacing: 0.045em;
-    color: var(--navy-deep);
-  }
-
-  .brand-sub {
-    font-family: var(--font-mono);
-    font-size: 11.5px;
-    letter-spacing: 0.18em;
-    color: var(--ink-soft);
-    margin-top: 4px;
-  }
-
-  .tagline {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-size: 16px;
-    color: var(--navy-soft);
-    text-align: right;
-    max-width: 280px;
-    padding-left: 24px;
-    border-left: 1px solid var(--paper-line);
-    line-height: 1.4;
-  }
-
-  .lang-switch { display: flex; gap: 6px; flex-shrink: 0; }
-
-  .lang-btn {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.05em;
-    padding: 5px 11px;
-    border: 1px solid var(--paper-line);
-    border-radius: 20px;
-    color: var(--ink-soft);
-    background: transparent;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-
-  .lang-btn:hover, .lang-btn.active {
-    border-color: var(--navy-mid);
-    color: var(--navy-mid);
-    background: rgba(27, 58, 107, 0.06);
-  }
-
-  nav.main-nav { background: var(--navy-deep); }
-
-  .nav-inner {
-    max-width: 1320px;
-    margin: 0 auto;
-    padding: 0 40px;
-    display: flex;
-    align-items: center;
-  }
-
-  .nav-links { display: flex; align-items: center; list-style: none; gap: 2px; }
-  .nav-links > li { position: relative; }
-
-  .nav-links a, .nav-links .dropdown-toggle {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    font-family: var(--font-mono);
-    font-weight: 500;
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    color: rgba(245, 240, 228, 0.82);
-    padding: 15px 16px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    border-bottom: 2px solid transparent;
-    background: none;
-    border: none;
-  }
-
-  .nav-links a.active { color: var(--gold-signal); border-bottom-color: var(--gold-signal); }
-  .nav-links a:hover, .nav-links .dropdown-toggle:hover {
-    color: var(--gold-signal);
-    border-bottom-color: var(--gold-signal);
-  }
-
-  .nav-links .dropdown-toggle svg { width: 9px; height: 9px; transition: transform 0.2s ease; }
-  .has-dropdown:hover .dropdown-toggle svg { transform: rotate(180deg); }
-
-  .dropdown-menu {
-    position: absolute;
-    top: 100%; left: 0;
-    background: var(--white);
-    border: 1px solid var(--paper-line);
-    border-radius: 4px;
-    min-width: 200px;
-    box-shadow: 0 12px 32px rgba(15, 42, 74, 0.18);
-    opacity: 0; visibility: hidden;
-    transform: translateY(-6px);
-    transition: all 0.2s ease;
-    padding: 6px;
-    z-index: 50;
-  }
-
-  .has-dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
-
-  .dropdown-menu a {
-    display: block; color: var(--ink); padding: 10px 14px;
-    font-size: 12.5px; letter-spacing: 0.03em; border-radius: 3px; border: none;
-  }
-
-  .dropdown-menu a:hover { background: var(--sand-warm); color: var(--navy-mid); border: none; }
-
-  /* ============ PAGE HERO ============ */
-  .page-hero {
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: 64px 40px 8px;
-  }
-
-  .kicker {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-family: var(--font-mono);
-    font-size: 11.5px;
-    letter-spacing: 0.18em;
-    color: var(--ocean-teal);
-    margin-bottom: 24px;
-  }
-
-  .kicker::before {
-    content: '';
-    width: 7px; height: 7px;
-    border-radius: 50%;
-    background: var(--gold-signal);
-    box-shadow: 0 0 0 3px rgba(200, 155, 60, 0.18);
-  }
-
-  .page-title {
-    font-family: var(--font-display);
-    font-weight: 500;
-    font-size: clamp(32px, 4vw, 48px);
-    line-height: 1.12;
-    letter-spacing: -0.01em;
-    color: var(--navy-deep);
-    max-width: 820px;
-  }
-
-  /* ============ QUOTE BLOCK ============ */
-  .quote-block {
-    max-width: 780px;
-    margin: 48px auto;
-    padding: 0 40px;
-    position: relative;
-  }
-
-  .quote-block blockquote {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-weight: 400;
-    font-size: clamp(19px, 2.2vw, 24px);
-    line-height: 1.5;
-    color: var(--navy-deep);
-    text-align: center;
-    position: relative;
-    padding: 0 8px;
-  }
-
-  .quote-block .mark {
-    display: block;
-    font-family: var(--font-display);
-    font-size: 44px;
-    color: var(--gold-signal);
-    line-height: 0.4;
-    margin-bottom: 18px;
-    text-align: center;
-  }
-
-  .quote-rule {
-    max-width: 1080px;
-    margin: 56px auto 0;
-    padding: 0 40px;
-  }
-
-  .quote-rule::after {
-    content: '';
-    display: block;
-    height: 1px;
-    background: var(--paper-line);
-  }
-
-  /* ============ INTRO SECTION ============ */
-  .intro-section {
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: 56px 40px;
-    display: grid;
-    grid-template-columns: 1fr 1.15fr;
-    gap: 48px;
-    align-items: start;
-  }
-
-  .intro-text p { margin-bottom: 18px; }
-  .intro-text p:last-child { margin-bottom: 0; }
-
-  .intro-text p {
-    font-size: 17px;
-    line-height: 1.75;
-    color: var(--ink);
-  }
-
-  .premise-box {
-    background: var(--navy-deep);
-    border-radius: 4px;
-    padding: 30px 28px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .premise-box::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0;
-    width: 3px; height: 100%;
-    background: var(--gold-signal);
-  }
-
-  .premise-eyebrow {
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    letter-spacing: 0.16em;
-    color: var(--gold-signal);
-    display: block;
-    margin-bottom: 16px;
-  }
-
-  .premise-line {
-    font-family: var(--font-display);
-    font-weight: 500;
-    font-size: 18.5px;
-    line-height: 1.42;
-    color: var(--sand);
-    margin-bottom: 18px;
-  }
-
-  .premise-detail {
-    font-size: 13.5px;
-    line-height: 1.65;
-    color: rgba(245, 240, 228, 0.72);
-    padding-top: 16px;
-    border-top: 1px solid rgba(245, 240, 228, 0.16);
-  }
-
-  /* ============ CARD GRID ============ */
-  .cards-section {
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: 8px 40px 24px;
-  }
-
-  .cards-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 22px;
-  }
-
-  .info-card {
-    background: var(--white);
-    border: 1px solid var(--paper-line);
-    border-radius: 4px;
-    padding: 30px 28px;
-    position: relative;
-  }
-
-  .info-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 3px;
-    background: var(--ocean-teal);
-    border-radius: 4px 4px 0 0;
-  }
-
-  .info-card .num {
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    letter-spacing: 0.14em;
-    color: var(--ocean-teal);
-    display: block;
-    margin-bottom: 14px;
-  }
-
-  .info-card h3 {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 19px;
-    color: var(--navy-deep);
-    margin-bottom: 14px;
-    line-height: 1.32;
-  }
-
-  .info-card p {
-    font-size: 14.5px;
-    line-height: 1.68;
-    color: var(--ink-soft);
-  }
-
-  .info-card p + p { margin-top: 12px; }
-
-  .info-card .emphasis {
-    margin-top: 16px;
-    padding-top: 16px;
-    border-top: 1px solid var(--paper-line);
-    font-family: var(--font-display);
-    font-style: italic;
-    font-size: 15px;
-    color: var(--navy-deep);
-  }
-
-  .info-card ul {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .info-card ul li {
-    position: relative;
-    padding-left: 18px;
-    font-size: 14.5px;
-    line-height: 1.6;
-    color: var(--ink-soft);
-  }
-
-  .info-card ul li::before {
-    content: '';
-    position: absolute;
-    left: 0; top: 7px;
-    width: 6px; height: 6px;
-    background: var(--ocean-teal);
-    border-radius: 1px;
-    transform: rotate(45deg);
-  }
-
-  /* ============ RESPONSIVE ============ */
-  @media (max-width: 980px) {
-    .header-top { flex-wrap: wrap; padding: 20px 24px; }
-    .tagline { display: none; }
-    .nav-inner { padding: 0 24px; overflow-x: auto; }
-    .nav-links { white-space: nowrap; }
-    .page-hero { padding: 40px 24px 8px; }
-    .quote-block { padding: 0 24px; }
-    .quote-rule { padding: 0 24px; }
-    .intro-section { grid-template-columns: 1fr; padding: 40px 24px; gap: 32px; }
-    .cards-section { padding: 8px 24px 24px; }
-    .cards-grid { grid-template-columns: 1fr; }
-  }
-</style>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site-chrome.css">
+<link rel="stylesheet" href="css/about.css">
 </head>
 <body>
-
 <header class="bz-header">
   <div class="bz-wrap">
     <a class="bz-brand" href="index.html">
@@ -461,114 +44,44 @@
     </nav>
     <div class="bz-tools">
       <div class="bz-lang" role="group" aria-label="Language">
-        <a href="about.html" aria-current="true">EN</a>
-        <a href="about-zh.html">中文</a>
-        <a href="about-fr.html">FR</a>
+        <a lang="en" href="about.html" aria-current="true">EN</a>
+        <a lang="zh" href="about-zh.html">中文</a>
+        <a lang="fr" href="about-fr.html">FR</a>
       </div>
       <a class="bz-login" href="login.html">Log in</a>
     </div>
   </div>
 </header>
-
-<main>
-
-  <section class="page-hero">
-    <span class="kicker">ABOUT BEAUVILLE SEZ</span>
-    <h1 class="page-title">A civic experiment on an island, imagined as a future you can help design.</h1>
-  </section>
-
-  <div class="quote-block">
-    <span class="mark">"</span>
-    <blockquote>Beauville is not a utopia. It is a serious attempt to imagine, from the ground up, a place where those who live among us — but cannot land anywhere — might finally take root.</blockquote>
-  </div>
-
-  <section class="intro-section">
-    <div class="intro-text">
-      <p>Beauville SEZ is a fictional yet rigorously articulated special economic zone set in the South Pacific. It treats speculative fiction as a tool for institutional design: a place where migration, governance, and cultural life are modeled with the seriousness of a constitutional project and the openness of a shared narrative.</p>
-      <p>The story follows a proposal born in a G7 summit room, negotiated into reality one deal at a time. What emerges is not a utopia and not a rescue — but a working attempt to ask what a fairer, more honest arrangement between nations, capital, and displaced people might actually look like.</p>
-    </div>
-
-    <div class="premise-box">
-      <span class="premise-eyebrow">THE PREMISE IN ONE LINE</span>
-      <p class="premise-line">A special economic zone governed under a Managed Autonomy Model — sponsor nations hold defined mandates, the host nation retains sovereignty, and residents build a life within rules they did not write.</p>
-      <p class="premise-detail">BSEZ is not a blueprint for escape, nor a self-governed utopia. It is a disciplined exploration of how irregular migration — a challenge so many countries are struggling to resolve — might have a solution that redistributes risk and reward more honestly than the two approaches we've already tried.</p>
-    </div>
-  </section>
-
-  <div class="quote-rule"></div>
-
-  <section class="cards-section">
-    <div class="cards-grid">
-
-      <div class="info-card">
-        <span class="num">01</span>
-        <h3>The island setting</h3>
-        <p>Beauville is imagined on a temperate South Pacific island where trade winds, volcanic slopes, and a working harbor create a natural stage for international exchange. The geography is not decoration; it is a governance constraint.</p>
-        <p>Scarcity of land, the dignity of ecosystems, and distance from established capitals shape a society that must plan carefully, build compactly, and remain accountable to place.</p>
-      </div>
-
-      <div class="info-card">
-        <span class="num">02</span>
-        <h3>A proposal, not a movement</h3>
-        <p>The story centers on people who did not choose this place so much as arrive at it — irregular migrants from various backgrounds, stuck between the country they fled and the one that wouldn't take them. Beauville was not built by them; it was designed for them, in a G7 summit room, by policymakers weighing fiscal cost against political risk.</p>
-        <p>Migration is not treated as a problem to be managed by charity or deportation, but as labor and potential to be organized — for better or worse. What the migrants make of the structure they're handed is the story.</p>
-      </div>
-
-      <div class="info-card">
-        <span class="num">03</span>
-        <h3>A managed, not an autonomous, zone</h3>
-        <p>Every society carries its contradictions — invisible hierarchies, unspoken exclusions, conflicts no policy fully resolves. Beauville does not escape this by giving people a blank slate to govern themselves. It escapes it, if at all, through an unusual division of power: security, education, public health, and capital each answer to a different sponsor nation; the host nation holds final sovereignty and veto.</p>
-        <p>What happens when people from entirely different backgrounds start over inside a system they didn't design — that is the question this project asks, not "what would people build if left alone."</p>
-      </div>
-
-      <div class="info-card">
-        <span class="num">04</span>
-        <h3>The digital gateway: E-Residency</h3>
-        <p>In Beauville's founding charter, sovereignty extends into the digital realm through its E-Residency program — a fictional jurisdiction imagined as a haven for global freelancers, indie developers, and digital creators.</p>
-        <p>Within the story's economic model, a digital passport lets remote builders establish ventures in minutes, taxed at a transparent 5% micro-rate designed to reward rather than extract.</p>
-      </div>
-
-      <div class="info-card">
-        <span class="num">05</span>
-        <h3>An editorial project with public architecture</h3>
-        <p>Every symbol, vote, and policy draft is part of a shared story still being written. Readers are invited to move from observer to participant — to propose, debate, and help shape what Beauville becomes.</p>
-        <p>The tone is literary, but the commitments are civic. The story gains credibility because it is built in public.</p>
-      </div>
-
-      <div class="info-card">
-        <span class="num">06</span>
-        <h3>The people in this story are not far from you</h3>
-        <p>These are the people around us. Families navigating the impossible. Those already gone, given in fiction the world they were owed in life. And those still waiting — with less than refugees, and nowhere to call a beginning.</p>
-        <p class="emphasis">You may know someone like this. You may be someone like this.</p>
-      </div>
-
-      <div class="info-card">
-        <span class="num">07</span>
-        <h3>What to expect</h3>
-        <ul>
-          <li>A speculative novel and the world it builds — characters, governance, and founding documents.</li>
-          <li>An evolving hybrid space, where the boundary between a speculative novel and real-world civic experiments blurs.</li>
-          <li>An invitation to ask whether the world's hardest problems — sovereignty, migration, belonging — might have solutions we haven't yet tried.</li>
-        </ul>
-      </div>
-
-      <div class="info-card">
-        <span class="num">08</span>
-        <h3>Why the project exists</h3>
-        <p>In 2025 alone, federal spending on migration enforcement and welfare ran into the hundreds of billions across G7 nations — money that, as one architect of the plan puts it, "built nothing and produced no return."</p>
-        <p>Beauville imagines a third option: redirecting that spending from detention and deportation into infrastructure, in exchange for a fixed number of years of labor and a clear, if narrow, path to legal status elsewhere. It is not a rescue. It is a trade — and the story does not pretend otherwise.</p>
-      </div>
-
-    </div>
-  </section>
-
-  <div class="quote-block" style="margin-top: 24px;">
-    <span class="mark">"</span>
-    <blockquote>For those who cannot break free from the world they were born into — Beauville offers a direction. If you cannot arrive in body, may you find freedom here in spirit.</blockquote>
-  </div>
-
+<main id="top" class="about-page">
+<section class="hero"><div class="inner">
+<div class="lead"><small>About Beauville SEZ</small><h1>Why Beauville?</h1>
+<p class="deck">Where do you go when you can’t go home and the country you live in won’t let you stay?</p>
+<p>Beauville is not a utopia. It’s a novel about a fictional special economic zone in the South Pacific and the people asked to build a life there.</p>
+<a class="watch" href="#island"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M7 4L20 12 7 20Z"/></svg>Watch the island film<span>0:20</span></a></div>
+<img class="arrival" fetchpriority="high" src="images/about/arrival.webp" width="1536" height="1024" alt="Two travellers looking across the water at Loa Island">
+</div></section>
+<section class="inner split people">
+<img loading="lazy" src="images/about/people.webp" width="1200" height="800" alt="Residents gathered around a map of the island">
+<div><small>The people</small>
+<h2>You may know someone like this. You may be someone like this.</h2>
+<p>A family has lived in the same neighbourhood for years. The children know the way to school. Their parents know which neighbour can pick them up. Then a letter arrives telling them they have to leave.</p>
+<p>Imagine being offered a place on Loa Island. What would you need to know before saying yes? Who would you want beside you when you arrived?</p>
+</div></section>
+<section id="island"><div class="inner"><div class="islandhead"><div><small>The island</small><h2>Loa Island</h2></div><span>04°17′S &nbsp; 168°42′W &nbsp; · &nbsp; Haleloa</span></div>
+<video width="1152" height="576" controls muted playsinline loop preload="none" poster="images/about/island.webp" src="images/about/loa.mp4" aria-label="Loa Island, a silent tour of the harbour and city"></video>
+<div class="note"><strong>The geography is not decoration. It is a governance constraint.</strong>
+<p>Between the volcanic slopes and the harbour, level ground is scarce. A new waterfront district, a school and a wetland may all need the same stretch of land. Who gets to choose?</p></div></div></section>
+<section class="inner split proposal"><div><small>The proposal</small><h2>A bargain at the G7</h2>
+<p>At a G7 summit, Marcus Lim proposes a third option. What if governments spent some of the money they use for detention and deportation on building an island city instead?</p>
+<p>The terms are steep. Residents contribute years of work in exchange for a possible route to legal employment elsewhere. Haleloa keeps sovereignty and the final veto. Sponsor nations divide responsibility for security, education, public health and capital.</p>
+<p class="question">The people who will live by these rules have no seat at the table. What happens when they want to change them?</p>
+<div class="actions"><a class="button" href="governance.html">Explore governance</a><a class="" href="official-documents.html">Official documents</a></div></div>
+<img loading="lazy" src="images/about/council.webp" width="1200" height="800" alt="An empty council chamber with a circular table"></section>
+<section class="end"><div class="inner"><small>An invitation</small><h2>A story still being written</h2>
+<p>What would you put in Beauville’s charter? Read the proposal in the novel, bring a question to the Forum, or sketch a flag in the Design Commons.</p>
+<div class="actions"><a class="button" href="novel.html">Read the novel</a><a class="" href="forum.html">The Forum</a><a class="" href="design-commons.html">Design Commons</a></div></div></section>
+<section class="sunset"><blockquote>“For those who cannot break free from the world they were born into — Beauville offers a direction. If you cannot arrive in body, may you find freedom here in spirit.”</blockquote></section>
 </main>
-
 <footer class="bz-footer">
   <div class="bz-wrap">
     <div class="bz-foot-id">
@@ -584,11 +97,11 @@
       <a href="qa.html">Q&amp;A</a>
       <a href="design-commons.html">Design Commons</a>
       <a href="forum.html">The Forum</a>
-      <a href="about.html">EN</a>
-      <a href="about-zh.html">中文</a>
-      <a href="about-fr.html">FR</a>
+      <a lang="en" href="about.html">EN</a>
+      <a lang="zh" href="about-zh.html">中文</a>
+      <a lang="fr" href="about-fr.html">FR</a>
     </nav>
-    <p class="bz-foot-note">Beauville SEZ is a speculative novel and design-fiction project.</p>
+    <p class="bz-foot-note">Beauville SEZ is a speculative novel and design-fiction project. All views are concept renderings.</p>
   </div>
 </footer>
 </body>

@@ -1,0 +1,78 @@
+/* About page (design from the About redesign) */
+:root{--blue:#0b2a59;--ink:#122947;--ivory:#fbf8f3;--teal:#176b71;--serif:Georgia,'Noto Serif SC','Songti SC',serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:1.1rem/1.66 'Source Sans 3','Segoe UI',Arial,sans-serif;background:var(--ivory)}
+img,video{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.24em}
+a:hover{opacity:.8}
+a:focus-visible,button:focus-visible{outline:3px solid #eb9632;outline-offset:4px}
+.inner{width:min(88%,1120px);margin:auto}
+.actions,.islandhead,.watch{display:flex;align-items:center}
+.hero{background:var(--blue);color:#fff}
+.hero .inner,.split,.note{display:grid;grid-template-columns: .89fr 1.11fr;align-items:center;gap:6%}
+.hero .inner{padding:clamp(48px,5vw,82px) 0}
+.arrival{width:100%;height:100%;min-height:clamp(430px,36vw,508px);object-fit:cover;object-position:61% 50%;border-radius:16px}
+small{color:var(--teal);text-transform:uppercase;letter-spacing:.15em;font:bold .82rem/1.55 Arial,sans-serif}
+.hero small{color:#f4d29f}
+h1,h2,blockquote,.deck,.note strong,.question{font:400 1em/1.14 var(--serif);letter-spacing:-.026em;text-wrap:balance;margin:0}
+h1{font-size:clamp(3.1rem,4.78vw,4.3rem);margin:19px 0 25px;letter-spacing:-.045em}
+.deck{font-size:clamp(1.5rem,2.05vw,1.92rem);line-height:1.32;letter-spacing:-.01em}
+.deck+p{color:#e1e8f0;margin:20px 0 30px}
+.watch,.button{width:fit-content;padding:12px 20px;background:white;color:var(--blue);border-radius:8px;text-decoration:none;font-size:1rem;font-weight:600;gap:10px}
+.watch span{font-weight:400;border-left:1px solid #c0cbd9;padding-left:12px}
+.split,#island,.end{padding-block:clamp(66px,7.1vw,110px)}
+.split{grid-template-columns:1fr 1fr;gap:7%}
+.split img,video{width:100%;border-radius:15px}
+.split img{aspect-ratio:1.22;object-fit:cover}
+h2{font-size:clamp(2.1rem,3.25vw,3.15rem);margin:14px 0 22px}
+p{margin:0 0 1em}
+p:last-child,.islandhead h2{margin-bottom:0}
+#island{background:#f2ebdf}
+.islandhead{justify-content:space-between;align-items:end;margin-bottom:34px}
+.islandhead span{font-size:.88rem;letter-spacing:.09em;margin-bottom:5px;color:#4b5868}
+video{background:var(--blue);aspect-ratio:2}
+.note{margin-top:38px;align-items:start}
+.note strong,.question{font-size:clamp(1.5rem,2.1vw,2rem);line-height:1.28}
+.proposal{grid-template-columns:1.07fr .93fr}
+.proposal img{aspect-ratio:.91;object-position:55% center}
+.question{font-size:1.43rem;line-height:1.4;margin:24px 0}
+.actions{gap:18px 25px;flex-wrap:wrap;font-weight:600;font-size:1rem;color:#09488d}
+.button{background:#064491;color:white}
+.end{text-align:center;background:#e7eef4}
+.end p{max-width:670px;margin:0 auto 30px}
+.end .actions{justify-content:center}
+.sunset{background:linear-gradient(90deg,#071e38db,#071e3885 52%,#071e3812),url(../images/about/sunset.webp) center 61%/cover;color:white;padding:clamp(76px,10vw,164px) max(6%,(100% - 1120px)/2)}
+blockquote{font-size:clamp(1.75rem,2.8vw,2.7rem);line-height:1.36;max-width:710px}
+html[lang=zh] :is(h1,h2,.deck,.question,blockquote,strong){letter-spacing:.01em;line-height:1.45}
+html[lang=zh] h1{font-size:clamp(2.2rem,3.95vw,3.85rem)}
+html[lang=zh] p{line-height:1.85}
+html[lang=zh] .deck{line-height:1.55}
+@media(max-width:880px){
+  .inner{width:90%}
+  .hero .inner,.split,.note,.proposal{grid-template-columns:1fr;gap:28px}
+  .hero .inner,.split,.end,#island{padding:48px 0}
+  .arrival,.split img{aspect-ratio:1.5;min-height:0;height:auto}
+  .people img{order:2}
+  .islandhead{display:block;margin-bottom:22px}
+  .islandhead span{display:block;margin:10px 0 0}
+  .note{gap:14px;margin-top:24px}
+  .sunset{background-image:linear-gradient(#061e3b70,#061e3bb8),url(../images/about/sunset.webp)}
+  h1{font-size:clamp(2.6rem,9.6vw,4rem)}
+  .lead{max-width:670px}
+}
+@media(max-width:560px){
+  body{font-size:1rem}
+  .watch{padding:12px 14px}
+  .hero .inner{padding:37px 0}
+  .arrival,.split img,video{border-radius:10px}
+  .note strong{font-size:1.4rem}
+  .actions{gap:16px}
+  .islandhead span{letter-spacing:.04em}
+}
+@media(max-width:360px){
+  .watch{font-size:.9rem}
+}
+@media(prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+}
+.about-page + .bz-footer{margin-top:0}
