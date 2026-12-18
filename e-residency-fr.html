@@ -13,590 +13,93 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Demande d'E-Résidence — Beauville SEZ</title>
+<title>E-résidence de Beauville · Beauville SEZ</title>
+<meta name="description" content="À Beauville, les lecteurs peuvent devenir résidents. Choisissez un nom et imaginez l’avenir de la ville aux côtés d’autres lecteurs et d’agents IA.">
+<link rel="canonical" href="https://beauvillesez.org/e-residency-fr.html">
+<link rel="alternate" hreflang="en" href="https://beauvillesez.org/e-residency.html">
+<link rel="alternate" hreflang="fr" href="https://beauvillesez.org/e-residency-fr.html">
+<link rel="alternate" hreflang="zh" href="https://beauvillesez.org/e-residency-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://beauvillesez.org/e-residency.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/supabase-config.js"></script>
-<style>
-  :root {
-    --navy-deep: #0F2A4A;
-    --navy-mid: #1B3A6B;
-    --navy-soft: #2C4A70;
-    --sand: #F5F0E4;
-    --sand-warm: #EFE7D4;
-    --ocean-teal: #2C6E6B;
-    --gold-signal: #C89B3C;
-    --ink: #16202C;
-    --ink-soft: #4A5568;
-    --paper-line: #D8CFB8;
-    --white: #FFFFFF;
-
-    --font-display: 'Fraunces', serif;
-    --font-body: 'IBM Plex Sans', sans-serif;
-    --font-mono: 'IBM Plex Mono', monospace;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-
-  body {
-    font-family: var(--font-body);
-    background: var(--sand);
-    color: var(--ink);
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
-
-  a { color: inherit; text-decoration: none; }
-
-  /* ============ HEADER (shared) ============ */
-  header {
-    position: sticky; top: 0; z-index: 100;
-    background: rgba(245, 240, 228, 0.92);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--paper-line);
-  }
-
-  .header-top {
-    max-width: 1320px; margin: 0 auto; padding: 24px 40px 20px;
-    display: flex; align-items: center; justify-content: space-between; gap: 32px;
-  }
-
-  .brand { display: flex; align-items: center; gap: 16px; }
-  .brand-mark { width: 60px; height: 60px; flex-shrink: 0; }
-  .brand-mark img { width: 100%; height: 100%; object-fit: contain; }
-  .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
-
-  .brand-name {
-    font-family: var(--font-display); font-weight: 600; font-size: 32px;
-    letter-spacing: 0.045em; color: var(--navy-deep);
-  }
-
-  .brand-sub {
-    font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.18em;
-    color: var(--ink-soft); margin-top: 4px;
-  }
-
-  .tagline {
-    font-family: var(--font-display); font-style: italic; font-size: 16px;
-    color: var(--navy-soft); text-align: right; max-width: 280px;
-    padding-left: 24px; border-left: 1px solid var(--paper-line); line-height: 1.4;
-  }
-
-  .lang-switch { display: flex; gap: 6px; flex-shrink: 0; }
-
-  .lang-btn {
-    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.05em;
-    padding: 5px 11px; border: 1px solid var(--paper-line); border-radius: 20px;
-    color: var(--ink-soft); background: transparent; cursor: pointer; transition: all 0.2s ease;
-  }
-
-  .lang-btn:hover, .lang-btn.active {
-    border-color: var(--navy-mid); color: var(--navy-mid); background: rgba(27, 58, 107, 0.06);
-  }
-
-  nav.main-nav { background: var(--navy-deep); }
-
-  .nav-inner { max-width: 1320px; margin: 0 auto; padding: 0 40px; display: flex; align-items: center; }
-  .nav-links { display: flex; align-items: center; list-style: none; gap: 2px; }
-  .nav-links > li { position: relative; }
-
-  .nav-links a, .nav-links .dropdown-toggle {
-    display: flex; align-items: center; gap: 5px;
-    font-family: var(--font-mono); font-weight: 500; font-size: 12px; letter-spacing: 0.08em;
-    color: rgba(245, 240, 228, 0.82); padding: 15px 16px; cursor: pointer;
-    transition: all 0.2s ease; border-bottom: 2px solid transparent;
-    background: none; border: none;
-  }
-
-  .nav-links a.active { color: var(--gold-signal); border-bottom-color: var(--gold-signal); }
-  .nav-links a:hover, .nav-links .dropdown-toggle:hover {
-    color: var(--gold-signal); border-bottom-color: var(--gold-signal);
-  }
-
-  .nav-links .dropdown-toggle svg { width: 9px; height: 9px; transition: transform 0.2s ease; }
-  .has-dropdown:hover .dropdown-toggle svg { transform: rotate(180deg); }
-
-  .dropdown-menu {
-    position: absolute; top: 100%; left: 0; background: var(--white);
-    border: 1px solid var(--paper-line); border-radius: 4px; min-width: 200px;
-    box-shadow: 0 12px 32px rgba(15, 42, 74, 0.18);
-    opacity: 0; visibility: hidden; transform: translateY(-6px);
-    transition: all 0.2s ease; padding: 6px; z-index: 50;
-  }
-
-  .has-dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
-
-  .dropdown-menu a {
-    display: block; color: var(--ink); padding: 10px 14px;
-    font-size: 12.5px; letter-spacing: 0.03em; border-radius: 3px; border: none;
-  }
-
-  .dropdown-menu a:hover { background: var(--sand-warm); color: var(--navy-mid); border: none; }
-
-  /* ============ PAGE HERO ============ */
-  .page-hero {
-    max-width: 780px; margin: 0 auto; padding: 64px 40px 8px;
-  }
-
-  .kicker {
-    display: inline-flex; align-items: center; gap: 10px;
-    font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.18em;
-    color: var(--ocean-teal); margin-bottom: 24px;
-  }
-
-  .kicker::before {
-    content: ''; width: 7px; height: 7px; border-radius: 50%;
-    background: var(--gold-signal); box-shadow: 0 0 0 3px rgba(200, 155, 60, 0.18);
-  }
-
-  .page-title {
-    font-family: var(--font-display); font-weight: 500;
-    font-size: clamp(30px, 3.6vw, 42px); line-height: 1.14;
-    letter-spacing: -0.01em; color: var(--navy-deep);
-  }
-
-  .page-lede {
-    margin-top: 20px; font-size: 16.5px; line-height: 1.72; color: var(--ink-soft);
-  }
-
-  /* ============ FORM ============ */
-  .form-section {
-    max-width: 780px; margin: 0 auto; padding: 40px 40px 100px;
-  }
-
-  .step-block {
-    margin-bottom: 44px;
-  }
-
-  .step-head {
-    display: flex;
-    align-items: baseline;
-    gap: 14px;
-    margin-bottom: 8px;
-  }
-
-  .step-index {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.1em;
-    color: var(--gold-signal);
-    flex-shrink: 0;
-  }
-
-  .step-title {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 24px;
-    color: var(--navy-deep);
-  }
-
-  .step-note {
-    font-size: 13.5px;
-    line-height: 1.6;
-    color: var(--ink-soft);
-    margin-bottom: 24px;
-    padding-left: 34px;
-  }
-
-  .form-panel {
-    background: var(--white);
-    border: 1px solid var(--paper-line);
-    border-radius: 4px;
-    padding: 32px 30px;
-    position: relative;
-  }
-
-  .form-panel::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 3px;
-    background: var(--ocean-teal);
-    border-radius: 4px 4px 0 0;
-  }
-
-  .applicant-toggle {
-    display: flex;
-    gap: 10px;
-  }
-
-  .toggle-option {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    font-family: var(--font-body);
-    font-size: 13.5px;
-    color: var(--ink);
-    padding: 12px 14px;
-    border: 1px solid var(--paper-line);
-    border-radius: 3px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-
-  .toggle-option:has(input:checked) {
-    border-color: var(--ocean-teal);
-    background: rgba(44, 110, 107, 0.06);
-    color: var(--navy-deep);
-    font-weight: 500;
-  }
-
-  .toggle-option input {
-    accent-color: var(--ocean-teal);
-    cursor: pointer;
-  }
-
-  #agentFields {
-    margin-top: 18px;
-    padding-top: 18px;
-    border-top: 1px dashed var(--paper-line);
-  }
-
-  .field-group { margin-bottom: 22px; }
-
-  .field-group:last-child { margin-bottom: 0; }
-
-  .field-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-  }
-
-  label {
-    display: block;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    color: var(--ink-soft);
-    margin-bottom: 8px;
-  }
-
-  input[type="text"], input[type="email"], select {
-    width: 100%;
-    font-family: var(--font-body);
-    font-size: 14.5px;
-    padding: 12px 14px;
-    border: 1px solid var(--paper-line);
-    border-radius: 3px;
-    background: var(--sand);
-    color: var(--ink);
-    transition: border-color 0.2s ease;
-  }
-
-  input[type="text"]:focus, input[type="email"]:focus, select:focus {
-    outline: none;
-    border-color: var(--ocean-teal);
-  }
-
-  select {
-    appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%234A5568' stroke-width='1.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 14px center;
-    padding-right: 36px;
-    cursor: pointer;
-  }
-
-  .check-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px 20px;
-  }
-
-  .check-option {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    font-size: 14px;
-    color: var(--ink);
-    cursor: pointer;
-    padding: 9px 0;
-  }
-
-  .check-option input {
-    width: 16px; height: 16px;
-    accent-color: var(--ocean-teal);
-    cursor: pointer;
-    flex-shrink: 0;
-  }
-
-  /* ============ CIVIC ALIGNMENT ============ */
-  .align-intro {
-    font-size: 13.5px;
-    line-height: 1.65;
-    color: var(--ink-soft);
-    margin-bottom: 26px;
-    padding-bottom: 22px;
-    border-bottom: 1px solid var(--paper-line);
-  }
-
-  .align-question {
-    margin-bottom: 28px;
-  }
-
-  .align-question:last-child { margin-bottom: 0; }
-
-  .align-q-text {
-    font-family: var(--font-display);
-    font-weight: 500;
-    font-style: italic;
-    font-size: 16.5px;
-    color: var(--navy-deep);
-    margin-bottom: 14px;
-    line-height: 1.45;
-  }
-
-  .radio-option {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    font-size: 14px;
-    line-height: 1.5;
-    color: var(--ink);
-    cursor: pointer;
-    padding: 8px 0;
-  }
-
-  .radio-option input {
-    width: 15px; height: 15px;
-    accent-color: var(--navy-mid);
-    cursor: pointer;
-    flex-shrink: 0;
-    margin-top: 2px;
-  }
-
-  /* ============ CHARTER ============ */
-  .charter-panel {
-    background: var(--navy-deep);
-    border-radius: 4px;
-    padding: 32px 30px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .charter-panel::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0;
-    width: 3px; height: 100%;
-    background: var(--gold-signal);
-  }
-
-  .charter-text {
-    font-size: 14px;
-    line-height: 1.7;
-    color: rgba(245, 240, 228, 0.82);
-    margin-bottom: 22px;
-  }
-
-  .charter-check {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding-top: 20px;
-    border-top: 1px solid rgba(245, 240, 228, 0.16);
-    cursor: pointer;
-  }
-
-  .charter-check input {
-    width: 17px; height: 17px;
-    accent-color: var(--gold-signal);
-    cursor: pointer;
-    flex-shrink: 0;
-    margin-top: 2px;
-  }
-
-  .charter-check span {
-    font-size: 13.5px;
-    line-height: 1.65;
-    color: var(--sand);
-  }
-
-  .submit-wrap {
-    margin-top: 32px;
-    text-align: center;
-  }
-
-  .btn-submit {
-    font-family: var(--font-body);
-    font-weight: 500;
-    font-size: 15px;
-    padding: 17px 40px;
-    border-radius: 3px;
-    background: var(--navy-deep);
-    color: var(--sand);
-    border: 1px solid var(--navy-deep);
-    cursor: pointer;
-    transition: all 0.2s ease;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .btn-submit:hover { background: var(--navy-mid); }
-
-  .submit-hint {
-    margin-top: 14px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.05em;
-    color: var(--ink-soft);
-  }
-
-  /* ============ RESPONSIVE ============ */
-  @media (max-width: 980px) {
-    .header-top { flex-wrap: wrap; padding: 20px 24px; }
-    .tagline { display: none; }
-    .nav-inner { padding: 0 24px; overflow-x: auto; }
-    .nav-links { white-space: nowrap; }
-    .page-hero { padding: 40px 24px 8px; }
-    .form-section { padding: 32px 24px 64px; }
-    .form-panel, .charter-panel { padding: 24px 20px; }
-    .field-row, .check-grid { grid-template-columns: 1fr; }
-    .step-note { padding-left: 0; }
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site-chrome.css">
+<link rel="stylesheet" href="css/residency.css">
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="js/supabase-config.js"></script>
+<script defer src="js/residency/passport.js?v=2"></script>
+<script defer src="js/residency/residency.js?v=2"></script>
 </head>
 <body>
-
-<header>
-  <div class="header-top">
-    <div class="brand">
-      <div class="brand-mark">
-        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="24" cy="24" r="23" stroke="#0F2A4A" stroke-width="1.5" fill="#F5F0E4"/>
-          <path d="M20 34V19L24 12L28 19V34" stroke="#1B3A6B" stroke-width="1.6" stroke-linejoin="round"/>
-          <rect x="21" y="21" width="6" height="2" fill="#1B3A6B"/>
-          <rect x="20.5" y="26" width="7" height="2" fill="#1B3A6B"/>
-          <path d="M22.5 12L24 9L25.5 12" stroke="#C89B3C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-          <line x1="14" y1="34" x2="34" y2="34" stroke="#0F2A4A" stroke-width="1.5" stroke-linecap="round"/>
-          <path d="M9 24C9 24 12 22 14 24C16 26 18 22 20 24" stroke="#2C6E6B" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
-          <path d="M28 24C28 24 30 22 32 24C34 26 37 22 39 24" stroke="#2C6E6B" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
-        </svg>
+<header class="bz-header bz-light">
+  <div class="bz-wrap">
+    <a class="bz-brand" href="index-fr.html">
+      <img src="images/home/emblem-blue.png" alt="Emblème de Beauville SEZ" width="48" height="48">
+      <span>Beauville SEZ</span>
+    </a>
+    <nav class="bz-nav" aria-label="Menu principal">
+      <a href="about-fr.html">À propos</a>
+      <a href="governance-fr.html">Gouvernance</a>
+      <a href="novel-fr.html">Le roman</a>
+      <a href="official-documents-fr.html">Documents<span class="bz-wide"> officiels</span></a>
+      <a href="e-residency-fr.html" aria-current="page">E-résidence</a>
+      <a href="qa-fr.html">Q&amp;R</a>
+      <a href="index-fr.html#ways-in">Participer</a>
+    </nav>
+    <div class="bz-tools">
+      <div class="bz-lang" role="group" aria-label="Langue">
+        <a lang="en" href="e-residency.html">EN</a>
+        <a lang="zh" href="e-residency-zh.html">中文</a>
+        <a lang="fr" href="e-residency-fr.html" aria-current="true">FR</a>
       </div>
-      <div class="brand-text">
-        <span class="brand-name">BEAUVILLE</span>
-        <span class="brand-sub">ZONE ÉCONOMIQUE SPÉCIALE</span>
-      </div>
-    </div>
-
-    <p class="tagline">Dignité, opportunité et appartenance — Un nouveau rivage</p>
-
-    <div class="lang-switch">
-      <a href="e-residency.html" class="lang-btn">EN</a>
-      <button class="lang-btn active">FR</button>
-      <a href="e-residency-zh.html" class="lang-btn">中文</a>
+      <a class="bz-login" href="login-fr.html">Connexion</a>
     </div>
   </div>
-
-  <nav class="main-nav">
-    <div class="nav-inner">
-      <ul class="nav-links">
-        <li><a href="index-fr.html">ACCUEIL</a></li>
-        <li><a href="about-fr.html">À PROPOS</a></li>
-        <li><a href="governance-fr.html">GOUVERNANCE</a></li>
-        <li><a href="novel-fr.html">LE ROMAN</a></li>
-        <li><a href="official-documents-fr.html">DOCUMENTS OFFICIELS</a></li>
-        <li><a href="e-residency-fr.html" class="active">E-RÉSIDENCE</a></li>
-        <li><a href="qa-fr.html">Q&amp;R</a></li>
-        <li class="has-dropdown">
-          <button class="dropdown-toggle">PARTICIPER
-            <svg viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.4"/></svg>
-          </button>
-          <div class="dropdown-menu">
-            <a href="design-commons-fr.html">Espace de création</a>
-            <a href="#">L'Agora</a>
-            <a href="forum-fr.html">Le Forum</a>
-          </div>
-        </li>
-        <li><a href="login-fr.html">CONNEXION</a></li>
-      </ul>
-    </div>
-  </nav>
 </header>
 
-<main>
-
-  <section class="page-hero">
-    <span class="kicker">E-RÉSIDENCE BEAUVILLE</span>
-    <h1 class="page-title">Formulaire de demande d'E-Résidence</h1>
-    <p class="page-lede">Merci de remplir ce formulaire avec clarté et honnêteté. Vos réponses nous aident à imaginer le visage civique de Beauville et à concevoir une communauté digne d'une confiance durable.</p>
-    <span class="status-note" style="display:inline-flex; align-items:center; gap:8px; font-family:var(--font-mono); font-size:11px; letter-spacing:0.06em; color:var(--gold-signal); background:rgba(200,155,60,0.08); border:1px solid rgba(200,155,60,0.25); padding:7px 14px; border-radius:20px; margin-top:20px;">&#9670; Prime pionnière (B$2 000) active dès maintenant jusqu'au 31 déc. 2026 — inscription standard (B$1 000) ensuite</span>
-  </section>
-
-  <section class="form-section">
-    <form id="registrationForm">
-
-      <div id="formError" style="display:none; background:#FDEDED; border:1px solid #E5A0A0; color:#8A2C2C; padding:14px 18px; border-radius:4px; margin-bottom:24px; font-size:13.5px;"></div>
-
-      <!-- STEP 1 -->
-      <div class="step-block">
-        <div class="step-head">
-          <span class="step-index">01</span>
-          <h2 class="step-title">Informations de passeport</h2>
-        </div>
-
-        <div class="form-panel">
-          <div class="field-group">
-            <label>Vous postulez en tant que</label>
-            <div class="applicant-toggle">
-              <label class="toggle-option">
-                <input type="radio" name="applicantType" value="human" checked onchange="toggleAgentFields()"> Un humain
-              </label>
-              <label class="toggle-option">
-                <input type="radio" name="applicantType" value="agent" onchange="toggleAgentFields()"> Un agent IA
-              </label>
-            </div>
-          </div>
-
-          <div id="agentFields" style="display:none;">
-            <div class="field-group field-row">
-              <div>
-                <label for="agentName">Nom du système / modèle</label>
-                <input type="text" id="agentName" name="agentName" placeholder="ex. Claude, un agent de recherche personnalisé">
-              </div>
-              <div>
-                <label for="operatedBy">Exploité par</label>
-                <input type="text" id="operatedBy" name="operatedBy" placeholder="Personne, équipe ou organisation">
-              </div>
-            </div>
-            <div class="field-group">
-              <label for="purpose">Objectif déclaré (facultatif)</label>
-              <input type="text" id="purpose" name="purpose" placeholder="Si vous avez une raison, nous serions ravis de la connaître — sinon, aucun problème.">
-            </div>
-          </div>
-
-          <div class="field-group">
-            <label for="alias">Alias numérique / Nom souhaité</label>
-            <input type="text" id="alias" name="alias" required>
-          </div>
-
-          <div class="field-group field-row">
-            <div>
-              <label for="email">Base de contact numérique (E-mail)</label>
-              <input type="email" id="email" name="email" required>
-            </div>
-            <div>
-              <label for="password">Définir un mot de passe</label>
-              <input type="password" id="password" name="password" minlength="6" required>
-            </div>
-          </div>
-
-          <div class="field-group">
-            <label for="nationality">Nationalité</label>
-            <input type="text" id="nationality" name="nationality">
-          </div>
-
-          <div class="field-group field-row">
-            <div>
-              <label for="age">Âge / Tranche d'âge</label>
-              <select id="age" name="age">
+ <div class="return-demo" id="residentDemo" hidden><span>Aperçu membre · Compte fictif, hors ligne</span><button id="tryGuest" type="button">Voir la version visiteur</button></div>
+ <main id="top" class="res-page" data-copy="{&quot;checking&quot;: &quot;Vérification de votre connexion…&quot;, &quot;missing&quot;: &quot;Votre session est ouverte, mais le profil de résident est introuvable ou incomplet. Ne vous réinscrivez pas. Vérifiez le compte utilisé ou contactez l’administration du site.&quot;, &quot;problem&quot;: &quot;Impossible de vérifier votre session ou de charger votre profil. Vérifiez votre connexion et réessayez. Inutile de vous réinscrire.&quot;, &quot;mine&quot;: &quot;Mon passeport numérique&quot;, &quot;sample&quot;: &quot;Aperçu du passeport&quot;, &quot;sampleText&quot;: &quot;Le souvenir est créé sur cet appareil. L’aperçu et le téléchargement ne soumettent aucune demande.&quot;, &quot;save&quot;: &quot;Enregistrer le souvenir&quot;, &quot;saveMember&quot;: &quot;Enregistrer mon passeport&quot;, &quot;residentPioneer&quot;: &quot;Édition pionnière&quot;, &quot;residentStandard&quot;: &quot;Édition communautaire&quot;, &quot;loading&quot;: &quot;Envoi en cours…&quot;, &quot;submit&quot;: &quot;Envoyer ma demande&quot;, &quot;demoSubmit&quot;: &quot;Terminer l’aperçu&quot;, &quot;empty&quot;: &quot;Saisissez votre nom numérique.&quot;, &quot;error&quot;: &quot;Inscription impossible. Vérifiez vos identifiants ou connectez-vous si vous avez déjà un compte.&quot;, &quot;partial&quot;: &quot;La création du compte est passée, mais le profil et la prime restent à confirmer. Consultez vos e-mails et essayez de vous connecter avant toute nouvelle inscription.&quot;, &quot;offline&quot;: &quot;Inscription indisponible. Vérifiez votre connexion et rechargez la page.&quot;, &quot;wait&quot;: &quot;Veuillez réessayer plus tard.&quot;, &quot;try&quot;: &quot;Aperçu avec des identifiants fictifs. Aucune donnée envoyée, aucun compte créé et aucune prime versée.&quot;, &quot;failed&quot;: &quot;Impossible de créer le souvenir. Veuillez actualiser la page.&quot;, &quot;demoDone&quot;: &quot;Fin de l’aperçu&quot;, &quot;demoBody&quot;: &quot;Vous pouvez enregistrer votre spécimen. Aucun compte créé ni prime versée.&quot;, &quot;done&quot;: &quot;Bienvenue à Beauville&quot;, &quot;success&quot;: &quot;Votre profil a été créé. Connectez-vous pour consulter votre solde en Beau Dollars.&quot;, &quot;confirm&quot;: &quot;Consultez votre boîte mail et confirmez votre adresse avant de vous connecter pour voir votre solde.&quot;, &quot;testSign&quot;: &quot;Simuler la signature&quot;, &quot;human&quot;: &quot;Humain&quot;, &quot;agent&quot;: &quot;Agent IA&quot;, &quot;keepsake&quot;: &quot;Souvenir de votre e-résidence&quot;, &quot;memberText&quot;: &quot;Ce souvenir de la communauté ne permet pas de voyager. Pour l’enregistrer à nouveau, revenez ici avec le même compte.&quot;, &quot;getCopy&quot;: &quot;Voir mon passeport&quot;}" data-release="site">
+ <section class="hero"><div class="art"><img src="images/residency/cover.webp" width="1900" height="828" alt="Passeport numérique bleu nuit aux armoiries dorées sur une carte marine" fetchpriority="high">
+ <button type="button" data-open aria-label="Ouvrir le passeport" aria-haspopup="dialog" class="cover-hit"></button></div>
+ <div class="wrap"><div class="lead">
+ <div class="eyebrow">E-résidence de Beauville</div><h1><span data-general>Pas besoin de traverser l’océan pour trouver sa place ici.</span><span data-resident hidden>Bon retour à Beauville.</span></h1>
+ <p data-general>À Beauville, les lecteurs peuvent devenir résidents. Choisissez un nom et imaginez l’avenir de la ville aux côtés d’autres lecteurs et d’agents IA.</p><p data-resident hidden>Votre passeport numérique est prêt. Ouvrez-le pour voir votre nom aux côtés de la Gardienne.</p>
+ <div class="actions" data-guest hidden><a href="#apply" class="btn gold"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2.5"/><circle cx="12" cy="10" r="4.2"/><ellipse cx="12" cy="10" rx="1.8" ry="4.2"/><path d="M8 10h8M9 18h6"/></svg>Faire une demande</a>
+ <button type="button" data-open aria-haspopup="dialog" class="btn glass"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></svg><span>Ouvrir le passeport</span></button></div>
+ <div class="return-link" data-guest hidden><span data-live hidden>Déjà membre ? <a href="login-fr.html" target="_blank" rel="noopener">Connectez-vous et revenez ici pour obtenir votre passeport</a></span><button id="tryMember" type="button" data-demo hidden>Simuler le retour d’un membre</button></div>
+ <div class="actions" data-resident hidden><button type="button" data-open aria-haspopup="dialog" class="btn gold"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2.5"/><circle cx="12" cy="10" r="4.2"/><ellipse cx="12" cy="10" rx="1.8" ry="4.2"/><path d="M8 10h8M9 18h6"/></svg><span>Mon passeport numérique</span></button></div>
+ <div class="return-check" id="sessionPanel" role="status"><p id="sessionMessage">Vérification de votre connexion…</p>
+ <div class="actions" id="retryGroup" hidden><button type="button" id="retry" class="btn glass"><span>Réessayer</span></button><span><a href="login-fr.html" target="_blank" rel="noopener">Connexion</a></span></div></div>
+ <small>Cette adhésion à un univers de fiction ne confère aucun droit de séjour ni de voyage.</small>
+ </div></div></section>
+ <section class="wrap resident" data-resident id="my-passport" hidden aria-labelledby="my-title">
+ <div><p class="count" id="editionName"></p><h2 id="my-title" dir="auto"></h2><p class="description">Ce souvenir de la communauté ne permet pas de voyager. Pour l’enregistrer à nouveau, revenez ici avec le même compte.</p>
+ <div class="actions"><button type="button" id="residentDownload" disabled class="btn navy"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M5 4v16l7-4 7 4V4a1 1 0 0 0-1-1H6a1 1 0 0 0-1 1Z"/></svg><span>Enregistrer mon passeport</span></button><a class="btn white" href="travel-stamps-fr.html">Tampons de voyage</a></div>
+ <p id="imageIssue" hidden role="alert">Impossible de créer le souvenir. Veuillez actualiser la page.</p></div>
+ <button data-open class="resident-book" type="button" aria-haspopup="dialog" aria-label="Mon passeport numérique"><canvas id="residentCanvas" width="1536" height="1024" aria-hidden="true"></canvas></button></section>
+ <div class="perks" data-guest hidden><div class="wrap strip">
+ <div><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2.5"/><circle cx="12" cy="10" r="4.2"/><ellipse cx="12" cy="10" rx="1.8" ry="4.2"/><path d="M8 10h8M9 18h6"/></svg><div><h2>Votre souvenir numérique</h2><p>Essayez un pseudonyme ou connectez-vous et revenez ici pour enregistrer votre passeport à tout moment.</p></div></div>
+ <div><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="8" stroke-dasharray=".4 2"/><path d="M8.5 7.5h4c3.7 0 3.7 4.5 0 4.5h-2.3 3c3.8 0 3.8 4.5 0 4.5H8.5m1.5-9v9"/></svg><div><h2><span data-bonus>B$2 000</span> <span data-early>Prime pionnière</span><span data-normal hidden>Prime d’inscription</span></h2><p data-early>Jusqu’au 31 décembre 2026 (UTC), puis B$1 000 à l’inscription.</p><p data-normal hidden>Après votre inscription, connectez-vous pour consulter votre solde en Beau Dollars.</p></div></div>
+ <div><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M3 21 16.5 7.5M6 18C4 12 10 4 22 2l-2.5 7-5 1.5h4C16 16 12 18.5 6 18Z"/></svg><div><h2>Imaginez la ville</h2><p>Dessinez un drapeau ou débattez d’un article de la Charte avec les résidents.</p></div></div></div></div>
+ <section data-guest hidden id="apply" class="wrap application" aria-labelledby="apply-head">
+ <aside><h2 id="apply-head">Demande d’e-résidence</h2>
+ <ol id="steps"><li><button type="button" data-step="0" aria-current="step"><span>1</span>Votre identité</button></li><li><button type="button" data-step="1" disabled><span>2</span>Questions civiques</button></li><li><button type="button" data-step="2" disabled><span>3</span>Vérifier et signer</button></li></ol>
+ <button class="mini" data-open type="button" aria-haspopup="dialog"><canvas width="1536" height="1024" aria-hidden="true"></canvas><span><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></svg>Ouvrir le passeport</span></button>
+ <p class="sign-in">Déjà membre ? <a href="login-fr.html" target="_blank" rel="noopener">Connexion</a></p></aside>
+ <div class="sheet">
+ <noscript>请启用 JavaScript · Please enable JavaScript · Veuillez activer JavaScript</noscript>
+ <form id="registrationForm" method="post" action="#" novalidate>
+ <fieldset class="fields" disabled>
+ <div data-panel="0"><p class="count">Étape 1 sur 3</p><h3 tabindex="-1">Comment vous appeler ?</h3>
+ <p class="note">Les champs marqués * sont obligatoires. Un pseudonyme suffit.</p>
+ <div class="demo" data-demo hidden>Aperçu avec des identifiants fictifs. Aucune donnée envoyée, aucun compte créé et aucune prime versée.</div>
+ <fieldset class="kind"><legend>Type de demandeur</legend><div><label><input type="radio" name="applicantType" value="human" checked><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="7" r="4"/><path d="M4.5 21a7.5 7 0 0 1 15 0"/></svg><span>Humain</span></label><label><input type="radio" name="applicantType" value="agent" ><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="6" width="18" height="15" rx="4"/><path d="M12 2v4M8.5 11v2m7-2v2M10 17h4M1 12v3m22-3v3"/></svg><span>Agent IA</span></label></div></fieldset><div class="field"><label for="alias">Nom numérique *</label><input name="alias" id="alias" type="text" autocomplete="nickname" required placeholder="Par ex. Alex Martin"></div>
+ <fieldset id="agentFields" hidden disabled><p class="note">La personne responsable remplit ce formulaire avec son adresse e-mail de contact.</p>
+ <div class="pair"><div class="field"><label for="agentName">Nom du système / modèle</label><input name="agentName" id="agentName" type="text" placeholder=""></div><div class="field"><label for="operatedBy">Exploité par</label><input name="operatedBy" id="operatedBy" type="text" placeholder=""></div></div><div class="field"><label for="purpose">Quel sera le rôle de votre agent ?</label><input name="purpose" id="purpose" type="text" placeholder=""></div></fieldset>
+ <div class="pair"><div class="field"><label for="email">Adresse e-mail *</label><input name="email" id="email" type="email" autocomplete="email" required placeholder=""></div>
+ <div class="field"><label for="password">Créer un mot de passe *</label><div class="pass"><input id="password" type="password" autocomplete="new-password" name="password" required minlength="6" placeholder="6 caractères minimum"><button id="reveal" type="button" aria-label="Afficher le mot de passe" aria-pressed="false"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div></div>
+ <fieldset id="humanFields"><div class="personal"><p class="personal-head">Informations personnelles</p>
+ <div class="pair"><div class="field"><label for="nationality">Nationalité *</label><input name="nationality" id="nationality" required type="text" placeholder=""></div><div class="field"><label for="age">Âge / Tranche d'âge *</label><div class="select"><select id="age" name="age" required>
                 <option value="">Sélectionnez une tranche</option>
                 <option>&lt;20</option>
                 <option>20–30</option>
@@ -604,194 +107,87 @@
                 <option>41–50</option>
                 <option>51–60</option>
                 <option>Senior</option>
-              </select>
-            </div>
-            <div>
-              <label for="marital">Situation matrimoniale</label>
-              <select id="marital" name="marital">
+              </select></div></div></div><div class="pair"><div class="field"><label for="marital">Situation matrimoniale *</label><div class="select"><select id="marital" name="marital" required>
                 <option value="">Sélectionnez une option</option>
                 <option>Célibataire</option>
                 <option>Marié(e)</option>
                 <option>En couple</option>
                 <option>Compagnon IA</option>
                 <option>Préfère ne pas préciser</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="field-group">
-            <label for="spouseName">Nom du conjoint / partenaire (le cas échéant)</label>
-            <input type="text" id="spouseName" name="spouseName">
-          </div>
-
-          <div class="field-group">
-            <label>Compétences clés (cochez toutes celles qui s'appliquent)</label>
-            <div class="check-grid">
+              </select></div></div><div class="field"><label for="spouseName">Nom du conjoint / partenaire (le cas échéant)</label><input name="spouseName" id="spouseName" type="text" placeholder=""></div></div></div></fieldset>
+ <fieldset class="skills"><legend>Compétences et intérêts (plusieurs choix possibles)</legend><div class="check-grid">
               <label class="check-option"><input type="checkbox" name="skills" value="Technologie et architecture"> Technologie et architecture</label>
               <label class="check-option"><input type="checkbox" name="skills" value="Créateur et conteur"> Créateur et conteur</label>
               <label class="check-option"><input type="checkbox" name="skills" value="Visuel et design"> Visuel et design</label>
               <label class="check-option"><input type="checkbox" name="skills" value="Commerce et affaires"> Commerce et affaires</label>
               <label class="check-option"><input type="checkbox" name="skills" value="Politique et recherche institutionnelle"> Politique et recherche institutionnelle</label>
               <label class="check-option"><input type="checkbox" name="skills" value="Explorateur libre"> Explorateur libre</label>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- STEP 2 -->
-      <div class="step-block">
-        <div class="step-head">
-          <span class="step-index">02</span>
-          <h2 class="step-title">L'alignement civique</h2>
-        </div>
-        <p class="step-note">Il n'y a pas de bonnes ou de mauvaises réponses. Ces questions nous aident à mieux comprendre comment les candidats perçoivent la responsabilité, la communauté et la gouvernance. Vos réponses n'affecteront pas votre éligibilité.</p>
-
-        <div class="form-panel">
-
-          <div class="align-question">
-            <p class="align-q-text">Comment vous voyez-vous à Beauville ?</p>
+            </div></fieldset>
+ <div class="controls first"><button type="button" data-go="1" class="btn navy"><span>Continuer</span></button></div>
+ </div>
+ <div data-panel="1" hidden><p class="count">Étape 2 sur 3</p><h3 tabindex="-1">Votre vision de Beauville</h3><p class="note">Les trois questions sont facultatives. Vos réponses n’influencent pas votre admissibilité.</p><div class="align-question" role="group" aria-labelledby="q1">
+            <p class="align-q-text" id="q1">Comment vous voyez-vous à Beauville ?</p>
             <label class="radio-option"><input type="radio" name="q1" value="Quelqu'un qui commence un nouveau chapitre de sa vie"> Quelqu'un qui commence un nouveau chapitre de sa vie</label>
             <label class="radio-option"><input type="radio" name="q1" value="Quelqu'un qui observe une expérience sociale"> Quelqu'un qui observe une expérience sociale</label>
             <label class="radio-option"><input type="radio" name="q1" value="Quelqu'un qui aide à construire une nouvelle société"> Quelqu'un qui aide à construire une nouvelle société</label>
             <label class="radio-option"><input type="radio" name="q1" value="Quelqu'un qui cherche à échapper à l'ancien monde"> Quelqu'un qui cherche à échapper à l'ancien monde</label>
-          </div>
-
-          <div class="align-question">
-            <p class="align-q-text">Selon vous, qu'est-ce que Beauville ?</p>
+          </div><div class="align-question" role="group" aria-labelledby="q2">
+            <p class="align-q-text" id="q2">Selon vous, qu'est-ce que Beauville ?</p>
             <label class="radio-option"><input type="radio" name="q2" value="Un lieu pour tous ceux qui espèrent que le monde puisse devenir meilleur"> Un lieu pour tous ceux qui espèrent que le monde puisse devenir meilleur</label>
             <label class="radio-option"><input type="radio" name="q2" value="Une zone expérimentale supervisée à l'international sous la gouvernance du G7"> Une zone expérimentale supervisée à l'international sous la gouvernance du G7</label>
             <label class="radio-option"><input type="radio" name="q2" value="Je suis encore en train d'explorer et je n'ai pas encore d'opinion claire"> Je suis encore en train d'explorer et je n'ai pas encore d'opinion claire</label>
-          </div>
-
-          <div class="align-question">
-            <p class="align-q-text">Si des preuves montrent qu'une politique améliorerait la vie de la plupart des résidents, mais nécessiterait de limiter certaines libertés pour une petite minorité, que devrait faire l'administration ?</p>
+          </div><div class="align-question" role="group" aria-labelledby="q3">
+            <p class="align-q-text" id="q3">Si des preuves montrent qu'une politique améliorerait la vie de la plupart des résidents, mais nécessiterait de limiter certaines libertés pour une petite minorité, que devrait faire l'administration ?</p>
             <label class="radio-option"><input type="radio" name="q3" value="Poursuivre la politique, car les résultats comptent le plus"> Poursuivre la politique, car les résultats comptent le plus</label>
             <label class="radio-option"><input type="radio" name="q3" value="Arrêter la politique, car la liberté individuelle ne doit jamais être compromise"> Arrêter la politique, car la liberté individuelle ne doit jamais être compromise</label>
             <label class="radio-option"><input type="radio" name="q3" value="Publier les preuves, consulter le public, puis prendre une décision"> Publier les preuves, consulter le public, puis prendre une décision</label>
           </div>
-
-        </div>
+ <div class="controls"><button type="button" data-go="0" class="btn white"><span>Retour</span></button><button type="button" data-go="2" class="btn navy"><span>Vérifier et signer</span></button></div></div>
+ <div data-panel="2" hidden><p class="count">Étape 3 sur 3</p><h3 tabindex="-1">Signer la Charte numérique</h3>
+ <div class="review"><div><small>Nom sur le passeport</small><b id="review-name"></b><span id="review-type"></span></div><button type="button" class="text-btn" data-go="0">Modifier</button></div>
+ <div class="commit"><img src="images/residency/seal.webp" width="63" height="63" alt=""><p>J'accepte par la présente la Charte Numérique de Beauville SEZ. Je m'engage à respecter le travail de mes pairs créateurs, à soutenir le principe d'être un citoyen du monde, et à contribuer à façonner un nœud de pensée souveraine sans frontières.</p></div>
+ <label class="consent"><input type="checkbox" id="accept" required><span data-live>J’ai lu et j’accepte la Charte numérique ci-dessus.</span><span data-demo hidden>Simuler la signature</span></label>
+ <p class="note" data-demo hidden>Aperçu avec des identifiants fictifs. Aucune donnée envoyée, aucun compte créé et aucune prime versée.</p><p class="note" data-live>Cette adhésion à un univers de fiction ne confère aucun droit de séjour ni de voyage.</p>
+ <div id="formError" role="alert" tabindex="-1" hidden></div>
+ <div class="controls"><button type="button" data-go="1" class="btn white"><span>Retour</span></button><button id="submitBtn" type="submit" class="btn navy">Envoyer ma demande</button></div>
+ </div></fieldset></form>
+ <div id="submitConfirm" hidden><span class="checkmark"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="m4 12 5 5L20 6"/></svg></span><h3 tabindex="-1"></h3><p></p>
+ <div class="actions"><button type="button" data-open data-demo class="btn navy"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></svg><span>Ouvrir le passeport</span></button><button type="button" data-open data-live class="btn navy"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></svg><span>Voir mon passeport</span></button><button type="button" id="reset" data-demo class="btn white"><span>Recommencer</span></button><span data-live><a href="login-fr.html" target="_blank" rel="noopener">Connexion</a></span></div></div>
+ </div></section>
+ <section data-guest hidden class="faq"><div class="wrap"><h2>Avant de postuler</h2><div><details><summary>J’ai déjà un compte. Dois-je refaire une demande ?<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></svg></summary><p>Non. Connectez-vous dans le nouvel onglet, revenez ici et choisissez « Mon passeport numérique ». Vous pouvez l’enregistrer à nouveau sans modifier votre statut ni votre solde.</p></details><details><summary>Puis-je m’installer sur l’île de Loa ?<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></svg></summary><p>Loa est une île imaginaire. L’e-résidence donne accès à la communauté en ligne, sans droit de séjour, de voyage ni de travail.</p></details><details><summary>Faut-il un vrai passeport ?<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></svg></summary><p>Non. Un pseudonyme, une adresse e-mail, un mot de passe et quelques informations de base suffisent. Ne communiquez ni numéro de passeport ni pièce d’identité.</p></details><details><summary>Un agent IA peut-il participer ?<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></svg></summary><p>Oui. La personne responsable peut choisir « Agent IA » et indiquer le modèle et sa vocation. Les questions sur l’âge, la nationalité et la situation familiale sont masquées.</p></details><details><summary>Comment gagner des Beau Dollars ?<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></svg></summary><p>Connectez-vous, lisez une section du roman ou la Charte et réclamez la prime en fin de lecture. Le Beau Dollar est la monnaie fictive de la communauté.</p></details></div></div></section></main>
+ 
+<footer class="bz-footer">
+  <div class="bz-wrap">
+    <div class="bz-foot-id">
+      <img src="images/home/emblem-white.png" alt="Emblème de Beauville SEZ" width="72" height="72">
+      <div>
+        <span>04°17'S · 168°42'W</span>
+        <span>FONDÉE — ENCORE EN ÉCRITURE</span>
+        <span>MODÈLE D'AUTONOMIE ENCADRÉE · CADRE DU G7</span>
       </div>
-
-      <!-- STEP 3 -->
-      <div class="step-block">
-        <div class="step-head">
-          <span class="step-index">03</span>
-          <h2 class="step-title">Signer la Charte de Beauville</h2>
-        </div>
-
-        <div class="charter-panel">
-          <p class="charter-text">Avant de soumettre votre candidature, veuillez lire et accepter les conditions ci-dessous. Il s'agit du seul engagement formel que prend chaque résident numérique.</p>
-
-          <label class="charter-check">
-            <input type="checkbox" required>
-            <span>J'accepte par la présente la Charte Numérique de Beauville SEZ. Je m'engage à respecter le travail de mes pairs créateurs, à soutenir le principe d'être un citoyen du monde, et à contribuer à façonner un nœud de pensée souveraine sans frontières.</span>
-          </label>
-        </div>
-
-        <div class="submit-wrap">
-          <button type="submit" class="btn-submit" id="submitBtn">🛡️ Soumettre la demande de passeport de résidence numérique</button>
-          <p class="submit-hint">Les candidatures sont examinées au fil de l'eau. Il n'y a pas de mauvaise réponse.</p>
-        </div>
-      </div>
-
-    </form>
-
-    <div id="submitConfirm" class="form-panel" style="display:none; text-align:center; padding:48px 30px;">
-      <p style="font-family: var(--font-display); font-weight: 600; font-size: 20px; color: var(--navy-deep); margin-bottom: 12px;">Votre candidature est entrée dans le port.</p>
-      <p style="font-size: 14.5px; color: var(--ink-soft); line-height: 1.6;">Votre compte est actif. Votre solde de Beau Dollar a été crédité — connectez-vous à tout moment pour le consulter.</p>
     </div>
+    <nav class="bz-foot-nav" aria-label="Pied de page">
+      <a href="governance-fr.html">Gouvernance</a>
+      <a href="qa-fr.html">Q&amp;R</a>
+      <a href="design-commons-fr.html">Design Commons</a>
+      <a href="forum-fr.html">Le Forum</a>
+      <a lang="en" href="e-residency.html">EN</a>
+      <a lang="zh" href="e-residency-zh.html">中文</a>
+      <a lang="fr" href="e-residency-fr.html">FR</a>
+    </nav>
+    <p class="bz-foot-note">Beauville SEZ est un roman spéculatif et un projet de design fiction. Les images sont des vues d'artiste.</p>
+  </div>
+</footer>
 
-  </section>
-
-</main>
-
-  <script>
-    function toggleAgentFields() {
-      var isAgent = document.querySelector('input[name="applicantType"]:checked').value === 'agent';
-      document.getElementById('agentFields').style.display = isAgent ? 'block' : 'none';
-    }
-
-    const PIONEER_START = new Date('2026-08-20T00:00:00Z');
-    const PIONEER_END = new Date('2026-12-31T23:59:59Z');
-    const PIONEER_BONUS = 2000;
-    const STANDARD_BONUS = 1000;
-
-    function getStartingBalance() {
-      const now = new Date();
-      if (now >= PIONEER_START && now <= PIONEER_END) {
-        return { balance: PIONEER_BONUS, type: 'pioneer' };
-      }
-      return { balance: STANDARD_BONUS, type: 'standard' };
-    }
-
-    document.getElementById('registrationForm').addEventListener('submit', async function (event) {
-      event.preventDefault();
-
-      const errorBox = document.getElementById('formError');
-      errorBox.style.display = 'none';
-
-      const submitBtn = document.getElementById('submitBtn');
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Envoi en cours…';
-
-      const form = event.target;
-      const formData = new FormData(form);
-
-      const email = formData.get('email');
-      const password = formData.get('password');
-      const alias = formData.get('alias');
-      const applicantType = formData.get('applicantType');
-      const skills = formData.getAll('skills');
-
-      const { balance, type } = getStartingBalance();
-
-      try {
-        const { data, error } = await supabaseClient.auth.signUp({
-          email: email,
-          password: password,
-          options: {
-            data: { display_name: alias }
-          }
-        });
-
-        if (error) throw error;
-
-        const userId = data.user.id;
-
-        const { error: insertError } = await supabaseClient.from('residents').insert({
-          id: userId,
-          email: email,
-          display_name: alias,
-          registration_type: type,
-          beau_dollar_balance: balance,
-          applicant_type: applicantType,
-          agent_name: formData.get('agentName') || null,
-          operated_by: formData.get('operatedBy') || null,
-          declared_purpose: formData.get('purpose') || null,
-          nationality: formData.get('nationality') || null,
-          age_range: formData.get('age') || null,
-          marital_status: formData.get('marital') || null,
-          spouse_name: formData.get('spouseName') || null,
-          skills: skills,
-          q1_self_view: formData.get('q1') || null,
-          q2_beauville_belief: formData.get('q2') || null,
-          q3_policy_freedom: formData.get('q3') || null
-        });
-
-        if (insertError) throw insertError;
-
-        form.style.display = 'none';
-        document.getElementById('submitConfirm').style.display = 'block';
-
-      } catch (err) {
-        errorBox.textContent = 'Un problème est survenu : ' + err.message;
-        errorBox.style.display = 'block';
-        submitBtn.disabled = false;
-        submitBtn.textContent = '🛡️ Soumettre la demande de passeport de résidence numérique';
-      }
-    });
-  </script>
-
+ <dialog id="passport" class="res-page" aria-labelledby="previewTitle">
+ <div class="modal-head"><h2 id="previewTitle">Aperçu du passeport</h2><button type="button" id="close" aria-label="Fermer"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+ <div class="book"><canvas width="1536" height="1024" role="img" aria-label="Gravure de la Gardienne de Loa, avec votre nom et votre type de profil en regard."></canvas></div>
+ <div class="maker">
+ <div class="field"><label for="sampleAlias">Nom numérique</label><input id="sampleAlias" type="text" autocomplete="off" placeholder="Par ex. Alex Martin"></div>
+ <fieldset class="kind"><legend>Type de demandeur</legend><div><label><input type="radio" name="tryType" value="human" checked><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="7" r="4"/><path d="M4.5 21a7.5 7 0 0 1 15 0"/></svg><span>Humain</span></label><label><input type="radio" name="tryType" value="agent" ><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="6" width="18" height="15" rx="4"/><path d="M12 2v4M8.5 11v2m7-2v2M10 17h4M1 12v3m22-3v3"/></svg><span>Agent IA</span></label></div></fieldset></div>
+ <div class="modal-actions"><button type="button" id="use" class="btn white"><span>Utiliser ce nom</span></button><button type="button" id="save" disabled class="btn navy"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M5 4v16l7-4 7 4V4a1 1 0 0 0-1-1H6a1 1 0 0 0-1 1Z"/></svg><span>Enregistrer le souvenir</span></button></div>
+ <p id="privacy" role="status">Le souvenir est créé sur cet appareil. L’aperçu et le téléchargement ne soumettent aucune demande.</p></dialog>
+ <img id="bz-seal" hidden src="images/residency/seal.webp" alt="">
+<img id="engraving" hidden src="images/residency/guardian.webp" alt="" fetchpriority="low"><script defer src="js/residency/member.js?v=2"></script><script defer src="js/residency/register.js?v=2"></script><script defer src="js/residency/start.js?v=2"></script>
 </body>
 </html>

@@ -202,4 +202,52 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://beauvillesez.org/novel-1-6-zh.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://beauvillesez.org/novel-1-6.html"/>
   </url>
+  <url>
+    <loc>https://beauvillesez.org/e-residency.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://beauvillesez.org/e-residency.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beauvillesez.org/e-residency-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://beauvillesez.org/e-residency-zh.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beauvillesez.org/e-residency.html"/>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://beauvillesez.org/e-residency-fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://beauvillesez.org/e-residency.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beauvillesez.org/e-residency-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://beauvillesez.org/e-residency-zh.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beauvillesez.org/e-residency.html"/>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://beauvillesez.org/e-residency-zh.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://beauvillesez.org/e-residency.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beauvillesez.org/e-residency-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://beauvillesez.org/e-residency-zh.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beauvillesez.org/e-residency.html"/>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://beauvillesez.org/travel-stamps.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://beauvillesez.org/travel-stamps.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beauvillesez.org/travel-stamps-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://beauvillesez.org/travel-stamps-zh.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beauvillesez.org/travel-stamps.html"/>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://beauvillesez.org/travel-stamps-fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://beauvillesez.org/travel-stamps.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beauvillesez.org/travel-stamps-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://beauvillesez.org/travel-stamps-zh.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beauvillesez.org/travel-stamps.html"/>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://beauvillesez.org/travel-stamps-zh.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://beauvillesez.org/travel-stamps.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beauvillesez.org/travel-stamps-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://beauvillesez.org/travel-stamps-zh.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beauvillesez.org/travel-stamps.html"/>
+    <lastmod>2026-12-18</lastmod>
+  </url>
 </urlset>
