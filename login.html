@@ -479,7 +479,7 @@
 
         <div class="balance-box">
           <span class="balance-label">BEAU DOLLAR BALANCE</span>
-          <span class="balance-value" id="dashBalance">฿ —</span>
+          <span class="balance-value" id="dashBalance">B$ —</span>
         </div>
 
         <div class="dash-meta">
@@ -726,7 +726,7 @@
     if (!invites || invites.length === 0) return;
 
     invites.forEach(invite => {
-      const typeLabel = invite.registration_type === 'permanent' ? 'Permanent (฿5,000)' : 'Free (renews every 3 months)';
+      const typeLabel = invite.registration_type === 'permanent' ? 'Permanent (B$5,000)' : 'Free (renews every 3 months)';
       const vowLine = invite.initiator_vow
         ? '<p style="font-style:italic; opacity:0.85;">"' + invite.initiator_vow + '"</p>'
         : '';
@@ -830,7 +830,7 @@
 
           if (paymentError) {
             if (paymentError.message && paymentError.message.includes('Combined balance insufficient')) {
-              alert("Your combined Beau Dollar balance isn't enough yet for a permanent registration (฿5,000 total).");
+              alert("Your combined Beau Dollar balance isn't enough yet for a permanent registration (B$5,000 total).");
             } else {
               alert('Could not process payment: ' + paymentError.message);
             }
@@ -1005,7 +1005,7 @@
 
     document.getElementById('dashGreeting').textContent = 'Welcome back, ' + (resident.display_name || 'Resident');
     document.getElementById('dashEmail').textContent = resident.email;
-    document.getElementById('dashBalance').textContent = '฿ ' + resident.beau_dollar_balance.toLocaleString();
+    document.getElementById('dashBalance').textContent = 'B$ ' + resident.beau_dollar_balance.toLocaleString();
     document.getElementById('dashRegType').textContent = resident.registration_type === 'pioneer' ? 'Pioneer' : 'Standard';
     document.getElementById('dashSince').textContent = new Date(resident.created_at).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 

@@ -507,7 +507,7 @@
 
         <div class="balance-box">
           <span class="balance-label">BEAU DOLLAR 余额</span>
-          <span class="balance-value" id="dashBalance">฿ —</span>
+          <span class="balance-value" id="dashBalance">B$ —</span>
         </div>
 
         <div class="dash-meta">
@@ -753,7 +753,7 @@
     if (!invites || invites.length === 0) return;
 
     invites.forEach(invite => {
-      const typeLabel = invite.registration_type === 'permanent' ? '永久登记（฿5,000）' : '免费登记（每 3 个月续期）';
+      const typeLabel = invite.registration_type === 'permanent' ? '永久登记（B$5,000）' : '免费登记（每 3 个月续期）';
       const vowLine = invite.initiator_vow
         ? '<p style="font-style:italic; opacity:0.85;">“' + invite.initiator_vow + '”</p>'
         : '';
@@ -853,7 +853,7 @@
 
           if (paymentError) {
             if (paymentError.message && paymentError.message.includes('Combined balance insufficient')) {
-              alert('你们的 Beau Dollar 合计余额暂时不足以办理永久登记（共需 ฿5,000）。');
+              alert('你们的 Beau Dollar 合计余额暂时不足以办理永久登记（共需 B$5,000）。');
             } else {
               alert('无法处理付款：' + paymentError.message);
             }
@@ -1028,7 +1028,7 @@
 
     document.getElementById('dashGreeting').textContent = '欢迎回来，' + (resident.display_name || '居民');
     document.getElementById('dashEmail').textContent = resident.email;
-    document.getElementById('dashBalance').textContent = '฿ ' + resident.beau_dollar_balance.toLocaleString();
+    document.getElementById('dashBalance').textContent = 'B$ ' + resident.beau_dollar_balance.toLocaleString();
     document.getElementById('dashRegType').textContent = resident.registration_type === 'pioneer' ? '先驱者' : '标准';
     document.getElementById('dashSince').textContent = new Date(resident.created_at).toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' });
 

@@ -507,7 +507,7 @@
 
         <div class="balance-box">
           <span class="balance-label">SOLDE DE BEAU DOLLAR</span>
-          <span class="balance-value" id="dashBalance">฿ —</span>
+          <span class="balance-value" id="dashBalance">B$ —</span>
         </div>
 
         <div class="dash-meta">
@@ -752,7 +752,7 @@
     if (!invites || invites.length === 0) return;
 
     invites.forEach(invite => {
-      const typeLabel = invite.registration_type === 'permanent' ? 'Permanent (฿5 000)' : 'Gratuit (renouvelable tous les 3 mois)';
+      const typeLabel = invite.registration_type === 'permanent' ? 'Permanent (B$5 000)' : 'Gratuit (renouvelable tous les 3 mois)';
       const vowLine = invite.initiator_vow
         ? '<p style="font-style:italic; opacity:0.85;">« ' + invite.initiator_vow + ' »</p>'
         : '';
@@ -852,7 +852,7 @@
 
           if (paymentError) {
             if (paymentError.message && paymentError.message.includes('Combined balance insufficient')) {
-              alert('Votre solde combiné de Beau Dollars ne suffit pas encore pour un enregistrement permanent (฿5 000 au total).');
+              alert('Votre solde combiné de Beau Dollars ne suffit pas encore pour un enregistrement permanent (B$5 000 au total).');
             } else {
               alert('Impossible de traiter le paiement : ' + paymentError.message);
             }
@@ -1028,7 +1028,7 @@
 
     document.getElementById('dashGreeting').textContent = 'Bon retour, ' + (resident.display_name || 'Résident');
     document.getElementById('dashEmail').textContent = resident.email;
-    document.getElementById('dashBalance').textContent = '฿ ' + resident.beau_dollar_balance.toLocaleString();
+    document.getElementById('dashBalance').textContent = 'B$ ' + resident.beau_dollar_balance.toLocaleString();
     document.getElementById('dashRegType').textContent = resident.registration_type === 'pioneer' ? 'Pionnier' : 'Standard';
     document.getElementById('dashSince').textContent = new Date(resident.created_at).toLocaleDateString('fr-FR', { year: 'numeric', month: 'long', day: 'numeric' });
 
