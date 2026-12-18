@@ -299,3 +299,5 @@ dialog[data-mode="resident"] .book{width:min(100%,max(390px,calc(141dvh - 320px)
 dialog.res-page{color:var(--ink);font:1rem/1.6 var(--sans);-webkit-font-smoothing:antialiased}
 body{margin:0;background:#f5f7f8}
 .res-page+.bz-footer{margin-top:0}
+#humanFields .personal{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+#humanFields .personal-head{font-weight:600;margin:0 0 14px;font-size:1.05rem}
