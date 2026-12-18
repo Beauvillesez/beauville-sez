@@ -273,6 +273,29 @@ html:not([lang=zh]) .modal-actions .btn{width:100%}
 @media(max-height:725px){aside{position:static}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}
 *{animation:none!important;transition:none!important}}
+.return-link{margin-top:18px;color:#f4e8d2;line-height:1.6;font-size:.99rem}
+.return-link a,.return-link button,.return-demo button,.return-check a{text-decoration:underline;text-underline-offset:.24em}
+.return-link a:hover,.return-link button:hover{color:white}
+.return-check{margin-top:25px}
+.return-check .actions{margin-top:18px}
+.lead .return-check p{font-size:1rem;color:#f8dfae}
+.lead .return-link:not([hidden])~small{margin-top:11px}
+.return-demo{display:flex;gap:.3rem 1rem;align-items:center;justify-content:center;flex-wrap:wrap;background:#e3edf3;color:#183a53;font-size:.94rem;padding:10px 5%}
+.return-demo button{font-weight:600}
+.resident{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:7%;align-items:center;padding-block:clamp(42px,6vw,90px)}
+#my-title{overflow-wrap:anywhere;line-height:1.23;margin-bottom:22px}
+.resident .description{font-size:1.08rem;color:var(--sub);line-height:1.85;max-width:42ch}
+.resident-book{cursor:zoom-in;overflow:hidden;border-radius:9px;border:5px solid #0e294b;box-shadow:0 16px 38px #10274426,0 2px 1px #ccb37e,0 5px #173855}
+.resident-book canvas{width:100%}
+dialog[data-mode="resident"] .book{width:min(100%,max(390px,calc(141dvh - 320px)))}
+#imageIssue{margin-top:15px;color:#8e332d}
+@media(max-width:1100px){.return-link{font-size:.95rem}}
+@media(max-width:760px){.resident{display:flex;flex-direction:column;text-align:center;gap:35px}
+.resident-book{width:min(100%,520px);border-width:3px}
+.resident .description{font-size:1rem}
+.resident .actions{justify-content:center;margin-top:20px}
+.return-link{font-size:.92rem}
+.return-link a{display:inline-block}}
 dialog.res-page{color:var(--ink);font:1rem/1.6 var(--sans);-webkit-font-smoothing:antialiased}
 body{margin:0;background:#f5f7f8}
 .res-page+.bz-footer{margin-top:0}

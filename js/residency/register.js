@@ -4,6 +4,9 @@ async function registerBeauville(formData,starting){
  const alias=formData.get('alias').trim(),email=formData.get('email').trim()
  let signedUp=false
  try{
+  const session=await supabaseClient.auth.getSession()
+  if(session.error)return 'offline'
+  if(session.data.session)return 'existing'
   const {data,error}=await supabaseClient.auth.signUp({
    email,password:formData.get('password'),options:{data:{display_name:alias}}
   })
