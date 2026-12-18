@@ -30,3 +30,13 @@
   .bz-nav { order:3; width:100%; gap:6px 18px; letter-spacing:0; font-size:15px; padding:2px 0; }
   .bz-nav .bz-wide { display:none; }
 }
+
+/* Light header, for pages whose first section is dark blue (like the homepage) */
+.bz-header.bz-light { background:#fbf8f3; border-bottom-color:#d6cdbd; }
+.bz-light .bz-brand, .bz-light .bz-brand span { color:#12203a; }
+.bz-light .bz-nav a { color:#044396; }
+.bz-light .bz-nav a:hover, .bz-light .bz-nav a[aria-current="page"] { color:#0a2a5e; }
+.bz-light .bz-lang { border-color:#d6cdbd; }
+.bz-light .bz-lang a { color:#12203a; }
+.bz-light .bz-lang a[aria-current] { background:#044396; color:#fff; }
+.bz-light .bz-login { color:#044396; }
