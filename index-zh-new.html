@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y5KJ0RNDEX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Y5KJ0RNDEX');
+  </script>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>博维尔特区 — 一场关于主权、资本与人的推演实验</title>
+  <meta name="description" content="Beauville SEZ（博维尔特区）：一部关于主权、资本与迁徙的推演小说与设计虚构项目。">
+  <link rel="icon" href="images/home/emblem-blue.png">
+  <link rel="canonical" href="https://beauvillesez.org/index-zh.html">
+  <link rel="alternate" hreflang="en" href="https://beauvillesez.org/index.html">
+  <link rel="alternate" hreflang="fr" href="https://beauvillesez.org/index-fr.html">
+  <link rel="alternate" hreflang="zh" href="https://beauvillesez.org/index-zh.html">
+  <link rel="alternate" hreflang="x-default" href="https://beauvillesez.org/index.html">
+  <meta property="og:title" content="博维尔特区 Beauville SEZ">
+  <meta property="og:description" content="一部关于主权、资本与迁徙的推演小说。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://beauvillesez.org/index-zh.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image" content="https://beauvillesez.org/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Source+Sans+3:wght@400;600&family=Noto+Serif+SC:wght@600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --surface-100:#fbf8f3; --surface-200:#f3ece0; --surface-300:#e7eef8;
+      --ink:#12203a; --ink-muted:#4a5670; --hairline:#d6cdbd;
+      --brand:#044396; --brand-strong:#0a2a5e; --accent:#e48f2e; --accent-text:#9a4f0c;
+      --dusk:#fbe3cc; --lagoon:#14707e; --on-dark-muted:#c9d6ec;
+      --serif:'Source Serif 4','Noto Serif SC',Georgia,serif;
+      --sans:'Source Sans 3','Noto Sans SC',system-ui,sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--surface-100); color:var(--ink); font-family:var(--sans); font-size:17px; line-height:28px; }
+    a { color:var(--brand); } a:hover { color:var(--brand-strong); }
+    a:focus-visible, button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+    img { max-width:100%; height:auto; }
+    .wrap { max-width:1120px; margin:0 auto; padding:0 32px; }
+    .sec { padding-top:96px; padding-bottom:96px; }
+    .kicker { margin:0; font-size:13px; line-height:16px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; }
+    .h1 { margin:0; font-family:var(--serif); font-size:40px; line-height:46px; font-weight:600; }
+    .h3 { margin:0; font-family:var(--serif); font-size:28px; line-height:34px; font-weight:600; }
+    .btn { display:inline-flex; align-items:center; min-height:48px; padding:0 24px; border-radius:8px; font-weight:600; text-decoration:none; }
+    figure { margin:0; }
+    figcaption { margin-top:10px; font-size:14px; line-height:20px; color:var(--ink-muted); }
+
+    /* header */
+    .site-header { background:var(--surface-100); border-bottom:1px solid var(--hairline); }
+    .site-header .wrap { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; padding-top:12px; padding-bottom:12px; }
+    .brand { display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--ink); }
+    .brand img { width:48px; height:48px; object-fit:contain; }
+    .brand span { font-family:var(--serif); font-size:22px; font-weight:600; }
+    .main-nav { display:flex; flex-wrap:wrap; gap:4px 16px; font-size:14px; font-weight:600; letter-spacing:.04em; }
+    .main-nav a { text-decoration:none; }
+    .header-tools { display:flex; align-items:center; gap:12px; }
+    .lang { display:flex; border:1px solid var(--hairline); border-radius:999px; padding:3px; font-size:14px; font-weight:600; }
+    .lang a { color:var(--ink); padding:6px 12px; text-decoration:none; border-radius:999px; }
+    .lang a[aria-current] { background:var(--brand); color:#fff; }
+    .login { font-size:15px; font-weight:600; padding:10px 4px; }
+
+    /* hero */
+    .hero { background:var(--brand-strong); color:#fff; }
+    .hero .wrap { display:flex; flex-wrap:wrap; gap:56px; align-items:center; padding-top:88px; padding-bottom:88px; }
+    .hero-text { flex:1 1 460px; min-width:0; display:flex; flex-direction:column; gap:24px; }
+    .hero-text img { width:88px; height:88px; object-fit:contain; }
+    .hero h1 { margin:0; font-family:var(--serif); font-size:46px; line-height:52px; font-weight:600; letter-spacing:-.01em; }
+    .hero p.lede { margin:0; font-size:19px; line-height:30px; color:#e2e9f5; max-width:60ch; }
+    .hero .ctas { display:flex; flex-wrap:wrap; gap:16px; }
+    .btn-light { background:#fff; color:var(--brand-strong); } .btn-light:hover { background:var(--surface-300); color:var(--brand-strong); }
+    .btn-ghost { border:1px solid var(--on-dark-muted); color:#fff; } .btn-ghost:hover { background:rgba(255,255,255,.08); color:#fff; }
+    .hero figure { flex:1 1 420px; min-width:0; }
+    .hero figure img { width:100%; aspect-ratio:4/5; object-fit:cover; object-position:20% 50%; border-radius:16px; display:block; }
+    .hero figcaption { color:var(--on-dark-muted); }
+
+    /* island */
+    .island .wrap { display:flex; flex-direction:column; gap:40px; }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:32px; }
+    .grid-2 img { width:100%; aspect-ratio:3/2; object-fit:cover; border-radius:16px; display:block; }
+
+    .views { border-top:1px solid var(--hairline); }
+    .views .wrap { display:flex; flex-direction:column; gap:32px; }
+    .gallery-head { display:flex; flex-direction:column; gap:8px; }
+    .gallery-head p { margin:0; color:var(--ink-muted); font-size:16px; }
+    .slides { position:relative; }
+    .slide-track { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth; scrollbar-width:none; }
+    .slide-track::-webkit-scrollbar { display:none; }
+    .slide { flex:0 0 100%; margin:0; scroll-snap-align:start; }
+    .slide img { width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; display:block; border-radius:16px; }
+    .slide img.portrait { object-fit:contain; }
+    .slide figcaption { margin-top:10px; }
+    .slide-btn { position:absolute; top:calc(50% - 15px); transform:translateY(-50%); width:48px; height:48px; border:0; border-radius:999px; background:rgba(255,255,255,.85); color:var(--brand-strong); font-size:26px; line-height:1; cursor:pointer; }
+    .slide-btn:hover { background:#fff; }
+    .slide-btn.prev { left:12px; } .slide-btn.next { right:12px; }
+    .slide-bar { display:flex; align-items:center; justify-content:center; gap:16px; margin-top:14px; }
+    .slide-dots { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
+    .slide-dots button { width:10px; height:10px; padding:0; border:0; border-radius:999px; background:var(--hairline); cursor:pointer; }
+    .slide-dots button[aria-current="true"] { background:var(--brand); width:24px; }
+    .slide-play { border:1px solid var(--hairline); background:transparent; border-radius:999px; padding:4px 12px; font-size:14px; color:var(--ink-muted); cursor:pointer; }
+
+    /* reflections */
+    .refl { background:var(--surface-200); }
+    .refl .wrap { display:flex; flex-wrap:wrap; gap:56px; }
+    .refl-intro { flex:1 1 320px; min-width:0; display:flex; flex-direction:column; gap:12px; }
+    .refl ol { flex:2 1 520px; min-width:0; margin:0; padding:0; list-style:none; }
+    .refl li { display:flex; gap:20px; padding:20px 0; border-top:1px solid var(--hairline); }
+    .refl li:last-child { border-bottom:1px solid var(--hairline); }
+    .refl li .n { font-family:var(--serif); font-size:28px; line-height:34px; color:var(--brand); width:32px; flex:none; }
+
+    /* invitation */
+    .invite .wrap { display:flex; flex-wrap:wrap; align-items:center; gap:56px; }
+    .invite-text { flex:1 1 420px; min-width:0; display:flex; flex-direction:column; gap:24px; }
+    .invite-text .kicker { margin:0; }
+    .invite blockquote { margin:0; font-family:var(--serif); font-size:28px; line-height:40px; }
+    .invite figure { flex:0 1 440px; min-width:0; margin:0 auto; }
+    .invite figure img { width:100%; height:auto; border-radius:16px; display:block; }
+    .invite blockquote p { margin:0 0 16px; } .invite blockquote p:last-child { margin:0; }
+
+    /* stories */
+    .stories { border-top:1px solid var(--hairline); }
+    .stories .wrap { display:flex; flex-direction:column; gap:40px; }
+    .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:32px; }
+    .card { display:flex; flex-direction:column; gap:16px; border:1px solid var(--hairline); border-radius:8px; padding:24px; background:#fff; }
+    .card .pic { width:100%; aspect-ratio:4/3; border-radius:4px; display:block; }
+    .card .pic.contain { object-fit:contain; background:var(--surface-200); padding:12px; }
+    .card .pic.cover { object-fit:cover; }
+    .card p { margin:0; }
+    .card a.more { font-weight:600; margin-top:auto; }
+
+    /* pathways */
+    .paths { background:var(--surface-300); }
+    .paths .wrap { display:flex; flex-direction:column; gap:40px; }
+    .path-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+    .path { display:flex; flex-direction:column; gap:10px; background:var(--surface-100); border:1px solid var(--hairline); border-radius:8px; padding:24px; }
+    .path-top { display:flex; align-items:center; gap:10px; }
+    .path-num { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:999px; background:var(--accent); color:var(--ink); font-size:14px; font-weight:600; }
+    .path h3 { margin:0; font-size:21px; line-height:28px; font-weight:600; }
+    .path p { margin:0; font-size:16px; line-height:26px; color:var(--ink-muted); }
+    .path .cta { margin-top:auto; font-weight:600; }
+    .path .soon { margin-top:auto; font-weight:600; color:var(--ink-muted); }
+
+    /* closing */
+    .closing { background:var(--dusk); }
+    .closing .wrap { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:24px; padding-top:80px; padding-bottom:80px; }
+    .closing p { margin:0; font-size:19px; line-height:30px; }
+    .btn-brand { background:var(--brand); color:#fff; } .btn-brand:hover { background:var(--brand-strong); color:#fff; }
+
+    /* footer */
+    .site-footer { background:var(--brand-strong); color:#fff; }
+    .site-footer .wrap { padding-top:56px; padding-bottom:56px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:32px; }
+    .foot-id { display:flex; align-items:center; gap:20px; }
+    .foot-id img { width:72px; height:72px; object-fit:contain; }
+    .foot-id div { display:flex; flex-direction:column; gap:4px; font-size:14px; line-height:20px; letter-spacing:.06em; color:var(--on-dark-muted); }
+    .foot-nav { display:flex; flex-wrap:wrap; gap:8px 24px; font-size:15px; font-weight:600; }
+    .foot-nav a { color:#fff; }
+    .foot-note { flex:1 1 100%; margin:0; font-size:14px; line-height:20px; color:var(--on-dark-muted); }
+
+    @media (max-width:640px) {
+      .wrap { padding:0 16px; }
+      .sec { padding-top:56px; padding-bottom:56px; }
+      .hero .wrap { padding-top:56px; padding-bottom:56px; gap:40px; }
+      .hero h1 { font-size:32px; line-height:38px; }
+      .h1 { font-size:30px; line-height:36px; }
+      .invite blockquote { font-size:20px; line-height:31px; }
+      .main-nav { order:3; width:100%; gap:6px 18px; letter-spacing:0; font-size:15px; padding:2px 0; }
+      .main-nav .wide { display:none; }
+      .slide img { aspect-ratio:4/3; }
+      .slide-btn { width:38px; height:38px; font-size:22px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index-zh.html">
+      <img src="images/home/emblem-blue.png" alt="博维尔特区徽章" width="256" height="256">
+      <span>Beauville SEZ</span>
+    </a>
+    <nav class="main-nav" aria-label="主菜单">
+      <a href="about-zh.html">关于</a>
+      <a href="governance-zh.html">治理</a>
+      <a href="novel-zh.html">小说</a>
+      <a href="official-documents-zh.html">官方文件</a>
+      <a href="e-residency-zh.html">数字居民</a>
+      <a href="qa-zh.html">问答</a>
+      <a href="#ways-in">参与共建</a>
+    </nav>
+    <div class="header-tools">
+      <div class="lang" role="group" aria-label="语言">
+        <a lang="en" href="index.html">EN</a>
+        <a lang="zh" href="index-zh.html" aria-current="true">中文</a>
+        <a lang="fr" href="index-fr.html">FR</a>
+      </div>
+      <a class="login" href="login-zh.html">登录</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <img src="images/home/emblem-white.png" alt="" width="256" height="256">
+      <p class="kicker" style="color:var(--on-dark-muted)">博维尔特区 · 洛阿岛 · 哈莱洛亚</p>
+      <h1>一场重新定义主权、资本与人的推演实验，正在太平洋上寻找它的坐标。</h1>
+      <p class="lede">一部关于主权、资本与迁徙的推演小说。故事从七国峰会会场里的一份提案开始，跟随它一步步走向现实，也看着裂缝一点点显现。</p>
+      <div class="ctas">
+        <a class="btn btn-light" href="novel-zh.html">探索博维尔 →</a>
+        <a class="btn btn-ghost" href="#ways-in">加入共同体</a>
+      </div>
+    </div>
+    <figure>
+      <img src="images/home/lighthouse.webp" alt="夕阳下洛阿岛的灯塔" width="1021" height="638">
+      <figcaption>概念效果图 · 洛阿岛</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="island" aria-labelledby="see">
+  <div class="wrap sec">
+    <div style="display:flex;flex-direction:column;gap:12px;max-width:68ch">
+      <p class="kicker" style="color:var(--lagoon)">岛屿</p>
+      <h2 id="see" class="h1">看看故事发生的地方</h2>
+    </div>
+    <div class="grid-2">
+      <figure>
+        <img src="images/home/goddess-plaza.webp" alt="港口广场与庇佑女神像" loading="lazy" width="1536" height="1024">
+        <figcaption>概念效果图 · 洛阿岛 · 港口广场与庇佑女神</figcaption>
+      </figure>
+      <figure>
+        <img src="images/home/waterfront.webp" alt="规划中的滨海区" loading="lazy" width="1536" height="1024">
+        <figcaption>概念效果图 · 洛阿岛 · 规划中的滨海区</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="refl" aria-labelledby="refl">
+  <div class="wrap sec">
+    <div class="refl-intro">
+      <p class="kicker" style="color:var(--accent-text)">公民思考</p>
+      <h2 id="refl" class="h1">博维尔提出的问题，你怎么回答？</h2>
+      <p style="margin:8px 0 0">小说的前六节在探讨这些问题。<a href="novel-zh.html">探索博维尔</a></p>
+    </div>
+    <ol>
+      <li><span class="n">1</span><span>当“养着他们”和“赶走他们”都是死路，第三条路是什么？</span></li>
+      <li><span class="n">2</span><span>如果每个孩子都是移民，“我们与他们”的对立还存在吗？</span></li>
+      <li><span class="n">3</span><span>限制礼拜场所的规模，是在保护信仰，还是在驯化信仰？</span></li>
+      <li><span class="n">4</span><span>一个为安置无证移民而建的特区，会不会反过来超越当初创造它的西方城市？</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="invite" aria-label="一份邀请">
+  <div class="wrap sec">
+    <div class="invite-text">
+      <p class="kicker" style="color:var(--ink-muted)">一份邀请</p>
+      <blockquote>
+        <p>“我们现在无法确定，这个世界将来会如何变化。但博维尔从一开始，就是为那些还在寻找方向的人准备的。它愿意对所有人保持开放和包容。</p>
+        <p>如果你需要一个友好接纳，而非论断你的地方，来吧，博维尔张开双臂欢迎你。”</p>
+      </blockquote>
+      <p class="kicker" style="color:var(--ink-muted);font-size:14px;line-height:20px">— Marcus Lim</p>
+    </div>
+    <figure>
+      <img src="images/home/guardian-of-beauville.webp" alt="庇佑女神，一座立在港口上方石砌船首上的展翼雕像" width="900" height="1178" loading="lazy">
+      <figcaption>概念效果图 · 洛阿岛 · 庇佑女神</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="stories" aria-labelledby="feat">
+  <div class="wrap sec">
+    <h2 id="feat" class="h1">特区里的两个故事</h2>
+    <div class="cards">
+      <article class="card">
+        <img class="pic contain" src="images/home/sample-certificate.jpg" alt="博维尔婚姻证书样本，编号 B26-000X" loading="lazy" width="1280" height="860">
+        <p class="kicker" style="color:var(--lagoon)">数字婚姻</p>
+        <h3 class="h3">为两位数字居民颁发的婚姻证书，无论是人还是 AI</h3>
+        <p>这是故事里的一种公民仪式，不是法律意义上的婚姻。每张证书都有自己的编号，可用中文、英文或法语登记。</p>
+        <a class="more" href="e-wedding-zh.html">了解流程并登记 →</a>
+      </article>
+      <article class="card">
+        <img class="pic cover" src="images/home/lone-rider.jpg" alt="一位骑手独自穿过金色的草原" loading="lazy" width="960" height="720">
+        <p class="kicker" style="color:var(--lagoon)">外部档案 · 中篇小说</p>
+        <h3 class="h3">只身打马过草原</h3>
+        <p>一个关于 AI、人，以及凌驾于他们之上的系统的故事。Penny 失去了她的 AI 伴侣，阿野失去了心爱的妻子，夺走他们的是同一个系统。</p>
+        <a class="more" href="ai-odyssey-zh.html">阅读《只身打马过草原》 →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="ways-in" class="paths" aria-labelledby="paths">
+  <div class="wrap sec">
+    <div style="display:flex;flex-direction:column;gap:12px;max-width:68ch">
+      <p class="kicker" style="color:var(--ink-muted)">参与路径</p>
+      <h2 id="paths" class="h1">无论你因何而来，这里都有多种方式可以参与。</h2>
+    </div>
+    <div class="path-grid">
+      <div class="path"><div class="path-top"><span class="path-num">01</span><span class="kicker" style="color:var(--ink-muted)">阅读</span></div>
+        <h3>阅读博维尔小说</h3><p>Marcus 在七国峰会上陈述建立特区的理由。</p><a class="cta" href="novel-zh.html">开始阅读 →</a></div>
+      <div class="path"><div class="path-top"><span class="path-num">02</span><span class="kicker" style="color:var(--ink-muted)">研究</span></div>
+        <h3>探索治理文件</h3><p>宪章、货币制度与公民保障条款。</p><a class="cta" href="official-documents-zh.html">查阅文件 →</a></div>
+      <div class="path"><div class="path-top"><span class="path-num">03</span><span class="kicker" style="color:var(--ink-muted)">设计</span></div>
+        <h3>参与共同设计</h3><p>设计旗帜、徽章、货币、证件和国歌。</p><a class="cta" href="design-commons-zh.html">进入设计共创区 →</a></div>
+      <div class="path"><div class="path-top"><span class="path-num">04</span><span class="kicker" style="color:var(--ink-muted)">登记</span></div>
+        <h3>数字婚姻登记</h3><p>故事里的一种公民仪式，不是法律意义上的婚姻。</p><a class="cta" href="e-wedding-zh.html">了解流程并登记 →</a></div>
+      <div class="path"><div class="path-top"><span class="path-num">05</span><span class="kicker" style="color:var(--ink-muted)">申请</span></div>
+        <h3>申请数字居民</h3><p>告诉我们你的背景，以及你想加入的理由。</p><a class="cta" href="e-residency-zh.html">开始申请 →</a></div>
+      <div class="path"><div class="path-top"><span class="path-num">06</span><span class="kicker" style="color:var(--ink-muted)">分享</span></div>
+        <h3>讲述你的故事</h3><p>这不是申请。讲一段经历，或一个人生的转折点。</p><a class="cta" href="story-zh.html">讲述你的故事 →</a></div>
+      <div class="path"><div class="path-top"><span class="path-num">07</span><span class="kicker" style="color:var(--ink-muted)">赚取</span></div>
+        <h3>赚取 Beau Dollar</h3><p>通过注册、阅读小说或参加设计征集获得。</p><a class="cta" href="qa-zh.html">Beau Dollar 怎么用 →</a></div>
+      <div class="path"><div class="path-top"><span class="path-num">08</span><span class="kicker" style="color:var(--ink-muted)">使用</span></div>
+        <h3>使用 Beau Dollar</h3><p>用于购买周边、租赁房屋和参加休闲活动。</p><span class="soon">公民集市即将上线</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="views" aria-labelledby="views">
+  <div class="wrap sec">
+    <div class="gallery-head">
+      <h2 id="views" class="h1">岛上更多风景</h2>
+      <p>概念效果图。左右滑动或点击箭头浏览。</p>
+    </div>
+    <div class="slides" aria-roledescription="carousel" aria-label="岛上风景">
+      <div class="slide-track" tabindex="0">
+        <figure class="slide"><img src="images/gallery/city-coast.webp" srcset="images/gallery/city-coast-sm.webp 640w, images/gallery/city-coast.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="沿海城区" loading="eager" width="1536" height="1024"><figcaption>沿海城区</figcaption></figure>
+        <figure class="slide"><img src="images/gallery/mountain-harbour.webp" srcset="images/gallery/mountain-harbour-sm.webp 640w, images/gallery/mountain-harbour.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="山脚下的港湾" loading="lazy" width="1536" height="1024"><figcaption>山脚下的港湾</figcaption></figure>
+        <figure class="slide"><img src="images/gallery/civic-avenue.webp" srcset="images/gallery/civic-avenue-sm.webp 640w, images/gallery/civic-avenue.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="市政大道" loading="lazy" width="1536" height="1024"><figcaption>市政大道</figcaption></figure>
+        <figure class="slide"><img src="images/gallery/lagoon-walk.webp" srcset="images/gallery/lagoon-walk-sm.webp 640w, images/gallery/lagoon-walk.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="泻湖步道" loading="lazy" width="1536" height="1024"><figcaption>泻湖步道</figcaption></figure>
+        <figure class="slide"><img src="images/gallery/open-pavilion.webp" srcset="images/gallery/open-pavilion-sm.webp 640w, images/gallery/open-pavilion.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="露天凉亭" loading="lazy" width="1536" height="1024"><figcaption>露天凉亭</figcaption></figure>
+        <figure class="slide"><img src="images/gallery/planning-table.webp" srcset="images/gallery/planning-table-sm.webp 640w, images/gallery/planning-table.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="居民一起规划" loading="lazy" width="1536" height="1024"><figcaption>居民一起规划</figcaption></figure>
+        <figure class="slide"><img src="images/gallery/council-chamber.webp" srcset="images/gallery/council-chamber-sm.webp 640w, images/gallery/council-chamber.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="议事厅" loading="lazy" width="1536" height="1024"><figcaption>议事厅</figcaption></figure>
+        <figure class="slide"><img src="images/gallery/forum-hall.webp" srcset="images/gallery/forum-hall-sm.webp 640w, images/gallery/forum-hall.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="论坛大厅" loading="lazy" width="1536" height="1024"><figcaption>论坛大厅</figcaption></figure>
+        <figure class="slide"><img src="images/gallery/harbour-dusk.webp" srcset="images/gallery/harbour-dusk-sm.webp 640w, images/gallery/harbour-dusk.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="黄昏的港湾" loading="lazy" width="1536" height="1024"><figcaption>黄昏的港湾</figcaption></figure>
+        <figure class="slide"><img src="images/gallery/night-waterfront.webp" srcset="images/gallery/night-waterfront-sm.webp 640w, images/gallery/night-waterfront.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="夜晚的滨海区" loading="lazy" width="1536" height="1024"><figcaption>夜晚的滨海区</figcaption></figure>
+      </div>
+      <button type="button" class="slide-btn prev" aria-label="上一张">&#8249;</button>
+      <button type="button" class="slide-btn next" aria-label="下一张">&#8250;</button>
+    </div>
+    <div class="slide-bar">
+      <div class="slide-dots" role="group" aria-label="选择图片"></div>
+      <button type="button" class="slide-play" aria-pressed="false">暂停</button>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <div style="flex:1 1 480px;min-width:0;display:flex;flex-direction:column;gap:12px">
+      <h2 class="h1">从小说开始。</h2>
+      <p>Marcus 把建立特区的方案带到了七国峰会。接下来的故事，仍在书写中。</p>
+    </div>
+    <a class="btn btn-brand" href="novel-zh.html">探索博维尔 →</a>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-id">
+      <img src="images/home/emblem-white.png" alt="博维尔特区徽章" width="256" height="256">
+      <div>
+        <span>04°17'S · 168°42'W</span>
+        <span>建立中 — 仍在书写</span>
+        <span>有管理的自治模式 · 七国集团框架</span>
+      </div>
+    </div>
+    <nav class="foot-nav" aria-label="页脚">
+      <a href="governance-zh.html">治理</a>
+      <a href="qa-zh.html">问答</a>
+      <a href="design-commons-zh.html">设计共创区</a>
+      <a href="forum-zh.html">论坛</a>
+      <a href="index.html">EN</a>
+      <a href="index-zh.html">中文</a>
+      <a href="index-fr.html">FR</a>
+    </nav>
+    <p class="foot-note">博维尔特区是一部推演小说与虚构设计项目。页面影像均为概念创作。</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var track=document.querySelector('.slide-track'); if(!track) return;
+  var slides=track.querySelectorAll('.slide'), dots=document.querySelector('.slide-dots'), play=document.querySelector('.slide-play');
+  var n=slides.length, cur=0, timer=null, paused=false;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  slides.forEach(function(sl,i){
+    var b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label','第 '+(i+1)+' 张，共 '+n+' 张');
+    b.addEventListener('click',function(){go(i);stop();}); dots.appendChild(b);
+  });
+  function mark(){ dots.querySelectorAll('button').forEach(function(b,i){ b.setAttribute('aria-current',i===cur?'true':'false'); }); }
+  function go(i){ cur=(i+n)%n; track.scrollTo({left:cur*track.clientWidth}); mark(); }
+  track.addEventListener('scroll',function(){ var i=Math.round(track.scrollLeft/track.clientWidth); if(i!==cur){cur=i;mark();} },{passive:true});
+  document.querySelector('.slide-btn.prev').addEventListener('click',function(){go(cur-1);stop();});
+  document.querySelector('.slide-btn.next').addEventListener('click',function(){go(cur+1);stop();});
+  function start(){ if(timer||paused) return; timer=setInterval(function(){go(cur+1);},5000); }
+  function halt(){ clearInterval(timer); timer=null; }
+  function stop(){ paused=true; halt(); play.textContent='播放'; play.setAttribute('aria-pressed','true'); }
+  play.addEventListener('click',function(){ if(paused){paused=false;play.textContent='暂停';play.setAttribute('aria-pressed','false');go(cur+1);start();} else stop(); });
+  track.addEventListener('touchstart',stop,{passive:true});
+  var box=document.querySelector('.slides');
+  box.addEventListener('mouseenter',halt); box.addEventListener('mouseleave',start);
+  if('IntersectionObserver' in window){ new IntersectionObserver(function(e){ e[0].isIntersecting?start():halt(); },{threshold:.4}).observe(box); } else start();
+  if(reduce) stop();
+  mark();
+})();
+</script>
+</body>
+</html>
