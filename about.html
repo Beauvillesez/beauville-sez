@@ -25,6 +25,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site-chrome.css">
 <link rel="stylesheet" href="css/about.css">
+<script defer src="js/about.js"></script>
 </head>
 <body>
 <header class="bz-header bz-light">
@@ -71,6 +72,30 @@
 <video width="1152" height="576" controls muted playsinline loop preload="none" poster="images/about/island.webp" src="images/about/loa.mp4" aria-label="Loa Island, a silent tour of the harbour and city"></video>
 <div class="note"><strong>The geography is not decoration. It is a governance constraint.</strong>
 <p>Between the volcanic slopes and the harbour, level ground is scarce. A new waterfront district, a school and a wetland may all need the same stretch of land. Who gets to choose?</p></div></div></section>
+<section id="guardian" aria-labelledby="guardian-title">
+<div class="inner guardian-layout">
+<div class="guardian-copy">
+<small>Loa Island</small>
+<h2 id="guardian-title">The Guardian of Beauville</h2>
+<p class="deck">Two statues of the Guardian stand on Loa Island. One welcomes those about to come ashore. The other stands among the people who gather in the harbour plaza.</p>
+<p>In the novel, a group of French artists gave the seaside statue to Beauville. They drew inspiration from the <cite>Winged Victory of Samothrace</cite>. In the ancient Greek sculpture, the goddess alights on a ship’s prow to announce a victory at sea.</p>
+<p>In Beauville, her outstretched wings offer shelter. The stone boat beneath her feet recalls the long journeys of those who left home. She faces the open sea, welcoming each new arrival.</p>
+</div>
+<figure class="seaside"><img class="statue" loading="lazy" src="images/about/guardian.webp" width="1086" height="1448" alt="Below the winged Guardian, a girl hugs the stone prow while a boy on the stern pulls his friend up onto the boat.">
+<figcaption>The Guardian by the Sea</figcaption></figure>
+<div class="plaza-row">
+<button class="plaza-open" type="button" aria-haspopup="dialog" aria-controls="harbour-photo">
+<img loading="lazy" src="images/about/plaza.webp" width="1536" height="1024" alt="The Guardian in the reflecting pool at the centre of the harbour plaza.">
+<span>Enlarge</span></button>
+<div><h3>The Guardian in the Plaza</h3>
+<p>The second statue stands in the circular reflecting pool at the heart of the harbour plaza. Here, the wings that welcome travellers at sea are reflected in the water at the feet of passers-by.</p></div>
+</div>
+</div>
+<dialog id="harbour-photo" aria-label="The Guardian in the Plaza">
+<form method="dialog"><button aria-label="Close" autofocus>×</button></form>
+<img loading="lazy" src="images/about/plaza.webp" width="1536" height="1024" alt="Panorama of the harbour plaza and its statue of the Guardian.">
+</dialog>
+</section>
 <section class="inner split proposal"><div><small>The proposal</small><h2>A bargain at the G7</h2>
 <p>At a G7 summit, Marcus Lim proposes a third option. What if governments spent some of the money they use for detention and deportation on building an island city instead?</p>
 <p>The terms are steep. Residents contribute years of work in exchange for a possible route to legal employment elsewhere. Haleloa keeps sovereignty and the final veto. Sponsor nations divide responsibility for security, education, public health and capital.</p>

@@ -1,4 +1,4 @@
-/* About page (design from the About redesign) */
+/* About page */
 :root{--blue:#0b2a59;--ink:#122947;--ivory:#fbf8f3;--teal:#176b71;--serif:Georgia,'Noto Serif SC','Songti SC',serif}
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);font:1.1rem/1.66 'Source Sans 3','Segoe UI',Arial,sans-serif;background:var(--ivory)}
@@ -74,5 +74,38 @@ html[lang=zh] .deck{line-height:1.55}
 }
 @media(prefers-reduced-motion:no-preference){
   html{scroll-behavior:smooth}
+}
+#guardian{background:var(--blue);color:#fff}
+.guardian-layout{display:grid;grid-template-columns:1.15fr 1fr;column-gap:8%;row-gap:46px;align-items:center;padding-block:clamp(52px,6.4vw,96px)}
+.guardian-copy small{color:#f4d29f}
+.guardian-copy .deck{margin:25px 0;line-height:1.4}
+.guardian-copy p:not(.deck){color:#e6edf4;margin:0 0 1em}
+.statue{width:min(100%,450px);height:auto;justify-self:center;border-radius:15px}
+#harbour-photo{width: min(92vw,126vh,1536px);max-width:96vw;max-height:94vh;padding:0;border:none;background:var(--blue);border-radius:12px;overflow:hidden}
+#harbour-photo::backdrop{background:#03152be6}
+#harbour-photo img{width:100%;height:auto}
+#harbour-photo form{position:absolute;right:12px;top:12px;margin:0}
+#harbour-photo button{border:1px solid #fff7;border-radius:50%;width:44px;height:44px;background:#0b2a59;color:white;font-size:26px;cursor:pointer}
+body:has(#harbour-photo[open]){overflow:hidden}
+@media(max-width:880px){
+  .guardian-layout{grid-template-columns:1fr;gap:26px;padding-block:48px}
+  .statue{width:min(100%,410px)}
+  .guardian-copy .deck{margin:18px 0}
+}
+.seaside{margin:0;width:min(100%,450px);justify-self:center}
+.seaside figcaption{margin-top:13px;text-align:center;font:400 1.32rem/1.35 var(--serif);color:#ffe3b8}
+.plaza-row{grid-column:1/-1;display:grid;grid-template-columns:1.15fr 1fr;gap:8%;align-items:center;border-top:1px solid #ffffff47;padding-top:46px}
+.plaza-row h3{color:#ffe3b8;font:400 1.85rem/1.3 var(--serif);margin:0 0 14px}
+.plaza-row p{color:#e6edf4}
+.plaza-open{position:relative;display:block;border:none;padding:0;background:none;cursor:zoom-in;color:white}
+.plaza-open img{width:100%;height:auto;border-radius:15px}
+.plaza-open span{position:absolute;bottom:14px;right:14px;border:1px solid #ffffff6b;border-radius:7px;padding:8px 14px;background:#081f43e0;font:500 .94rem/1.4 Arial,sans-serif}
+.plaza-open:hover span{background:var(--blue)}
+@media(max-width:880px){
+  .plaza-row{grid-template-columns:1fr;gap:16px;padding-top:32px}
+  .plaza-row>div{order:-1}
+  .seaside{max-width:410px}
+  .plaza-row h3{font-size:1.5rem}
+  .seaside img{margin:auto}
 }
 .about-page + .bz-footer{margin-top:0}

@@ -25,6 +25,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site-chrome.css">
 <link rel="stylesheet" href="css/about.css">
+<script defer src="js/about.js"></script>
 </head>
 <body>
 <header class="bz-header bz-light">
@@ -71,6 +72,30 @@
 <video width="1152" height="576" controls muted playsinline loop preload="none" poster="images/about/island.webp" src="images/about/loa.mp4" aria-label="洛阿岛海港与城市风光无声短片"></video>
 <div class="note"><strong>地理环境决定了治理者能做什么。</strong>
 <p>火山坡与海港之间，平地有限。滨海新区、学校和需要保留的湿地，可能都在争同一块地。谁有权做取舍？</p></div></div></section>
+<section id="guardian" aria-labelledby="guardian-title">
+<div class="inner guardian-layout">
+<div class="guardian-copy">
+<small>洛阿岛</small>
+<h2 id="guardian-title">庇佑女神</h2>
+<p class="deck">洛阿岛上有两座庇佑女神像。一座在海边，迎接即将靠岸的人。另一座在广场，陪伴着在这里生活的人。</p>
+<p>在小说中，海边女神像是一群法国艺术家赠给博维尔的礼物。创作灵感来自古希腊雕塑《萨莫色雷斯的胜利女神》。在原作中，女神降临船首，宣告海战的胜利。</p>
+<p>在博维尔，女神舒展的羽翼象征庇护，脚下的石船承载着人们离乡迁徙、远渡重洋的记忆。她面朝大海，迎接每一个即将抵达的人。</p>
+</div>
+<figure class="seaside"><img class="statue" loading="lazy" src="images/about/guardian.webp" width="1086" height="1448" alt="海边女神像下，女孩抱着石船的船头，坐在船尾的男孩伸手拉同伴上船。">
+<figcaption>海边女神像</figcaption></figure>
+<div class="plaza-row">
+<button class="plaza-open" type="button" aria-haspopup="dialog" aria-controls="harbour-photo">
+<img loading="lazy" src="images/about/plaza.webp" width="1536" height="1024" alt="广场女神像矗立在海港广场的圆形倒影池中央。">
+<span>放大查看</span></button>
+<div><h3>广场女神像</h3>
+<p>广场女神像立在海港广场中央的圆形倒影池里。在海边迎接远行者的那双羽翼，到了广场，便倒映在行人的脚边。</p></div>
+</div>
+</div>
+<dialog id="harbour-photo" aria-label="广场女神像">
+<form method="dialog"><button aria-label="关闭" autofocus>×</button></form>
+<img loading="lazy" src="images/about/plaza.webp" width="1536" height="1024" alt="广场女神像与海港广场全景。">
+</dialog>
+</section>
 <section class="inner split proposal"><div><small>提案的由来</small><h2>峰会上的一笔交易</h2>
 <p>在七国集团峰会上，Marcus Lim 提出了第三种选择。各国能否从拘留和遣返的预算中拿出一部分，在岛上建一座城？</p>
 <p>这份交易有代价。居民要用多年的劳动，换取将来去别处合法工作的机会。哈莱洛亚保留主权和最终否决权，赞助国分管安全、教育、公共卫生和资本事务。</p>
