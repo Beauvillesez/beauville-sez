@@ -39,10 +39,11 @@ function drawBeauville(canvas,plate,seal,alias,lang,kind,edition){
   for(let i=0;i<8;i++){const r=i%2?4:14;c.lineTo(cx+r*Math.cos(i*Math.PI/4),y+r*Math.sin(i*Math.PI/4))}
   c.fill()
  }
- line('BEAUVILLE',326,60,600,serif,navy,7)
+ line('BEAUVILLE SEZ',326,60,600,serif,navy,6,508)
  line('DIGITAL PASSPORT',389,26,600,sans,teal,5)
  ornament(431)
  line(name,503,59,500,serif,navy,.4)
  line(kind==='unspecified'?terms[0]:terms[0]+'   ·   '+terms[kind==='ai'?2:1],570,25,600,sans,teal,2.5)
  line(terms[3],635,21,600,sans,gold,1.1)
+ line('BeauvilleSEZ.org',960,26,600,serif,navy,1.7,300)
 }

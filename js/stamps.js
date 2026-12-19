@@ -77,7 +77,7 @@ function stamp(canvas,trip){
    c.save();c.rotate(i*Math.PI/72);path(c,[[0,-205],[0,-(i%3===0?188:197)]]);c.restore()
   }
  }
- curved(c,'BEAUVILLE',191,1.84,false,33)
+ curved(c,'BEAUVILLE SEZ',191,1.80,false,30)
  const lang=trip.printLanguage||'en',copy=printCopy[lang]
  curved(c,trip.pair?copy.pair:copy.single,191,copy.arc[trip.pair?0:1],true,lang==='zh'?30:26)
  if(lang==='zh'){
@@ -123,9 +123,9 @@ function stamp(canvas,trip){
 }
 function paper(canvas,bg,trip,index){
  const language=trip.printLanguage||'en'
- const c=canvas.getContext('2d'),x=1152
+ const c=canvas.getContext('2d'),x=1152,navy='#143b51'
  c.save();c.drawImage(bg,0,0,1536,1024)
- c.fillStyle='#143b51';fit(c,'BEAUVILLE',x,115,45,470,SERIF,600,7)
+ c.fillStyle=navy;fit(c,'BEAUVILLE SEZ',x,115,45,470,SERIF,600,6)
  c.fillStyle=c.strokeStyle='#98672d'
  fit(c,printCopy[language].journal,x,166,language==='zh'?24:language==='fr'?18:19,310,SANS,600,language==='zh'?10:3.6)
  c.lineWidth=1.7
@@ -136,6 +136,7 @@ function paper(canvas,bg,trip,index){
  c.fillStyle='#173f57';fit(c,holder,x,229,46,533,SERIF,600,1)
  c.fillStyle='#285f6b';fit(c,trip.pair?withName[language]:solo[language],x,281,26,505,SANS,500,1)
  // Keep the sailing boat and both wings unobstructed.
+ c.fillStyle=navy;fit(c,'BeauvilleSEZ.org',x,960,26,300,SERIF,600,1.7)
  c.restore()
 }
 function impress(canvas,mark){
