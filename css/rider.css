@@ -219,6 +219,8 @@ html{scrollbar-gutter:stable}
 @media(max-width:740px){html{scrollbar-gutter:auto}}
 .prose p.sys{font-size:.86em;padding-left:2.5em;margin-bottom:.45em;opacity:.8;letter-spacing:.01em}
 :lang(zh) .prose p.sys{padding-left:2em}
-.prose p.sys+p:not(.sys){margin-top:1em}
+.prose p.kept{font-size:.9em;padding-left:2.5em;margin-bottom:.4em}
+:lang(zh) .prose p.kept{padding-left:2em}
+.prose p.sys+p:not(.sys),.prose p.kept+p:not(.kept){margin-top:1em}
 .rider-foot+.bz-footer{margin-top:0}
 @media print{.bz-header,.bz-footer{display:none!important}}
