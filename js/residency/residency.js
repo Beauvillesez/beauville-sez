@@ -1,6 +1,6 @@
 function getStartingBalance(now=Date.now()){
- const on=now>=Date.parse('2026-08-20T00:00:00Z')&&now<Date.parse('2027-01-01T00:00:00Z')
- return on?{balance:2000,type:'pioneer'}:{balance:1000,type:'standard'}
+ const on=now>=Date.parse('2026-08-20T00:00:00Z')&&now<Date.parse('2027-02-01T00:00:00Z')
+ return on?{balance:2000,type:'pioneer'}:{balance:1500,type:'standard'}
 }
 function mountResidency(memberPreview=false){
  const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s))
@@ -17,7 +17,7 @@ function mountResidency(memberPreview=false){
  const sample=()=>({name:fallback,type:'human',edition:null})
  function offer(){
   const {balance,type}=getStartingBalance()
-  $('[data-bonus]').textContent='B$'+(balance/1000)+(lang==='fr'?' 000':',000')
+  $('[data-bonus]').textContent='B$'+(lang==='fr'?balance.toLocaleString('fr-FR').replace(/\s/g,' '):balance.toLocaleString('en-US'))
   all('[data-early]').forEach(e=>e.hidden=type!=='pioneer')
   all('[data-normal]').forEach(e=>e.hidden=type==='pioneer')
  }
