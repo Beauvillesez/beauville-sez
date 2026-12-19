@@ -217,5 +217,8 @@ html{scrollbar-gutter:stable}
 .rail #part{font-variant-numeric:tabular-nums}
 .sample{overflow-wrap:anywhere}
 @media(max-width:740px){html{scrollbar-gutter:auto}}
+.prose p.sys{font-size:.86em;padding-left:2.5em;margin-bottom:.45em;opacity:.8;letter-spacing:.01em}
+:lang(zh) .prose p.sys{padding-left:2em}
+.prose p.sys+p:not(.sys){margin-top:1em}
 .rider-foot+.bz-footer{margin-top:0}
 @media print{.bz-header,.bz-footer{display:none!important}}
