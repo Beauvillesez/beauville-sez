@@ -1,379 +1,29 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y5KJ0RNDEX"></script>
-  <script>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-Wedding · Beauville SEZ</title><meta name="description" content="Choose a free or permanent E-Wedding, write your vows and invite your partner to confirm in their Beauville account.">
+<meta name="theme-color" content="#102e50"><link rel="icon" href="images/residency/seal.webp">
+<link rel="canonical" href="https://beauvillesez.org/e-wedding.html">
+<link rel="alternate" hreflang="en" href="https://beauvillesez.org/e-wedding.html">
+<link rel="alternate" hreflang="zh" href="https://beauvillesez.org/e-wedding-zh.html">
+<link rel="alternate" hreflang="fr" href="https://beauvillesez.org/e-wedding-fr.html">
+<link rel="alternate" hreflang="x-default" href="https://beauvillesez.org/e-wedding.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site-chrome.css">
+<link rel="stylesheet" href="css/wedding.css?v=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y5KJ0RNDEX"></script>
+<script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
 
     gtag('config', 'G-Y5KJ0RNDEX');
   </script>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>E-Wedding Registration — Beauville SEZ</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase-config.js"></script>
-<style>
-  :root {
-    --navy-deep: #0F2A4A;
-    --navy-mid: #1B3A6B;
-    --navy-soft: #2C4A70;
-    --sand: #F5F0E4;
-    --sand-warm: #EFE7D4;
-    --ocean-teal: #2C6E6B;
-    --gold-signal: #C89B3C;
-    --ink: #16202C;
-    --ink-soft: #4A5568;
-    --paper-line: #D8CFB8;
-    --white: #FFFFFF;
-
-    --font-display: 'Fraunces', serif;
-    --font-body: 'IBM Plex Sans', sans-serif;
-    --font-mono: 'IBM Plex Mono', monospace;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-
-  body {
-    font-family: var(--font-body);
-    background: var(--sand);
-    color: var(--ink);
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
-
-  a { color: inherit; text-decoration: none; }
-
-  /* ============ HEADER (shared) ============ */
-  header {
-    position: sticky; top: 0; z-index: 100;
-    background: rgba(245, 240, 228, 0.92);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--paper-line);
-  }
-
-  .header-top {
-    max-width: 1320px; margin: 0 auto; padding: 24px 40px 20px;
-    display: flex; align-items: center; justify-content: space-between; gap: 32px;
-  }
-
-  .brand { display: flex; align-items: center; gap: 16px; }
-  .brand-mark { width: 60px; height: 60px; flex-shrink: 0; }
-  .brand-mark img { width: 100%; height: 100%; object-fit: contain; }
-  .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
-
-  .brand-name {
-    font-family: var(--font-display); font-weight: 600; font-size: 32px;
-    letter-spacing: 0.045em; color: var(--navy-deep);
-  }
-
-  .brand-sub {
-    font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.18em;
-    color: var(--ink-soft); margin-top: 4px;
-  }
-
-  .tagline {
-    font-family: var(--font-display); font-style: italic; font-size: 16px;
-    color: var(--navy-soft); text-align: right; max-width: 280px;
-    padding-left: 24px; border-left: 1px solid var(--paper-line); line-height: 1.4;
-  }
-
-  .lang-switch { display: flex; gap: 6px; flex-shrink: 0; }
-
-  .lang-btn {
-    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.05em;
-    padding: 5px 11px; border: 1px solid var(--paper-line); border-radius: 20px;
-    color: var(--ink-soft); background: transparent; cursor: pointer; transition: all 0.2s ease;
-  }
-
-  .lang-btn:hover, .lang-btn.active {
-    border-color: var(--navy-mid); color: var(--navy-mid); background: rgba(27, 58, 107, 0.06);
-  }
-
-  nav.main-nav { background: var(--navy-deep); }
-
-  .nav-inner { max-width: 1320px; margin: 0 auto; padding: 0 40px; display: flex; align-items: center; }
-  .nav-links { display: flex; align-items: center; list-style: none; gap: 2px; }
-  .nav-links > li { position: relative; }
-
-  .nav-links a, .nav-links .dropdown-toggle {
-    display: flex; align-items: center; gap: 5px;
-    font-family: var(--font-mono); font-weight: 500; font-size: 12px; letter-spacing: 0.08em;
-    color: rgba(245, 240, 228, 0.82); padding: 15px 16px; cursor: pointer;
-    transition: all 0.2s ease; border-bottom: 2px solid transparent;
-    background: none; border: none;
-  }
-
-  .nav-links a.active { color: var(--gold-signal); border-bottom-color: var(--gold-signal); }
-  .nav-links a:hover, .nav-links .dropdown-toggle:hover {
-    color: var(--gold-signal); border-bottom-color: var(--gold-signal);
-  }
-
-  .nav-links .dropdown-toggle svg { width: 9px; height: 9px; transition: transform 0.2s ease; }
-  .has-dropdown:hover .dropdown-toggle svg { transform: rotate(180deg); }
-
-  .dropdown-menu {
-    position: absolute; top: 100%; left: 0; background: var(--white);
-    border: 1px solid var(--paper-line); border-radius: 4px; min-width: 200px;
-    box-shadow: 0 12px 32px rgba(15, 42, 74, 0.18);
-    opacity: 0; visibility: hidden; transform: translateY(-6px);
-    transition: all 0.2s ease; padding: 6px; z-index: 50;
-  }
-
-  .has-dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
-
-  .dropdown-menu a {
-    display: block; color: var(--ink); padding: 10px 14px;
-    font-size: 12.5px; letter-spacing: 0.03em; border-radius: 3px; border: none;
-  }
-
-  .dropdown-menu a:hover { background: var(--sand-warm); color: var(--navy-mid); border: none; }
-
-  /* ============ PAGE HERO ============ */
-  .page-hero {
-    max-width: 900px; margin: 0 auto; padding: 64px 40px 8px;
-  }
-
-  .kicker {
-    display: inline-flex; align-items: center; gap: 10px;
-    font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.18em;
-    color: var(--ocean-teal); margin-bottom: 24px;
-  }
-
-  .kicker::before {
-    content: ''; width: 7px; height: 7px; border-radius: 50%;
-    background: var(--gold-signal); box-shadow: 0 0 0 3px rgba(200, 155, 60, 0.18);
-  }
-
-  .page-title {
-    font-family: var(--font-display); font-weight: 500;
-    font-size: clamp(30px, 3.8vw, 44px); line-height: 1.14;
-    letter-spacing: -0.01em; color: var(--navy-deep);
-  }
-
-  .page-lede {
-    margin-top: 20px; font-size: 16.5px; line-height: 1.72; color: var(--ink-soft);
-  }
-
-  .meta-strip {
-    display: flex; gap: 28px; margin-top: 28px; flex-wrap: wrap;
-  }
-
-  .meta-item { display: flex; flex-direction: column; gap: 4px; }
-
-  .meta-label {
-    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; color: var(--ocean-teal);
-  }
-
-  .meta-value {
-    font-family: var(--font-display); font-weight: 600; font-size: 17px; color: var(--navy-deep);
-  }
-
-  /* ============ CARDS ============ */
-  .cards-section {
-    max-width: 900px; margin: 0 auto; padding: 40px 40px 8px;
-  }
-
-  .info-card {
-    background: var(--white);
-    border: 1px solid var(--paper-line);
-    border-radius: 4px;
-    padding: 30px 28px;
-    margin-bottom: 22px;
-    position: relative;
-  }
-
-  .info-card::before {
-    content: '';
-    position: absolute; top: 0; left: 0;
-    width: 100%; height: 3px;
-    background: var(--ocean-teal);
-    border-radius: 4px 4px 0 0;
-  }
-
-  .info-card .num {
-    font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.14em;
-    color: var(--ocean-teal); display: block; margin-bottom: 14px;
-  }
-
-  .info-card h3 {
-    font-family: var(--font-display); font-weight: 600; font-size: 19px;
-    color: var(--navy-deep); margin-bottom: 14px; line-height: 1.32;
-  }
-
-  .info-card p {
-    font-size: 14.5px; line-height: 1.68; color: var(--ink-soft);
-  }
-
-  .info-card p + p { margin-top: 12px; }
-
-  .info-card a.inline-link {
-    color: var(--navy-mid); font-weight: 500; border-bottom: 1px solid var(--navy-mid);
-  }
-
-  .tier-grid {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px;
-  }
-
-  .tier-box {
-    border: 1px solid var(--paper-line); border-radius: 4px; padding: 20px;
-  }
-
-  .tier-box.permanent { border-color: var(--gold-signal); background: rgba(200, 155, 60, 0.05); }
-  .tier-box.free { border-color: var(--ocean-teal); background: rgba(44, 110, 107, 0.05); }
-
-  .tier-box .tier-name {
-    font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em;
-    display: block; margin-bottom: 8px;
-  }
-
-  .tier-box.permanent .tier-name { color: var(--gold-signal); }
-  .tier-box.free .tier-name { color: var(--ocean-teal); }
-
-  .tier-box .tier-price {
-    font-family: var(--font-display); font-weight: 600; font-size: 22px;
-    color: var(--navy-deep); margin-bottom: 10px; display: block;
-  }
-
-  .tier-box ul { list-style: none; }
-  .tier-box li {
-    font-size: 13.5px; line-height: 1.6; color: var(--ink-soft);
-    padding-left: 14px; position: relative; margin-bottom: 6px;
-  }
-  .tier-box li::before {
-    content: '—'; position: absolute; left: 0; color: var(--paper-line);
-  }
-
-  .status-note {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em;
-    color: var(--gold-signal);
-    background: rgba(200, 155, 60, 0.08);
-    border: 1px solid rgba(200, 155, 60, 0.25);
-    padding: 7px 14px; border-radius: 20px;
-    margin-bottom: 18px;
-  }
-
-  /* ============ SUBMIT ============ */
-  .submit-section {
-    max-width: 900px; margin: 0 auto; padding: 8px 40px 100px;
-  }
-
-  .submit-panel {
-    background: var(--navy-deep);
-    border-radius: 4px;
-    padding: 36px 34px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .submit-panel::before {
-    content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%;
-    background: var(--gold-signal);
-  }
-
-  .submit-panel h3 {
-    font-family: var(--font-display); font-weight: 600; font-size: 20px;
-    color: var(--sand); margin-bottom: 10px;
-  }
-
-  .submit-panel p {
-    font-size: 14px; line-height: 1.7; color: rgba(245, 240, 228, 0.78);
-  }
-
-  /* ============ WEDDING FORM ============ */
-  .wedding-form-panel {
-    background: var(--white);
-    border: 1px solid var(--paper-line);
-    border-radius: 4px;
-    padding: 36px 34px;
-  }
-
-  .wedding-form-panel h3 {
-    font-family: var(--font-display); font-weight: 600; font-size: 20px;
-    color: var(--navy-deep); margin-bottom: 10px;
-  }
-
-  .wedding-form-panel > p {
-    font-size: 14px; line-height: 1.65; color: var(--ink-soft); margin-bottom: 24px;
-  }
-
-  .field-group { margin-bottom: 20px; }
-  .field-group label {
-    display: block; font-family: var(--font-mono); font-size: 11px;
-    letter-spacing: 0.06em; color: var(--ink-soft); margin-bottom: 8px;
-  }
-
-  .field-group input, .field-group select {
-    width: 100%; padding: 11px 14px; border: 1px solid var(--paper-line);
-    border-radius: 4px; font-family: var(--font-body); font-size: 14.5px;
-    color: var(--ink); background: var(--white);
-  }
-
-  .field-group input:focus, .field-group select:focus { outline: none; border-color: var(--navy-mid); }
-
-  .type-toggle { display: flex; gap: 12px; }
-  .type-option {
-    flex: 1; border: 1px solid var(--paper-line); border-radius: 4px;
-    padding: 14px; cursor: pointer; text-align: center; transition: all 0.2s ease;
-  }
-  .type-option input { display: none; }
-  .type-option .type-name { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.05em; color: var(--ink-soft); display: block; margin-bottom: 4px; }
-  .type-option .type-price { font-family: var(--font-display); font-weight: 600; font-size: 17px; color: var(--navy-deep); }
-  .type-option:hover { border-color: var(--navy-soft); }
-  .type-option.selected { border-color: var(--gold-signal); background: rgba(200, 155, 60, 0.16); box-shadow: 0 0 0 1px var(--gold-signal); }
-  .type-option.selected .type-name { color: var(--navy-deep); font-weight: 600; }
-  .type-option.selected .type-name::before { content: '\2713\00a0'; color: var(--gold-signal); }
-
-  .wedding-btn {
-    width: 100%; background: var(--navy-deep); color: var(--sand);
-    font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.05em;
-    padding: 14px; border: none; border-radius: 4px; cursor: pointer;
-    transition: background 0.2s ease; margin-top: 8px;
-  }
-
-  .wedding-btn:hover { background: var(--navy-mid); }
-  .wedding-btn:disabled { opacity: 0.6; cursor: default; }
-
-  .wedding-error {
-    display: none; background: #FDEDED; border: 1px solid #E5A0A0; color: #8A2C2C;
-    padding: 14px 18px; border-radius: 4px; margin-bottom: 20px; font-size: 13.5px;
-  }
-
-  .wedding-confirm {
-    display: none; text-align: center; padding: 20px;
-  }
-  .wedding-confirm p:first-child {
-    font-family: var(--font-display); font-weight: 600; font-size: 19px;
-    color: var(--navy-deep); margin-bottom: 10px;
-  }
-  .wedding-confirm p { font-size: 14px; color: var(--ink-soft); line-height: 1.6; }
-
-  /* ============ RESPONSIVE ============ */
-  @media (max-width: 980px) {
-    .header-top { flex-wrap: wrap; padding: 20px 24px; }
-    .tagline { display: none; }
-    .nav-inner { padding: 0 24px; overflow-x: auto; }
-    .nav-links { white-space: nowrap; }
-    .page-hero { padding: 40px 24px 8px; }
-    .cards-section { padding: 32px 24px 8px; }
-    .submit-section { padding: 8px 24px 64px; }
-  }
-</style>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site-chrome.css">
-</head>
-<body>
-
-<header class="bz-header">
+</head><body><div id="top"></div><a class="skip" href="#weddingFormPanel">Begin registration</a><header class="bz-header">
   <div class="bz-wrap">
     <a class="bz-brand" href="index.html">
       <img src="images/home/emblem-header.png" alt="Beauville SEZ emblem" width="48" height="48">
@@ -386,255 +36,96 @@
       <a href="official-documents.html"><span class="bz-wide">Official </span>Documents</a>
       <a href="e-residency.html">E-Residency</a>
       <a href="qa.html">Q&amp;A</a>
-      <a href="index.html#ways-in" aria-current="page">Get Involved</a>
+      <a href="index.html#ways-in">Get Involved</a>
     </nav>
     <div class="bz-tools">
       <div class="bz-lang" role="group" aria-label="Language">
-        <a href="e-wedding.html" aria-current="true">EN</a>
-        <a href="e-wedding-zh.html">中文</a>
-        <a href="e-wedding-fr.html">FR</a>
+        <a lang="en" href="e-wedding.html" aria-current="true">EN</a>
+        <a lang="zh" href="e-wedding-zh.html">中文</a>
+        <a lang="fr" href="e-wedding-fr.html">FR</a>
       </div>
       <a class="bz-login" href="login.html">Log in</a>
     </div>
   </div>
 </header>
+<main class="wed-page" data-words="{&quot;copied&quot;: &quot;Prompt copied&quot;, &quot;fallback&quot;: &quot;Text selected. Copy it manually.&quot;, &quot;yourName&quot;: &quot;Your name&quot;, &quot;yourLine&quot;: &quot;Your vow goes here&quot;, &quot;partnerName&quot;: &quot;Your partner&quot;, &quot;blankPage&quot;: &quot;This page is theirs to fill.&quot;, &quot;witnessLine&quot;: &quot;Witness · &quot;, &quot;snippet&quot;: &quot;The book shows an excerpt. Keep names and vows short so they fit on the certificate.&quot;, &quot;await&quot;: &quot;Awaiting your partner&quot;, &quot;send&quot;: &quot;Send registration request&quot;, &quot;sending&quot;: &quot;Sending…&quot;, &quot;logFirst&quot;: &quot;Please log in to send your request.&quot;, &quot;invalid&quot;: &quot;Enter a name for the certificate.&quot;, &quot;fail&quot;: &quot;Couldn’t process the request. Please try again later.&quot;, &quot;taken&quot;: &quot;Your partner already has an active marriage.&quot;, &quot;self&quot;: &quot;Use your partner’s registered email, not your own.&quot;, &quot;missing&quot;: &quot;No e-resident was found. Check your partner’s registered email.&quot;, &quot;already&quot;: &quot;You already have an active marriage. Beauville allows only one at a time.&quot;, &quot;pendingLine&quot;: &quot;Your partner has a request in their Beauville account.&quot;, &quot;freeDetail&quot;: &quot;You have 30 days after expiry to renew. After that, the registration is cancelled.&quot;, &quot;permDetail&quot;: &quot;B$5,000 for the couple. You can split the fee between both accounts if your combined balance covers it.&quot;}" data-mode="live">
+<section class="coast" aria-labelledby="headline">
+<img src="images/wedding/coast.webp" class="coastline" alt="" width="2172" height="724" fetchpriority="high">
+<div class="frame"><div class="welcome">
+<div class="eyebrow"><svg class="rings" aria-hidden="true" viewBox="0 0 78 54" fill="none" stroke="currentColor" stroke-width="2.15"><g class="orb"><ellipse cx="28" cy="31" rx="18.9" ry="18.7"/><path d="M13 31a15 15 0 0 0 15 15" stroke-width="1.1"/></g><g class="orb"><ellipse cx="50" cy="31" rx="18.9" ry="18.7"/><path d="M65 31a15 15 0 0 1-15 15" stroke-width="1.1"/></g><path d="m39 0 1.8 6L47 8l-6.2 1.8L39 16l-1.9-6.2L31 8l6.1-2z" fill="currentColor" stroke="none"/></svg><span lang="en">BEAUVILLE SEZ</span></div>
+<h1 id="headline">E-Wedding</h1>
+<p>Two seats, reserved for you.</p>
+<div class="heroActions"><a class="primary" href="#weddingFormPanel"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 4 5 5m-2.5-7.5 5 5-7 7-2.4 6L2 22l2.5-11 6-2.5zM2 22l6.6-6.6"/><circle cx="10" cy="14" r="1.8"/></svg>Begin registration</a><a class="textlink" href="#guide">Before you begin</a><button class="textlink seeSamples" type="button" aria-haspopup="dialog" aria-controls="certificates">Certificates</button></div>
+</div></div></section>
+<section class="frame desk" id="weddingFormPanel" aria-labelledby="formTitle">
+<div class="inputs">
+<h2 id="formTitle">Your commitment</h2>
+<p class="both">Both partners must be Beauville e-residents. <a class="textlink" href="e-residency.html#apply">Apply for e-residency</a></p><p id="loginNote" hidden>Please log in to send your request. <a class="textlink" href="login.html">Log in</a></p>
 
-<main>
-
-  <section class="page-hero">
-    <span class="kicker">CIVIC MARKETPLACE · E-WEDDING</span>
-    <h1 class="page-title">E-Wedding Registration</h1>
-    <p class="page-lede">Beauville doesn't have a marriage recognized by any real-world government. What it has is a civic ritual — a formal, on-the-record way to mark a commitment, built into the world of the story.</p>
-
-    <div class="meta-strip">
-      <div class="meta-item">
-        <span class="meta-label">PERMANENT REGISTRATION</span>
-        <span class="meta-value"><span style="color:var(--gold-signal)">B$</span> 5,000</span>
-      </div>
-      <div class="meta-item">
-        <span class="meta-label">FREE REGISTRATION</span>
-        <span class="meta-value">B$0, renews every 3 months</span>
-      </div>
-      <div class="meta-item">
-        <span class="meta-label">ELIGIBILITY</span>
-        <span class="meta-value">Any two who choose each other</span>
-      </div>
-      <div class="meta-item">
-        <span class="meta-label">STATUS</span>
-        <span class="meta-value">Prototype</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="cards-section">
-
-    <div class="info-card">
-      <span class="num">TWO WAYS TO REGISTER</span>
-      <h3>Permanent, or free and renewing</h3>
-      <p>Not everyone is ready to commit B$5,000 up front. Beauville offers a second path — free to start, light to maintain, still on the record.</p>
-      <div class="tier-grid">
-        <div class="tier-box permanent">
-          <span class="tier-name">PERMANENT REGISTRATION</span>
-          <span class="tier-price">B$5,000</span>
-          <ul>
-            <li>One-time payment</li>
-            <li>Never expires</li>
-            <li>No renewal needed, ever</li>
-          </ul>
-        </div>
-        <div class="tier-box free">
-          <span class="tier-name">FREE REGISTRATION</span>
-          <span class="tier-price">B$0</span>
-          <ul>
-            <li>Renews every 3 months</li>
-            <li>30-day grace period after expiry</li>
-            <li>Removed from the record if not renewed within the grace period</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="info-card">
-      <span class="num">A PROMISE, NOT A PURCHASE</span>
-      <h3>Why the permanent fee is set where it is</h3>
-      <p>B$5,000 is not a small number inside Beauville's economy — and that's deliberate. This isn't a button you click without thinking. It's meant to take time, effort, and a bit of accumulated history with the place before you get there. The size of the number is the point.</p>
-    </div>
-
-    <div class="info-card">
-      <span class="num">HOW TO EARN IT</span>
-      <h3>Building toward B$5,000</h3>
-      <p>Beau Dollar comes from doing things, not from a wallet you fill once. Registering as a Beauville E-Resident earns a starting balance, with a larger pioneer bonus for early residents. Reading each chapter of the novel adds more. Entering the flag design competition adds more still. <a href="e-residency.html" class="inline-link">Apply for E-Residency</a> to start earning.</p>
-    </div>
-
-    <div class="info-card">
-      <span class="num">WHAT REGISTRATION MEANS</span>
-      <h3>A civic record, not a legal one</h3>
-      <p>This is a fictional institution inside a fictional zone. It carries no legal weight anywhere in the real world. What it offers is a place in Beauville's civic record — two names, entered together, in a story that takes the act of choosing someone seriously, whoever that someone is.</p>
-    </div>
-
-  </section>
-
-  <section class="submit-section">
-    <div class="wedding-form-panel" id="weddingFormPanel">
-      <h3>Register Your Commitment</h3>
-      <p>You must be logged in to start a registration. Your partner will need to confirm it from their own account before it becomes official.</p>
-
-      <div class="wedding-error" id="weddingError"></div>
-
-      <form id="weddingForm">
-        <div class="field-group">
-          <label for="myName">Your Full Name (as you'd like it on record)</label>
-          <input type="text" id="myName" name="myName" required>
-        </div>
-
-        <div class="field-group">
-          <label for="partnerEmail">Partner's Email (must be a registered Beauville E-Resident)</label>
-          <input type="email" id="partnerEmail" name="partnerEmail" required>
-        </div>
-
-        <div class="field-group">
-          <label for="myVow">Your Vow (optional)</label>
-          <textarea id="myVow" name="myVow" rows="3" placeholder="A few words, if you'd like to leave them on record..." style="width:100%; padding:11px 14px; border:1px solid var(--paper-line); border-radius:4px; font-family:var(--font-body); font-size:14.5px; color:var(--ink); resize:vertical;"></textarea>
-        </div>
-
-        <div class="field-group">
-          <label for="myWitness">Your Witness (optional)</label>
-          <input type="text" id="myWitness" name="myWitness" placeholder="A friend, a fictional character — whoever you'd like to name">
-        </div>
-
-        <div class="field-group">
-          <label>Registration Type</label>
-          <div class="type-toggle">
-            <label class="type-option" id="permOption">
-              <input type="radio" name="regType" value="permanent">
-              <span class="type-name">PERMANENT</span>
-              <span class="type-price">B$5,000</span>
-            </label>
-            <label class="type-option selected" id="freeOption">
-              <input type="radio" name="regType" value="free" checked>
-              <span class="type-name">FREE</span>
-              <span class="type-price">B$0</span>
-            </label>
-          </div>
-        </div>
-
-        <button type="submit" class="wedding-btn" id="weddingBtn">Send Registration Request</button>
-      </form>
-
-      <div class="wedding-confirm" id="weddingConfirm">
-        <p>Your request has been sent.</p>
-        <p id="weddingConfirmDetail"></p>
-      </div>
-    </div>
-  </section>
-
-  <script>
-    document.querySelectorAll('.type-option').forEach(opt => {
-      opt.addEventListener('click', () => {
-        document.querySelectorAll('.type-option').forEach(o => o.classList.remove('selected'));
-        opt.classList.add('selected');
-      });
-    });
-
-    document.getElementById('weddingForm').addEventListener('submit', async function (event) {
-      event.preventDefault();
-
-      const errorBox = document.getElementById('weddingError');
-      errorBox.style.display = 'none';
-
-      const btn = document.getElementById('weddingBtn');
-      btn.disabled = true;
-      btn.textContent = 'Sending…';
-
-      const myName = document.getElementById('myName').value.trim();
-      const partnerEmail = document.getElementById('partnerEmail').value.trim().toLowerCase();
-      const myVow = document.getElementById('myVow').value.trim();
-      const myWitness = document.getElementById('myWitness').value.trim();
-      const regType = document.querySelector('input[name="regType"]:checked').value;
-
-      try {
-        const { data: { session } } = await supabaseClient.auth.getSession();
-
-        if (!session || !session.user) {
-          errorBox.textContent = 'Please log in first to start a registration.';
-          errorBox.style.display = 'block';
-          btn.disabled = false;
-          btn.textContent = 'Send Registration Request';
-          setTimeout(() => { window.location.href = 'login.html'; }, 1500);
-          return;
-        }
-
-        if (partnerEmail === session.user.email.toLowerCase()) {
-          throw new Error("You can't register with yourself.");
-        }
-
-        // Beauville allows one active civic commitment at a time.
-        const { data: existingOwn } = await supabaseClient
-          .from('wedding_registrations')
-          .select('id')
-          .or('initiator_id.eq.' + session.user.id + ',partner_id.eq.' + session.user.id)
-          .eq('status', 'confirmed')
-          .maybeSingle();
-
-        if (existingOwn) {
-          throw new Error('You already have an active civic commitment on record. Beauville allows only one at a time.');
-        }
-
-        const { data: partner, error: partnerError } = await supabaseClient
-          .from('residents')
-          .select('id')
-          .eq('email', partnerEmail)
-          .maybeSingle();
-
-        if (partnerError) throw partnerError;
-
-        if (!partner) {
-          throw new Error('No Beauville E-Resident found with that email. Your partner needs to register first.');
-        }
-
-        const { data: existingPartner } = await supabaseClient
-          .from('wedding_registrations')
-          .select('id')
-          .or('initiator_id.eq.' + partner.id + ',partner_id.eq.' + partner.id)
-          .eq('status', 'confirmed')
-          .maybeSingle();
-
-        if (existingPartner) {
-          throw new Error('That resident already has an active civic commitment on record.');
-        }
-
-        const { error: insertError } = await supabaseClient
-          .from('wedding_registrations')
-          .insert({
-            initiator_id: session.user.id,
-            initiator_name: myName,
-            initiator_vow: myVow || null,
-            initiator_witness: myWitness || null,
-            partner_email: partnerEmail,
-            partner_id: partner.id,
-            registration_type: regType,
-            status: 'pending'
-          });
-
-        if (insertError) throw insertError;
-
-        document.getElementById('weddingForm').style.display = 'none';
-        document.getElementById('weddingConfirmDetail').textContent =
-          'It will appear in ' + partnerEmail + '\'s account for them to confirm or decline.';
-        document.getElementById('weddingConfirm').style.display = 'block';
-
-      } catch (err) {
-        errorBox.textContent = err.message;
-        errorBox.style.display = 'block';
-        btn.disabled = false;
-        btn.textContent = 'Send Registration Request';
-      }
-    });
-  </script>
-
-</main>
-
-<footer class="bz-footer">
+<noscript>请启用 JavaScript · Please enable JavaScript · Veuillez activer JavaScript</noscript>
+<form id="weddingForm" method="post" autocomplete="off">
+<fieldset class="panel" id="fields" disabled>
+<div class="field"><label for="myName">Your name</label>
+<input type="text" name="myName" id="myName" required placeholder="Name as it should appear on the certificate" dir="auto"></div>
+<div class="field"><label for="partnerEmail">Partner’s email</label>
+<input type="email" name="partnerEmail" id="partnerEmail" required placeholder="The email your partner used to register" autocapitalize="off" spellcheck="false"></div>
+<div class="field"><div class="labelrow"><label for="myVow">Your vow <small>(optional)</small></label><button class="textlink" type="button" aria-expanded="false" aria-controls="ideas" id="inspire">Vow ideas</button></div>
+<div id="ideas" hidden><button type="button">I choose you for all the ordinary days to come.</button><button type="button">Across an ocean or a screen, I promise to hear you out.</button><button type="button">Years from now, I want to sit here with you and watch this sea.</button></div>
+<textarea id="myVow" name="myVow" rows="3" placeholder="There’s something I want to tell you…" dir="auto"></textarea><button id="undo" type="button" class="textlink" hidden>Undo</button></div>
+<div class="field"><label for="myWitness">Your witness <small>(optional)</small></label>
+<input type="text" name="myWitness" id="myWitness" placeholder="A friend, a fictional character or the Guardian" dir="auto"></div>
+<fieldset class="plans"><legend>Registration type</legend><div class="types"><label id="freeOption" class="type-option selected">
+<input required type="radio" name="regType" value="free" checked>
+<span class="price">B$0</span><span class="type-name">Free</span><span class="term">Renew every 3 months</span></label><label id="permOption" class="type-option">
+<input required type="radio" name="regType" value="permanent" >
+<span class="price">B$5,000</span><span class="type-name">Permanent</span><span class="term">One payment, no renewals</span></label></div><p id="terms" aria-live="polite">You have 30 days after expiry to renew. After that, the registration is cancelled.</p></fieldset>
+<div role="alert" id="weddingError" tabindex="-1" hidden><span></span> <span class="authLink" hidden><a class="textlink" href="login.html">Log in</a></span></div>
+<div class="sendrow"><button type="button" id="mobileBook" class="textlink"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.1"/><path d="m16 16 5.4 5.4M10 7v6m-3-3h6"/></svg>View register</button>
+<button type="submit" class="primary" id="weddingBtn">Send registration request</button></div>
+<p class="after">Registration takes effect once your partner accepts in their own account.</p>
+</fieldset></form>
+<section id="weddingConfirm" tabindex="-1" hidden><svg class="rings" aria-hidden="true" viewBox="0 0 78 54" fill="none" stroke="currentColor" stroke-width="2.15"><g class="orb"><ellipse cx="28" cy="31" rx="18.9" ry="18.7"/><path d="M13 31a15 15 0 0 0 15 15" stroke-width="1.1"/></g><g class="orb"><ellipse cx="50" cy="31" rx="18.9" ry="18.7"/><path d="M65 31a15 15 0 0 1-15 15" stroke-width="1.1"/></g><path d="m39 0 1.8 6L47 8l-6.2 1.8L39 16l-1.9-6.2L31 8l6.1-2z" fill="currentColor" stroke="none"/></svg><h2 id="state">Awaiting your partner</h2>
+<p id="weddingConfirmDetail">Your partner has a request in their Beauville account.</p><p class="instruction">Your partner can open the notification in their account, add their details and accept or decline. Once accepted, choose a certificate design from your account and download or print it.</p><a class="textlink visitPhoto" href="#portrait">A portrait for two</a></section>
+</div>
+<aside class="spread" id="spread" aria-label="Beauville marriage register">
+<button type="button" id="enlarge" aria-label="Enlarge register"><div class="book" aria-hidden="true">
+<img class="paper" src="images/wedding/ledger.webp" alt="" width="1632" height="964">
+<div class="leaf left"><img class="stamp" src="images/residency/seal.webp" alt="" width="72" height="72"><span class="entry name">Your name</span><span class="rule"></span><span class="entry vow">Your vow goes here</span><span class="entry witness"></span></div>
+<div class="leaf right"><svg class="rings" aria-hidden="true" viewBox="0 0 78 54" fill="none" stroke="currentColor" stroke-width="2.15"><g class="orb"><ellipse cx="28" cy="31" rx="18.9" ry="18.7"/><path d="M13 31a15 15 0 0 0 15 15" stroke-width="1.1"/></g><g class="orb"><ellipse cx="50" cy="31" rx="18.9" ry="18.7"/><path d="M65 31a15 15 0 0 1-15 15" stroke-width="1.1"/></g><path d="m39 0 1.8 6L47 8l-6.2 1.8L39 16l-1.9-6.2L31 8l6.1-2z" fill="currentColor" stroke="none"/></svg><span class="entry name">Your partner</span><span class="rule"></span><span class="entry vow">This page is theirs to fill.</span></div>
+</div></button>
+<div class="bookTools"><button type="button" class="magnify" id="bookZoom" aria-haspopup="dialog" aria-controls="bookDialog"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.1"/><path d="m16 16 5.4 5.4M10 7v6m-3-3h6"/></svg>Enlarge register</button>
+<button type="button" class="seeSamples" aria-haspopup="dialog" aria-controls="certificates"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="1.5"/><path d="M6 8h12M6 12h4m4 4-1 5 2.8-1.6 2.7 1.6-.9-5"/><circle cx="15.8" cy="14" r="2.9" fill="#fffcf7"/></svg>Preview certificates</button></div>
+<p id="snippet" hidden>The book shows an excerpt. Keep names and vows short so they fit on the certificate.</p>
+</aside>
+</section>
+<section class="portrait" aria-labelledby="portraitTitle" id="portrait">
+<div class="frame photoBox">
+<img src="images/wedding/Beauville-Portrait.jpg" width="1536" height="1024" loading="lazy" alt="Two chairs at the seaside registry with the Guardian beyond the window.">
+<div><h2 id="portraitTitle">A portrait for two</h2><p>Download the scene and give it to your own AI with a reference image of each of you and the prompt below. Your photos stay off the Beauville site.</p>
+<a class="primary" href="images/wedding/Beauville-Portrait.jpg" download="Beauville-Portrait.jpg"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/></svg>Download scene</a>
+<details><summary>Portrait prompt for your AI</summary><p id="prompt">Use the photograph of the two empty chairs at Beauville’s seaside registry. Seat the partner in the first portrait on the left and the partner in the second portrait on the right. Preserve each partner’s features, clothing and visual identity. Both sit behind the desk, leaning slightly towards each other and looking at the camera as if they have just signed. Fit their bodies naturally to the chairs, with relaxed hands. Match the window light, shadows and depth of field. Preserve the framing, the Guardian statue between them, the bay, open register, pens, rings and flowers. Preserve the BSEZ crest and the exact lettering BeauvilleSEZ.org on the right page. No additional text or people.</p>
+<button id="copyPrompt" class="textlink" type="button">Copy prompt</button> <span role="status" id="feedback"></span></details>
+</div></div></section>
+<section class="guide" id="guide" aria-labelledby="guideTitle"><div class="guideInner">
+<div class="brief"><h2 id="guideTitle">Before you begin</h2><a class="textlink" href="qa.html#register-marriage">Registration guide</a></div>
+<div class="notes"><details><summary>Who can register?<i aria-hidden="true"></i></summary><p>Humans and AI partners are welcome. Both of you must be e-residents and freely choose each other. Each resident may have only one active marriage at a time. </p></details><details><summary>How do the two options differ?<i aria-hidden="true"></i></summary><p>Free registration lasts three months. A reminder appears in your account 30 days before expiry. After the 30-day grace period, you can register again. Permanent registration costs B$5,000 in total, can be shared and needs no renewal. </p></details><details><summary>Why does permanent registration cost B$5,000?<i aria-hidden="true"></i></summary><p><strong>A commitment, not a purchase</strong></p><p>B$5,000 is a substantial sum in Beauville’s economy. That’s a deliberate choice.</p><p>By the time you decide to write your names together in Beauville’s marriage register for good, we hope you’ll already have a story to tell about how you got there. The time and effort you’ve put in together give your promise meaning.</p><p>You receive a starting balance when you become a Beauville e-resident. Every chapter of the novel you read adds a little more, and entering the flag design competition can help too. You can use the Beau Dollars in both accounts to pay the fee together.</p><p><a class="textlink" href="e-residency.html#apply">Apply for e-residency</a> and start saving Beau Dollars for your special day.</p></details><details><summary>When can we download our certificate?<i aria-hidden="true"></i></summary><p>Your partner can open the notification in their account, add their details and accept or decline. Once accepted, choose a certificate design from your account and download or print it. </p></details></div>
+<p class="legal">This civic ceremony in the fictional community of Beauville has no legal effect in the real world.</p></div></section>
+<dialog id="bookDialog" aria-labelledby="dlgTitle"><div class="modalHead"><h2 id="dlgTitle">Beauville marriage register</h2><button id="dismiss" type="button" aria-label="Close"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+<div class="bigPaper"><div class="book" aria-hidden="true">
+<img class="paper" src="images/wedding/ledger.webp" alt="" width="1632" height="964">
+<div class="leaf left"><img class="stamp" src="images/residency/seal.webp" alt="" width="72" height="72"><span class="entry name">Your name</span><span class="rule"></span><span class="entry vow">Your vow goes here</span><span class="entry witness"></span></div>
+<div class="leaf right"><svg class="rings" aria-hidden="true" viewBox="0 0 78 54" fill="none" stroke="currentColor" stroke-width="2.15"><g class="orb"><ellipse cx="28" cy="31" rx="18.9" ry="18.7"/><path d="M13 31a15 15 0 0 0 15 15" stroke-width="1.1"/></g><g class="orb"><ellipse cx="50" cy="31" rx="18.9" ry="18.7"/><path d="M65 31a15 15 0 0 1-15 15" stroke-width="1.1"/></g><path d="m39 0 1.8 6L47 8l-6.2 1.8L39 16l-1.9-6.2L31 8l6.1-2z" fill="currentColor" stroke="none"/></svg><span class="entry name">Your partner</span><span class="rule"></span><span class="entry vow">This page is theirs to fill.</span></div>
+</div></div><div class="full" hidden><strong dir="auto"></strong><p dir="auto"></p><p dir="auto"></p></div>
+</dialog><dialog id="certificates" aria-labelledby="sampleTitle" aria-describedby="sampleNotice">
+<div class="sampleHeader"><h2 id="sampleTitle">Marriage certificate samples</h2><button type="button" id="closeSamples" aria-label="Close" autofocus><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+<div class="sampleGrid" id="sampleGrid"><button class="sampleTab" type="button" aria-label="1 / 5 · Free registration · Gold crown with floral corners"><span class="swatch" style="aspect-ratio:508/332"><img draggable="false" src="images/wedding/CertificateSamples1.webp" width="1024" height="1024" alt="" style="width:201.5748031%;height:308.4337349%;left:-0.3937008%;top:-0.6024096%"><svg class="sampleMark" viewBox="0 0 508 336" aria-hidden="true" focusable="false"><text transform="translate(254 168) rotate(-23)" x="0" y="21" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-style="italic" font-weight="600" font-size="62" letter-spacing="8">FREE</text></svg></span></button><button class="sampleTab" type="button" aria-label="2 / 5 · Free registration · Crown with gold scrollwork"><span class="swatch" style="aspect-ratio:508/332"><img draggable="false" src="images/wedding/CertificateSamples1.webp" width="1024" height="1024" alt="" style="width:201.5748031%;height:308.4337349%;left:-101.3779528%;top:-0.6024096%"><svg class="sampleMark" viewBox="0 0 508 336" aria-hidden="true" focusable="false"><text transform="translate(254 168) rotate(-23)" x="0" y="21" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-style="italic" font-weight="600" font-size="62" letter-spacing="8">FREE</text></svg></span></button><button class="sampleTab" type="button" aria-label="3 / 5 · Permanent registration · Red hibiscus and island crest"><span class="swatch" style="aspect-ratio:508/344"><img draggable="false" src="images/wedding/CertificateSamples1.webp" width="1024" height="1024" alt="" style="width:201.5748031%;height:297.6744186%;left:-0.3937008%;top:-98.8372093%"><svg class="sampleMark" viewBox="0 0 508 336" aria-hidden="true" focusable="false"><text transform="translate(254 168) rotate(-23)" x="0" y="15" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-style="italic" font-weight="600" font-size="47" letter-spacing="4">PERMANENT</text></svg></span></button><button class="sampleTab" type="button" aria-label="4 / 5 · Permanent registration · Roses and the Haleloa crest"><span class="swatch" style="aspect-ratio:508/344"><img draggable="false" src="images/wedding/CertificateSamples1.webp" width="1024" height="1024" alt="" style="width:201.5748031%;height:297.6744186%;left:-101.3779528%;top:-98.8372093%"><svg class="sampleMark" viewBox="0 0 508 336" aria-hidden="true" focusable="false"><text transform="translate(254 168) rotate(-23)" x="0" y="15" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-style="italic" font-weight="600" font-size="47" letter-spacing="4">PERMANENT</text></svg></span></button><button class="sampleTab" type="button" aria-label="5 / 5 · Permanent registration · Palms and embossed gold border"><span class="swatch" style="aspect-ratio:508/332"><img draggable="false" src="images/wedding/CertificateSamples1.webp" width="1024" height="1024" alt="" style="width:201.5748031%;height:308.4337349%;left:-0.3937008%;top:-207.8313253%"><svg class="sampleMark" viewBox="0 0 508 336" aria-hidden="true" focusable="false"><text transform="translate(254 168) rotate(-23)" x="0" y="15" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-style="italic" font-weight="600" font-size="47" letter-spacing="4">PERMANENT</text></svg></span></button>
+<div class="sampleLegend"><svg class="rings" aria-hidden="true" viewBox="0 0 78 54" fill="none" stroke="currentColor" stroke-width="2.15"><g class="orb"><ellipse cx="28" cy="31" rx="18.9" ry="18.7"/><path d="M13 31a15 15 0 0 0 15 15" stroke-width="1.1"/></g><g class="orb"><ellipse cx="50" cy="31" rx="18.9" ry="18.7"/><path d="M65 31a15 15 0 0 1-15 15" stroke-width="1.1"/></g><path d="m39 0 1.8 6L47 8l-6.2 1.8L39 16l-1.9-6.2L31 8l6.1-2z" fill="currentColor" stroke="none"/></svg><p>Free registration · Designs 1–2</p><i aria-hidden="true"></i><p>Permanent registration · Designs 3–5</p></div></div>
+<div class="sampleFocus" id="sampleFocus" hidden>
+<div class="sampleToolbar"><button type="button" class="textlink" id="allDesigns">All designs</button><span id="sampleNumber" aria-live="polite" aria-atomic="true"></span></div>
+<div class="sampleStage" id="sampleStage"><div class="samplePage" data-caption="1 / 5 · Free registration" hidden><span class="swatch" style="aspect-ratio:508/332"><img draggable="false" src="images/wedding/CertificateSamples1.webp" width="1024" height="1024" alt="Gold crown with floral corners" style="width:201.5748031%;height:308.4337349%;left:-0.3937008%;top:-0.6024096%"><svg class="sampleMark" viewBox="0 0 508 336" aria-hidden="true" focusable="false"><text transform="translate(254 168) rotate(-23)" x="0" y="21" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-style="italic" font-weight="600" font-size="62" letter-spacing="8">FREE</text></svg></span></div><div class="samplePage" data-caption="2 / 5 · Free registration" hidden><span class="swatch" style="aspect-ratio:508/332"><img draggable="false" src="images/wedding/CertificateSamples1.webp" width="1024" height="1024" alt="Crown with gold scrollwork" style="width:201.5748031%;height:308.4337349%;left:-101.3779528%;top:-0.6024096%"><svg class="sampleMark" viewBox="0 0 508 336" aria-hidden="true" focusable="false"><text transform="translate(254 168) rotate(-23)" x="0" y="21" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-style="italic" font-weight="600" font-size="62" letter-spacing="8">FREE</text></svg></span></div><div class="samplePage" data-caption="3 / 5 · Permanent registration" hidden><span class="swatch" style="aspect-ratio:508/344"><img draggable="false" src="images/wedding/CertificateSamples1.webp" width="1024" height="1024" alt="Red hibiscus and island crest" style="width:201.5748031%;height:297.6744186%;left:-0.3937008%;top:-98.8372093%"><svg class="sampleMark" viewBox="0 0 508 336" aria-hidden="true" focusable="false"><text transform="translate(254 168) rotate(-23)" x="0" y="15" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-style="italic" font-weight="600" font-size="47" letter-spacing="4">PERMANENT</text></svg></span></div><div class="samplePage" data-caption="4 / 5 · Permanent registration" hidden><span class="swatch" style="aspect-ratio:508/344"><img draggable="false" src="images/wedding/CertificateSamples1.webp" width="1024" height="1024" alt="Roses and the Haleloa crest" style="width:201.5748031%;height:297.6744186%;left:-101.3779528%;top:-98.8372093%"><svg class="sampleMark" viewBox="0 0 508 336" aria-hidden="true" focusable="false"><text transform="translate(254 168) rotate(-23)" x="0" y="15" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-style="italic" font-weight="600" font-size="47" letter-spacing="4">PERMANENT</text></svg></span></div><div class="samplePage" data-caption="5 / 5 · Permanent registration" hidden><span class="swatch" style="aspect-ratio:508/332"><img draggable="false" src="images/wedding/CertificateSamples1.webp" width="1024" height="1024" alt="Palms and embossed gold border" style="width:201.5748031%;height:308.4337349%;left:-0.3937008%;top:-207.8313253%"><svg class="sampleMark" viewBox="0 0 508 336" aria-hidden="true" focusable="false"><text transform="translate(254 168) rotate(-23)" x="0" y="15" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-style="italic" font-weight="600" font-size="47" letter-spacing="4">PERMANENT</text></svg></span></div></div>
+<div class="sampleNav"><button type="button" id="prevSample">Previous</button><button type="button" id="nextSample">Next</button></div>
+</div>
+<p id="sampleNotice">Once you’ve both confirmed, choose your certificate design in your account.</p></dialog></main><footer class="bz-footer">
   <div class="bz-wrap">
     <div class="bz-foot-id">
       <img src="images/home/emblem-white.png" alt="Beauville SEZ emblem" width="72" height="72">
@@ -649,12 +140,11 @@
       <a href="qa.html">Q&amp;A</a>
       <a href="design-commons.html">Design Commons</a>
       <a href="forum.html">The Forum</a>
-      <a href="e-wedding.html">EN</a>
-      <a href="e-wedding-zh.html">中文</a>
-      <a href="e-wedding-fr.html">FR</a>
+      <a lang="en" href="e-wedding.html">EN</a>
+      <a lang="zh" href="e-wedding-zh.html">中文</a>
+      <a lang="fr" href="e-wedding-fr.html">FR</a>
     </nav>
-    <p class="bz-foot-note">Beauville SEZ is a speculative novel and design-fiction project.</p>
+    <p class="bz-foot-note">Beauville SEZ is a speculative novel and design-fiction project. All views are concept renderings.</p>
   </div>
-</footer>
-</body>
-</html>
+</footer><script src="js/wedding.js?v=1"></script>
+</body></html>
