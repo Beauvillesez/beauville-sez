@@ -40,3 +40,4 @@
 .bz-light .bz-lang a { color:#12203a; }
 .bz-light .bz-lang a[aria-current] { background:#044396; color:#fff; }
 .bz-light .bz-login { color:#044396; }
+.bz-footer .bz-top { margin-left:auto; font-size:14px; font-weight:600; color:#fff; text-decoration:underline; text-underline-offset:4px; }
