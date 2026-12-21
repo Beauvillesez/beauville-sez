@@ -174,7 +174,8 @@
       .slide img { aspect-ratio:4/3; }
       .slide-btn { width:38px; height:38px; font-size:22px; }
     }
-  </style>
+    .island-film { display:block; width:100%; height:auto; aspect-ratio:16/9; border-radius:16px; background:#0b2a59; }
+</style>
 </head>
 <body>
 
@@ -327,9 +328,12 @@
   </div>
 </section>
 
-<section class="views" aria-label="The lagoon promenade on Loa Island">
+<section class="views" aria-labelledby="views">
   <div class="wrap sec">
-    <figure class="slide"><img src="images/gallery/lagoon-walk.webp" srcset="images/gallery/lagoon-walk-sm.webp 640w, images/gallery/lagoon-walk.webp 1600w" sizes="(max-width:1200px) 100vw, 1100px" alt="The lagoon promenade" loading="lazy" decoding="async" width="1536" height="1024"><figcaption>Concept rendering · Loa Island · The lagoon promenade</figcaption></figure>
+    <div class="gallery-head">
+      <h2 id="views" class="h1">Island glimpses</h2>
+    </div>
+    <video id="loa-film" class="island-film" width="1920" height="1080" controls muted playsinline preload="none" poster="images/about/loa-aerial.webp" src="images/about/loa-26.mp4" aria-label="Loa Island and Beauville, 26 seconds, English titles and optional music"></video>
   </div>
 </section>
 
