@@ -109,3 +109,11 @@ body:has(#harbour-photo[open]){overflow:hidden}
   .seaside img{margin:auto}
 }
 .about-page + .bz-footer{margin-top:0}
+/* Loa history + 30s film (v7) */
+#loa-film{aspect-ratio:16/9;scroll-margin-top:85px}
+.loa-history{background:var(--ivory);border-radius:15px;overflow:hidden;margin:0 0 clamp(32px,4vw,60px)}
+.loa-history img{width:100%;height:auto}
+.loa-history div{padding:clamp(22px,4vw,58px);max-width:880px;margin:auto}
+.loa-history h3{font:normal clamp(1.75rem,3vw,2.6rem)/1.25 var(--serif);margin:0 0 .65em;color:var(--blue)}
+.loa-history p{line-height:1.75;margin:0 0 .8em}
+.loa-history p:last-child{margin:0}
