@@ -774,7 +774,7 @@
     if (!invites || invites.length === 0) return;
 
     invites.forEach(invite => {
-      const typeLabel = invite.registration_type === 'permanent' ? 'Permanent (B$5,000)' : 'Free (renews every 3 months)';
+      const typeLabel = invite.registration_type === 'permanent' ? 'Permanent (B$5,200)' : 'Free (renews every 3 months)';
       const vowLine = invite.initiator_vow
         ? '<p style="font-style:italic; opacity:0.85;">"' + invite.initiator_vow + '"</p>'
         : '';
@@ -878,7 +878,7 @@
 
           if (paymentError) {
             if (paymentError.message && paymentError.message.includes('Combined balance insufficient')) {
-              alert("Your combined Beau Dollar balance isn't enough yet for a permanent registration (B$5,000 total).");
+              alert("Your combined Beau Dollar balance isn't enough yet for a permanent registration (B$5,200 total).");
             } else {
               alert('Could not process payment: ' + paymentError.message);
             }

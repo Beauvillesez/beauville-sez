@@ -771,7 +771,7 @@
     if (!invites || invites.length === 0) return;
 
     invites.forEach(invite => {
-      const typeLabel = invite.registration_type === 'permanent' ? '永久登记（B$5,000）' : '免费登记（每 3 个月续期）';
+      const typeLabel = invite.registration_type === 'permanent' ? '永久登记（B$5,200）' : '免费登记（每 3 个月续期）';
       const vowLine = invite.initiator_vow
         ? '<p style="font-style:italic; opacity:0.85;">“' + invite.initiator_vow + '”</p>'
         : '';
@@ -871,7 +871,7 @@
 
           if (paymentError) {
             if (paymentError.message && paymentError.message.includes('Combined balance insufficient')) {
-              alert('你们的 Beau Dollar 合计余额暂时不足以办理永久登记（共需 B$5,000）。');
+              alert('你们的 Beau Dollar 合计余额暂时不足以办理永久登记（共需 B$5,200）。');
             } else {
               alert('无法处理付款：' + paymentError.message);
             }

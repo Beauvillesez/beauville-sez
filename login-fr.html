@@ -770,7 +770,7 @@
     if (!invites || invites.length === 0) return;
 
     invites.forEach(invite => {
-      const typeLabel = invite.registration_type === 'permanent' ? 'Permanent (B$5 000)' : 'Gratuit (renouvelable tous les 3 mois)';
+      const typeLabel = invite.registration_type === 'permanent' ? 'Permanent (B$5 200)' : 'Gratuit (renouvelable tous les 3 mois)';
       const vowLine = invite.initiator_vow
         ? '<p style="font-style:italic; opacity:0.85;">« ' + invite.initiator_vow + ' »</p>'
         : '';
@@ -870,7 +870,7 @@
 
           if (paymentError) {
             if (paymentError.message && paymentError.message.includes('Combined balance insufficient')) {
-              alert('Votre solde combiné de Beau Dollars ne suffit pas encore pour un enregistrement permanent (B$5 000 au total).');
+              alert('Votre solde combiné de Beau Dollars ne suffit pas encore pour un enregistrement permanent (B$5 200 au total).');
             } else {
               alert('Impossible de traiter le paiement : ' + paymentError.message);
             }
