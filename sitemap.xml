@@ -360,4 +360,28 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://beauvillesez.org/design-commons.html"/>
     <lastmod>2026-12-21</lastmod>
   </url>
+  <url>
+    <loc>https://beauvillesez.org/story.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://beauvillesez.org/story.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beauvillesez.org/story-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://beauvillesez.org/story-zh.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beauvillesez.org/story.html"/>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://beauvillesez.org/story-fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://beauvillesez.org/story.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beauvillesez.org/story-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://beauvillesez.org/story-zh.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beauvillesez.org/story.html"/>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://beauvillesez.org/story-zh.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://beauvillesez.org/story.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beauvillesez.org/story-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://beauvillesez.org/story-zh.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beauvillesez.org/story.html"/>
+    <lastmod>2026-12-21</lastmod>
+  </url>
 </urlset>
