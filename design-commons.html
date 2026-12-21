@@ -1,8 +1,15 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y5KJ0RNDEX"></script>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Design Commons · Beauville SEZ</title>
+<meta name="description" content="Design Commons: design the first flag of Beauville or a commemorative Beau Dollar coin, and earn Beau Dollars for every entry.">
+<link rel="canonical" href="https://beauvillesez.org/design-commons.html">
+<link rel="alternate" hreflang="en" href="https://beauvillesez.org/design-commons.html">
+<link rel="alternate" hreflang="fr" href="https://beauvillesez.org/design-commons-fr.html">
+<link rel="alternate" hreflang="zh" href="https://beauvillesez.org/design-commons-zh.html">
+<link rel="alternate" hreflang="x-default" href="https://beauvillesez.org/design-commons.html">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y5KJ0RNDEX"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -10,388 +17,15 @@
 
     gtag('config', 'G-Y5KJ0RNDEX');
   </script>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Design Commons — Beauville SEZ</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --navy-deep: #0F2A4A;
-    --navy-mid: #1B3A6B;
-    --navy-soft: #2C4A70;
-    --sand: #F5F0E4;
-    --sand-warm: #EFE7D4;
-    --ocean-teal: #2C6E6B;
-    --gold-signal: #C89B3C;
-    --ink: #16202C;
-    --ink-soft: #4A5568;
-    --paper-line: #D8CFB8;
-    --white: #FFFFFF;
-
-    --font-display: 'Fraunces', serif;
-    --font-body: 'IBM Plex Sans', sans-serif;
-    --font-mono: 'IBM Plex Mono', monospace;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-
-  body {
-    font-family: var(--font-body);
-    background: var(--sand);
-    color: var(--ink);
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
-
-  a { color: inherit; text-decoration: none; }
-
-  /* ============ HEADER (shared) ============ */
-  header {
-    position: sticky; top: 0; z-index: 100;
-    background: rgba(245, 240, 228, 0.92);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--paper-line);
-  }
-
-  .header-top {
-    max-width: 1320px; margin: 0 auto; padding: 24px 40px 20px;
-    display: flex; align-items: center; justify-content: space-between; gap: 32px;
-  }
-
-  .brand { display: flex; align-items: center; gap: 16px; }
-  .brand-mark { width: 60px; height: 60px; flex-shrink: 0; }
-  .brand-mark img { width: 100%; height: 100%; object-fit: contain; }
-  .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
-
-  .brand-name {
-    font-family: var(--font-display); font-weight: 600; font-size: 32px;
-    letter-spacing: 0.045em; color: var(--navy-deep);
-  }
-
-  .brand-sub {
-    font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.18em;
-    color: var(--ink-soft); margin-top: 4px;
-  }
-
-  .tagline {
-    font-family: var(--font-display); font-style: italic; font-size: 16px;
-    color: var(--navy-soft); text-align: right; max-width: 280px;
-    padding-left: 24px; border-left: 1px solid var(--paper-line); line-height: 1.4;
-  }
-
-  .lang-switch { display: flex; gap: 6px; flex-shrink: 0; }
-
-  .lang-btn {
-    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.05em;
-    padding: 5px 11px; border: 1px solid var(--paper-line); border-radius: 20px;
-    color: var(--ink-soft); background: transparent; cursor: pointer; transition: all 0.2s ease;
-  }
-
-  .lang-btn:hover, .lang-btn.active {
-    border-color: var(--navy-mid); color: var(--navy-mid); background: rgba(27, 58, 107, 0.06);
-  }
-
-  nav.main-nav { background: var(--navy-deep); }
-
-  .nav-inner { max-width: 1320px; margin: 0 auto; padding: 0 40px; display: flex; align-items: center; }
-  .nav-links { display: flex; align-items: center; list-style: none; gap: 2px; }
-  .nav-links > li { position: relative; }
-
-  .nav-links a, .nav-links .dropdown-toggle {
-    display: flex; align-items: center; gap: 5px;
-    font-family: var(--font-mono); font-weight: 500; font-size: 12px; letter-spacing: 0.08em;
-    color: rgba(245, 240, 228, 0.82); padding: 15px 16px; cursor: pointer;
-    transition: all 0.2s ease; border-bottom: 2px solid transparent;
-    background: none; border: none;
-  }
-
-  .nav-links a.active { color: var(--gold-signal); border-bottom-color: var(--gold-signal); }
-  .nav-links a:hover, .nav-links .dropdown-toggle:hover {
-    color: var(--gold-signal); border-bottom-color: var(--gold-signal);
-  }
-
-  .nav-links .dropdown-toggle svg { width: 9px; height: 9px; transition: transform 0.2s ease; }
-  .has-dropdown:hover .dropdown-toggle svg { transform: rotate(180deg); }
-
-  .dropdown-menu {
-    position: absolute; top: 100%; left: 0; background: var(--white);
-    border: 1px solid var(--paper-line); border-radius: 4px; min-width: 200px;
-    box-shadow: 0 12px 32px rgba(15, 42, 74, 0.18);
-    opacity: 0; visibility: hidden; transform: translateY(-6px);
-    transition: all 0.2s ease; padding: 6px; z-index: 50;
-  }
-
-  .has-dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
-
-  .dropdown-menu a {
-    display: block; color: var(--ink); padding: 10px 14px;
-    font-size: 12.5px; letter-spacing: 0.03em; border-radius: 3px; border: none;
-  }
-
-  .dropdown-menu a:hover { background: var(--sand-warm); color: var(--navy-mid); border: none; }
-
-  /* ============ PAGE HERO ============ */
-  .page-hero {
-    max-width: 1320px; margin: 0 auto; padding: 64px 40px 8px;
-  }
-
-  .kicker {
-    display: inline-flex; align-items: center; gap: 10px;
-    font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.18em;
-    color: var(--ocean-teal); margin-bottom: 24px;
-  }
-
-  .kicker::before {
-    content: ''; width: 7px; height: 7px; border-radius: 50%;
-    background: var(--gold-signal); box-shadow: 0 0 0 3px rgba(200, 155, 60, 0.18);
-  }
-
-  .flag-hero-grid {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 48px;
-    align-items: center;
-  }
-
-  .page-title {
-    font-family: var(--font-display); font-weight: 500;
-    font-size: clamp(30px, 3.8vw, 46px); line-height: 1.12;
-    letter-spacing: -0.01em; color: var(--navy-deep);
-  }
-
-  .page-lede {
-    margin-top: 20px; font-size: 16.5px; line-height: 1.72; color: var(--ink-soft);
-  }
-
-  .meta-strip {
-    display: flex;
-    gap: 28px;
-    margin-top: 28px;
-    flex-wrap: wrap;
-  }
-
-  .meta-item {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .meta-label {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    color: var(--ocean-teal);
-  }
-
-  .meta-value {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 17px;
-    color: var(--navy-deep);
-  }
-
-  /* ============ BLANK FLAG GRAPHIC ============ */
-  .flag-graphic {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  /* ============ CARDS SECTION ============ */
-  .req-section {
-    max-width: 1320px; margin: 0 auto; padding: 40px 40px 24px;
-  }
-
-  .req-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 22px;
-    margin-bottom: 22px;
-  }
-
-  .req-card {
-    background: var(--white);
-    border: 1px solid var(--paper-line);
-    border-radius: 4px;
-    padding: 28px 26px;
-    position: relative;
-  }
-
-  .req-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 3px;
-    border-radius: 4px 4px 0 0;
-  }
-
-  .req-card.required::before { background: var(--ocean-teal); }
-  .req-card.prohibited::before { background: #B0473F; }
-  .req-card.suggested::before { background: var(--gold-signal); }
-  .req-card.format::before { background: var(--navy-mid); }
-
-  .req-eyebrow {
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    letter-spacing: 0.14em;
-    display: block;
-    margin-bottom: 14px;
-  }
-
-  .req-card.required .req-eyebrow { color: var(--ocean-teal); }
-  .req-card.prohibited .req-eyebrow { color: #B0473F; }
-  .req-card.suggested .req-eyebrow { color: var(--gold-signal); }
-  .req-card.format .req-eyebrow { color: var(--navy-mid); }
-
-  .req-card h3 {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 18px;
-    color: var(--navy-deep);
-    margin-bottom: 14px;
-    line-height: 1.3;
-  }
-
-  .req-card ul {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 11px;
-  }
-
-  .req-card ul li {
-    position: relative;
-    padding-left: 18px;
-    font-size: 14px;
-    line-height: 1.6;
-    color: var(--ink-soft);
-  }
-
-  .req-card ul li::before {
-    content: '';
-    position: absolute;
-    left: 0; top: 7px;
-    width: 6px; height: 6px;
-    border-radius: 1px;
-    transform: rotate(45deg);
-  }
-
-  .req-card.required ul li::before { background: var(--ocean-teal); }
-  .req-card.prohibited ul li::before { background: #B0473F; }
-  .req-card.suggested ul li::before { background: var(--gold-signal); }
-  .req-card.format ul li::before { background: var(--navy-mid); }
-
-  .selection-note {
-    background: var(--navy-deep);
-    border-radius: 4px;
-    padding: 30px 28px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .selection-note::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0;
-    width: 3px; height: 100%;
-    background: var(--gold-signal);
-  }
-
-  .selection-note .req-eyebrow { color: var(--gold-signal); }
-
-  .selection-note p {
-    font-size: 14.5px;
-    line-height: 1.72;
-    color: rgba(245, 240, 228, 0.85);
-  }
-
-  /* ============ SUBMISSION ============ */
-  .submit-section {
-    max-width: 1320px; margin: 0 auto; padding: 8px 40px 100px;
-  }
-
-  .submit-panel {
-    background: var(--white);
-    border: 1px solid var(--paper-line);
-    border-radius: 4px;
-    padding: 36px 34px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 32px;
-    flex-wrap: wrap;
-    position: relative;
-  }
-
-  .submit-panel::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 3px;
-    background: var(--ocean-teal);
-    border-radius: 4px 4px 0 0;
-  }
-
-  .submit-panel h3 {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 20px;
-    color: var(--navy-deep);
-    margin-bottom: 8px;
-  }
-
-  .submit-panel p {
-    font-size: 14px;
-    color: var(--ink-soft);
-    max-width: 440px;
-  }
-
-  .btn-submit {
-    font-family: var(--font-body);
-    font-weight: 500;
-    font-size: 14.5px;
-    padding: 15px 30px;
-    border-radius: 3px;
-    background: var(--navy-deep);
-    color: var(--sand);
-    border: 1px solid var(--navy-deep);
-    cursor: pointer;
-    transition: all 0.2s ease;
-    white-space: nowrap;
-    display: inline-block;
-  }
-
-  .btn-submit:hover { background: var(--navy-mid); }
-
-  /* ============ RESPONSIVE ============ */
-  @media (max-width: 980px) {
-    .header-top { flex-wrap: wrap; padding: 20px 24px; }
-    .tagline { display: none; }
-    .nav-inner { padding: 0 24px; overflow-x: auto; }
-    .nav-links { white-space: nowrap; }
-    .page-hero { padding: 40px 24px 8px; }
-    .flag-hero-grid { grid-template-columns: 1fr; gap: 32px; }
-    .flag-graphic { order: -1; }
-    .req-section { padding: 32px 24px 24px; }
-    .req-grid { grid-template-columns: 1fr; }
-    .submit-section { padding: 8px 24px 64px; }
-    .submit-panel { flex-direction: column; align-items: flex-start; }
-  }
-</style>
+<link rel="icon" href="images/residency/seal.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site-chrome.css">
-</head>
-<body>
-
-<header class="bz-header">
+<link rel="stylesheet" href="css/site-chrome.css"><link rel="stylesheet" href="css/design.css?v=1">
+</head><body>
+<header class="bz-header bz-light">
   <div class="bz-wrap">
     <a class="bz-brand" href="index.html">
-      <img src="images/home/emblem-header.png" alt="Beauville SEZ emblem" width="48" height="48">
+      <img src="images/home/emblem-blue.png" alt="Beauville SEZ emblem" width="48" height="48">
       <span>Beauville SEZ</span>
     </a>
     <nav class="bz-nav" aria-label="Main">
@@ -401,120 +35,19 @@
       <a href="official-documents.html"><span class="bz-wide">Official </span>Documents</a>
       <a href="e-residency.html">E-Residency</a>
       <a href="qa.html">Q&amp;A</a>
-      <a href="index.html#ways-in" aria-current="page">Get Involved</a>
+      <a href="index.html#ways-in">Get Involved</a>
     </nav>
     <div class="bz-tools">
       <div class="bz-lang" role="group" aria-label="Language">
-        <a href="design-commons.html" aria-current="true">EN</a>
-        <a href="design-commons-zh.html">中文</a>
-        <a href="design-commons-fr.html">FR</a>
+        <a lang="en" href="design-commons.html" aria-current="true">EN</a>
+        <a lang="zh" href="design-commons-zh.html">中文</a>
+        <a lang="fr" href="design-commons-fr.html">FR</a>
       </div>
       <a class="bz-login" href="login.html">Log in</a>
     </div>
   </div>
 </header>
-
-<main>
-
-  <section class="page-hero">
-    <div class="flag-hero-grid">
-      <div>
-        <span class="kicker">DESIGN COMMONS · FLAG DESIGN</span>
-        <h1 class="page-title">Beauville's First Flag, Designed by You</h1>
-        <p class="page-lede">Beauville does not yet have a flag of its own. As a special economic zone governed under the G7 framework — but inhabited and shaped by the people who actually live here — we invite you to design a flag that represents this place. Not a nation. A place still being built.</p>
-
-        <div class="meta-strip">
-          <div class="meta-item">
-            <span class="meta-label">SUBMISSIONS OPEN</span>
-            <span class="meta-value">July 31, 2026</span>
-          </div>
-          <div class="meta-item">
-            <span class="meta-label">WINNING DESIGN</span>
-            <span class="meta-value"><span style="color:var(--gold-signal)">B$</span> 800</span>
-          </div>
-          <div class="meta-item">
-            <span class="meta-label">EVERY ENTRY</span>
-            <span class="meta-value"><span style="color:var(--gold-signal)">B$</span> 200</span>
-          </div>
-          <div class="meta-item">
-            <span class="meta-label">SELECTION</span>
-            <span class="meta-value">Voting + Review</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="flag-graphic">
-        <svg width="100%" height="auto" viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg" style="max-width:320px;">
-          <line x1="60" y1="20" x2="60" y2="280" stroke="#0F2A4A" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="60" cy="20" r="6" fill="#C89B3C"/>
-          <path d="M64 34 L64 130 Q220 118 300 140 Q220 100 64 90 Z" fill="none" stroke="#D8CFB8" stroke-width="1.6" stroke-dasharray="5 5"/>
-          <text x="182" y="98" text-anchor="middle" font-family="IBM Plex Mono" font-size="10.5" letter-spacing="2" fill="#4A5568">AWAITING DESIGN</text>
-          <line x1="60" y1="280" x2="120" y2="280" stroke="#0F2A4A" stroke-width="4" stroke-linecap="round"/>
-        </svg>
-      </div>
-    </div>
-  </section>
-
-  <section class="req-section">
-    <div class="req-grid">
-
-      <div class="req-card required">
-        <span class="req-eyebrow">REQUIRED ELEMENTS</span>
-        <h3>What every submission must do</h3>
-        <ul>
-          <li><strong style="color:var(--ink)">Neutral color palette preferred</strong> — avoid combinations that closely resemble any existing G7 member state's flag, to reflect Beauville's status as co-managed rather than affiliated with any single power.</li>
-        </ul>
-      </div>
-
-      <div class="req-card prohibited">
-        <span class="req-eyebrow">PROHIBITED ELEMENTS</span>
-        <h3>What no submission may include</h3>
-        <ul>
-          <li>No weapons, religious symbols, or political party emblems.</li>
-          <li>No imagery that could be read as celebrating full sovereignty or independence (e.g., stars symbolizing statehood, broken chains). Beauville is a zone under a governance framework — not a new nation.</li>
-        </ul>
-      </div>
-
-      <div class="req-card suggested">
-        <span class="req-eyebrow">SUGGESTED · NOT REQUIRED</span>
-        <h3>Elements worth considering</h3>
-        <ul>
-          <li>Elements reflecting Beauville's geography — island, ocean.</li>
-          <li>Visual echoes of the Beau Dollar's symbol or color scheme.</li>
-          <li>Imagery reflecting the blending of diverse migrant backgrounds — though avoid clichés like simply collaging multiple national flags together.</li>
-        </ul>
-      </div>
-
-      <div class="req-card format">
-        <span class="req-eyebrow">FORMAT REQUIREMENTS</span>
-        <h3>How to submit your design</h3>
-        <ul>
-          <li>Vector file (SVG/AI) or high-resolution image (PNG, minimum 2000×2000px).</li>
-          <li>Aspect ratio: 2:3 or 3:5 (standard flag proportions accepted).</li>
-          <li>A brief statement (under 100 words) explaining your design concept.</li>
-        </ul>
-      </div>
-
-    </div>
-
-    <div class="selection-note">
-      <span class="req-eyebrow">ABOUT SELECTION</span>
-      <p>Selected designs will be incorporated into Beauville's official visual identity, and may appear in later chapters of the novel — for instance, as a resident-proposed flag under debate before the G7 governance committee.</p>
-    </div>
-  </section>
-
-  <section class="submit-section">
-    <div class="submit-panel">
-      <div>
-        <h3>Ready to submit your design?</h3>
-        <p>Send your vector or high-resolution file, along with your design statement, to our design commons inbox.</p>
-      </div>
-      <a href="mailto:contact@beauvillesez.org?subject=Flag Design Submission" class="btn-submit">Submit Design →</a>
-    </div>
-  </section>
-
-</main>
-
+<main id="top" class="dc-page"><section class="studio"><div class="inner"><div class="intro"><small>Open from 1 December 2026</small><h1>Design Commons</h1><p>Design a flag for Beauville or tell a story from Loa Island on a commemorative Beau Dollar coin.</p><a href="#flag">Flag design ↓</a><a href="#coin">Coin design ↓</a></div><figure><img src="images/design/studio.webp" alt="Flag design · Coin design"><figcaption>Concept study · Designs still open</figcaption></figure></div></section><div class="inner projects"><article id="flag"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 58V6M12 10Q22 4 34 10T56 10V38Q46 44 34 38T12 38M6 58H20"/></svg><small>01　/　Flag design</small><h2>Beauville’s first flag</h2><p>A ship approaches Loa. What would make the passengers recognise Beauville’s flag from across the water?</p><b style="display:block;margin-bottom:20px;color:#805425;font-size:16px">B$200 per entry · B$800 for the winning design</b><details><summary>Design notes and submission guide</summary><ul><li>Prefer neutral colours. Avoid close matches to any G7 national flag. Beauville is jointly governed.</li><li>No weapons, religious symbols, party emblems or declarations of independence such as broken chains.</li><li>Draw on the ocean, the island, the Beau Dollar or migration stories. Avoid a collage of national flags.</li></ul>Use a height-to-width ratio of 2:3 or 3:5. Send an SVG, AI or PNG (at least 2,000 pixels in each dimension) with a statement of fewer than 100 words. Voting and expert review will select the flag for Beauville’s visual identity. It may appear in the novel.</details><a class="blank" download="Beauville-flag.svg" href="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%223300%22%20height%3D%222200%22%20viewBox%3D%220%200%203300%202200%22%20fill%3D%22white%22%20stroke%3D%22%238899aa%22%20stroke-width%3D%223%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%223296%22%20height%3D%222196%22/%3E%3C/svg%3E">↓ Download a blank template · SVG</a><a class="button" href="mailto:beauvillesez@gmail.com?subject=Beauville%20%E2%80%94%20Beauville%E2%80%99s%20first%20flag">Submit by email ↗</a></article><article id="coin"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="32" cy="32" r="27"/><circle cx="32" cy="32" r="22"/><path d="M16 38Q24 32 32 38T48 38M20 45Q26 41 32 45T44 45M26 35L29 23H35L38 40M26 23H38L32 16Z"/></svg><small>02　/　Coin design</small><h2>A commemorative Beau Dollar</h2><p>Years from now, someone reaches into a pocket and finds a Beau Dollar. What moment in Beauville’s history should it bring back?</p><b style="display:block;margin-bottom:20px;color:#805425;font-size:16px">B$100 per entry · B$500 for the winning design</b><details><summary>Design notes and submission guide</summary><ul><li>Choose a moment worth remembering. Perhaps the first ship came ashore, or the Guardian caught the morning light for the first time.</li><li>Let each face tell part of the story. Shrink the drawing to coin size and see what stands out.</li></ul>We suggest showing both faces side by side, with a title and a short note. SVG, AI and PNG are welcome. This is a design exercise for a fictional world.  </details><a class="blank" download="Beauville-coin.svg" href="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%223300%22%20height%3D%222200%22%20viewBox%3D%220%200%203300%202200%22%20fill%3D%22white%22%20stroke%3D%22%238899aa%22%20stroke-width%3D%223%22%3E%3Ccircle%20cx%3D%22840%22%20cy%3D%221100%22%20r%3D%22780%22/%3E%3Ccircle%20cx%3D%222460%22%20cy%3D%221100%22%20r%3D%22780%22/%3E%3C/svg%3E">↓ Download a blank template · SVG</a><a class="button" href="mailto:beauvillesez@gmail.com?subject=Beauville%20%E2%80%94%20A%20commemorative%20Beau%20Dollar">Submit by email ↗</a></article></div><aside class="inner">Open a draft with either button, attach your artwork and include your design note. You can also email <a href="mailto:beauvillesez@gmail.com">beauvillesez@gmail.com</a></aside></main>
 <footer class="bz-footer">
   <div class="bz-wrap">
     <div class="bz-foot-id">
@@ -530,13 +63,12 @@
       <a href="qa.html">Q&amp;A</a>
       <a href="design-commons.html">Design Commons</a>
       <a href="forum.html">The Forum</a>
-      <a href="design-commons.html">EN</a>
-      <a href="design-commons-zh.html">中文</a>
-      <a href="design-commons-fr.html">FR</a>
+      <a lang="en" href="design-commons.html">EN</a>
+      <a lang="zh" href="design-commons-zh.html">中文</a>
+      <a lang="fr" href="design-commons-fr.html">FR</a>
     </nav>
-    <p class="bz-foot-note">Beauville SEZ is a speculative novel and design-fiction project.</p>
+    <p class="bz-foot-note">Beauville SEZ is a speculative novel and design-fiction project. All views are concept renderings.</p>
     <a class="bz-top" href="#">Back to top ↑</a>
   </div>
 </footer>
-</body>
-</html>
+</body></html>

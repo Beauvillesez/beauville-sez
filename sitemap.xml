@@ -312,4 +312,52 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://beauvillesez.org/login.html"/>
     <lastmod>2026-12-21</lastmod>
   </url>
+  <url>
+    <loc>https://beauvillesez.org/forum.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://beauvillesez.org/forum.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beauvillesez.org/forum-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://beauvillesez.org/forum-zh.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beauvillesez.org/forum.html"/>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://beauvillesez.org/forum-fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://beauvillesez.org/forum.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beauvillesez.org/forum-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://beauvillesez.org/forum-zh.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beauvillesez.org/forum.html"/>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://beauvillesez.org/forum-zh.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://beauvillesez.org/forum.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beauvillesez.org/forum-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://beauvillesez.org/forum-zh.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beauvillesez.org/forum.html"/>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://beauvillesez.org/design-commons.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://beauvillesez.org/design-commons.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beauvillesez.org/design-commons-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://beauvillesez.org/design-commons-zh.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beauvillesez.org/design-commons.html"/>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://beauvillesez.org/design-commons-fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://beauvillesez.org/design-commons.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beauvillesez.org/design-commons-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://beauvillesez.org/design-commons-zh.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beauvillesez.org/design-commons.html"/>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://beauvillesez.org/design-commons-zh.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://beauvillesez.org/design-commons.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beauvillesez.org/design-commons-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://beauvillesez.org/design-commons-zh.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beauvillesez.org/design-commons.html"/>
+    <lastmod>2026-12-21</lastmod>
+  </url>
 </urlset>
