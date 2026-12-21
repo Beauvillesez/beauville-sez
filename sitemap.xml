@@ -288,4 +288,28 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://beauvillesez.org/e-wedding.html"/>
     <lastmod>2026-12-20</lastmod>
   </url>
+  <url>
+    <loc>https://beauvillesez.org/login.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://beauvillesez.org/login.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beauvillesez.org/login-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://beauvillesez.org/login-zh.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beauvillesez.org/login.html"/>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://beauvillesez.org/login-fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://beauvillesez.org/login.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beauvillesez.org/login-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://beauvillesez.org/login-zh.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beauvillesez.org/login.html"/>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://beauvillesez.org/login-zh.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://beauvillesez.org/login.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beauvillesez.org/login-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://beauvillesez.org/login-zh.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beauvillesez.org/login.html"/>
+    <lastmod>2026-12-21</lastmod>
+  </url>
 </urlset>
